@@ -314,7 +314,7 @@ $("#publishBtn").addEventListener("click", async () => {
     const getResponse = await fetch(fileUrl + "?ref=main", { headers });
     const fileInfo = await getResponse.json();
     if (!getResponse.ok) throw new Error(fileInfo.message || "تعذر قراءة ملف البيانات من GitHub.");
-    const content = "const AUDIO_BASE = \\"audio/\\";\\n\\nconst DATA = " + JSON.stringify(workingData, null, 2) + ";\\n";
+    const content = "const AUDIO_BASE = \"audio/\";\n\nconst DATA = " + JSON.stringify(workingData, null, 2) + ";\n";
     const bytes = new TextEncoder().encode(content);
     let binary = "";
     for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
