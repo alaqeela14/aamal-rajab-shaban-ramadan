@@ -49,3 +49,10 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min
 @media(max-width:640px){.visual-toolbar .admin-btn{width:100%}}
 .bg-custom{background:#edf2ed;color:#315d43}
 [data-theme="dark"] .bg-custom{background:rgba(49,93,67,.22);color:#b7d1bf}
+
+/* إعدادات التاريخ وأعمال اليوم */
+.today-settings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.today-settings-grid label{display:flex;flex-direction:column;gap:7px}
+#settingTodayTitle,#settingTodayItems,#settingHijriDay,#settingHijriYear,#settingHijriMonth{width:100%;margin:7px 0 14px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text)}
+#settingTodayItems{min-height:150px;resize:vertical}
+@media(max-width:600px){.today-settings-grid{grid-template-columns:1fr}}
