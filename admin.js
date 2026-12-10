@@ -236,7 +236,7 @@ function openSectionEditor(monthKey, sectionIdx) {
 // ==================== أدوات التصدير والحفظ ====================
 $("#saveBtn").onclick = persist;
 $("#exportBtn").onclick = () => {
-  const content = "const AUDIO_BASE = \"audio/\";\n\nconst DATA = " + JSON.stringify(workingData, null, 2) + ";\n";
+    const content = "const AUDIO_BASE = \"audio/\";\n\nconst DATA = " + JSON.stringify(workingData, null, 2) + ";\n";
   const blob = new Blob([content], { type: "text/javascript;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = "data.js"; a.click();
