@@ -314,10 +314,10 @@ $("#publishBtn").addEventListener("click", async () => {
     const getResponse = await fetch(fileUrl + "?ref=main", { headers });
     const fileInfo = await getResponse.json();
     if (!getResponse.ok) throw new Error(fileInfo.message || "تعذر قراءة ملف الموقع من GitHub.");
-    const binary = atob(fileInfo.content.replace(/\\s/g, ""));
+    const binary = atob(fileInfo.content.replace(/\s/g, ""));
     const bytes = Uint8Array.from(binary, ch => ch.charCodeAt(0));
     const currentHtml = new TextDecoder().decode(bytes);
-    const dataPattern = /const DATA\\s*=\\s*\\{[\\s\\S]*?\\n    \\};/;
+    const dataPattern = /const DATA\s*=\s*\{[\s\S]*?\n    \};/;
     if (!dataPattern.test(currentHtml)) throw new Error("لم يتم العثور على بيانات الموقع في index.html.");
     const replacement = "const DATA = " + JSON.stringify(workingData, null, 2) + ";";
     const updatedHtml = currentHtml.replace(dataPattern, replacement);
