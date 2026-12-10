@@ -571,11 +571,47 @@
     .sub-item .play-btn { width:28px; height:28px; font-size:11px; }
     .sub-item .dl-btn,.sub-item .fav-btn { width:25px; height:25px; font-size:10px; }
 
+
+    /* تحسينات الترويسة والبحث وتجربة الاستخدام */
+    .main-header { border-bottom-left-radius:0; padding:10px 16px 30px; }
+    .main-header > .bismillah { display:block; margin:4px 0 8px; padding-top:3px; }
+    .header-top { display:block; position:static; min-height:42px; margin:0; }
+    .header-actions { position:absolute; left:16px; top:12px; display:flex; align-items:center; gap:7px; }
+    .header-actions .icon-btn { width:34px; height:34px; font-size:14px; }
+    .header-actions .badge { width:17px; height:17px; font-size:9px; }
+    .menu-wrap { position:absolute; right:16px; bottom:-1px; z-index:30; }
+    .menu-wrap .icon-btn { width:42px; height:42px; font-size:17px; }
+    .header-content h1 { margin-top:2px; }
+    .header-content .subtitle { margin:2px 0 3px; }
+    .header-content .book-source { margin:0 0 4px; }
+    main { padding-top:34px; }
+    .home-search { align-items:center; gap:5px; }
+    .home-search input { text-align:right; direction:rtl; padding:9px 10px; }
+    .home-search .search-clear { flex:0 0 30px; width:30px; height:34px; padding:0; display:flex; align-items:center; justify-content:center; background:var(--bg-sub); color:var(--text-muted); border:1px solid var(--border); border-radius:9px; }
+    .home-search .search-clear[hidden] { display:none; }
+    .home-search button:active,.icon-btn:active,.play-btn:active,.dl-btn:active,.fav-btn:active { transform:scale(.94); filter:brightness(.92); }
+    .play-btn,.dl-btn,.fav-btn,.icon-btn,.home-search button { transition:transform .16s ease,background .16s ease,color .16s ease,filter .16s ease,box-shadow .16s ease; }
+    .play-btn:hover,.dl-btn:hover,.fav-btn:hover { box-shadow:0 2px 8px rgba(0,0,0,.14); }
+    .dl-btn:active { background:var(--primary); color:#fff; }
+    .fav-btn:active { background:#ffe4e1; color:var(--heart); }
+    .header-content,.home-search,.section-heading { min-width:0; }
+    @media(max-width:480px) {
+      .main-header { padding-left:12px; padding-right:12px; }
+      .main-header > .bismillah { font-size:16px; margin-top:5px; }
+      .header-actions { left:12px; top:12px; gap:5px; }
+      .header-actions .icon-btn { width:32px; height:32px; font-size:13px; }
+      .menu-wrap { right:12px; }
+      .home-search { gap:4px; }
+      .home-search input { font-size:12px; padding:9px 8px; }
+      .home-search button { padding:0 9px; font-size:12px; white-space:nowrap; }
+    }
+
   </style>
 </head>
 <body>
   <!-- ==================== الهيدر ==================== -->
   <header class="main-header">
+    <p class="bismillah">بسم الله الرحمن الرحيم</p>
     <div class="header-top">
       <div class="menu-wrap"><button id="menuToggle" class="icon-btn" aria-label="القائمة" aria-expanded="false"><i class="fa-solid fa-bars"></i></button></div>
       <div class="header-actions">
@@ -587,10 +623,9 @@
       </div>
     </div>
     <div class="header-content">
-      <p class="bismillah">بسم الله الرحمن الرحيم</p>
       <h1>أعمال الأشهر الثلاثة</h1>
+      <p class="subtitle">رجب • شعبان • شهر رمضان</p>
       <p class="book-source">من كتاب الدعاء والزيارة للإمام الشيرازي (رحمه الله)</p>
-      <p class="subtitle">رجب • شعبان • شهر رمضان المبارك</p>
       <p class="note">بصوت سماحة السيد مهدي الحسيني الشيرازي (دامت تأييداته)</p>
     </div>
   </header>
@@ -629,7 +664,7 @@
         <div id="todayContent" class="today-content" hidden></div>
       </div>
 
-      <div class="home-search"><input type="search" id="globalSearch" placeholder="ابحث في جميع أعمال الأشهر الثلاثة..." aria-label="بحث شامل"><button type="button" id="globalSearchBtn"><i class="fa-solid fa-magnifying-glass"></i> بحث</button></div>
+      <div class="home-search"><input type="search" id="globalSearch" placeholder="ابحث في جميع أعمال الأشهر الثلاثة..." aria-label="بحث شامل"><button type="button" id="globalSearchClear" class="search-clear" aria-label="مسح البحث" hidden><i class="fa-solid fa-xmark"></i></button><button type="button" id="globalSearchBtn"><i class="fa-solid fa-magnifying-glass"></i> بحث</button></div>
       <div id="globalResults" class="global-results" aria-live="polite"></div>
       <div class="section-heading">
         <span>اختر الشهر</span>
@@ -1000,7 +1035,18 @@
     }
     $("#globalSearchBtn").addEventListener("click",()=>renderGlobalSearch($("#globalSearch").value));
     $("#globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter")renderGlobalSearch(e.target.value);});
-    $("#globalSearch").addEventListener("input",e=>{if(!e.target.value.trim())$("#globalResults").innerHTML="";});
+    $("#globalSearch").addEventListener("input",e=>{
+      const value=e.target.value;
+      $("#globalSearchClear").hidden=!value.length;
+      if(value.trim()) renderGlobalSearch(value);
+      else $("#globalResults").innerHTML="";
+    });
+    $("#globalSearchClear").addEventListener("click",()=>{
+      $("#globalSearch").value="";
+      $("#globalSearchClear").hidden=true;
+      $("#globalResults").innerHTML="";
+      $("#globalSearch").focus();
+    });
 
     // التاريخ الهجري
     function getHijriToday() {
