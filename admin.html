@@ -21,6 +21,7 @@
       <nav class="sidebar-nav">
         <button class="admin-nav-link active" data-tab="dashboard"><i class="fa-solid fa-gauge-high"></i><span>الرئيسية</span></button>
         <button class="admin-nav-link" data-tab="visual"><i class="fa-solid fa-layer-group"></i><span>إدارة الأشهر والأقسام</span></button>
+        <button class="admin-nav-link" data-tab="today"><i class="fa-solid fa-calendar-day"></i><span>التاريخ وأعمال اليوم</span></button>
         <button class="admin-nav-link" data-tab="publish"><i class="fa-brands fa-github"></i><span>إعدادات النشر</span></button>
         <button class="admin-nav-link" data-tab="json"><i class="fa-solid fa-code"></i><span>محرر البيانات JSON</span></button>
         <button class="admin-nav-link" data-tab="favorites"><i class="fa-solid fa-heart"></i><span>المفضلة</span></button>
@@ -39,6 +40,23 @@
           <div class="quick-actions"><button data-go-tab="visual">إدارة الأقسام</button><button data-go-tab="publish">إعدادات النشر</button><a href="index.html">مشاهدة الموقع</a></div>
         </section>
         <section id="tab-visual" class="admin-panel"><div class="page-intro"><span>إدارة المحتوى</span><h2>الأشهر والأقسام والأعمال</h2><p>اعرض الأقسام وعدّلها أو أضف أقساماً جديدة أو احذفها ورتّبها.</p></div><div class="visual-toolbar"><button id="addMonthBtn" class="admin-btn primary"><i class="fa-solid fa-calendar-plus"></i> إنشاء شهر جديد</button><span>يمكنك إضافة شهر مستقل ثم إنشاء أقسامه.</span></div><div id="visualEditor"></div></section>
+        <section id="tab-today" class="admin-panel">
+          <div class="page-intro"><span>إعدادات الصفحة الرئيسية</span><h2>التاريخ وأعمال اليوم</h2><p>يمكنك ضبط التاريخ الهجري المعروض وتخصيص قائمة أعمال اليوم. اترك التاريخ فارغاً للاعتماد على التاريخ التلقائي، واترك قائمة الأعمال فارغة لعرض الأعمال المطابقة للتاريخ تلقائياً.</p></div>
+          <div class="settings-card">
+            <div class="card-heading"><h3>تعديل التاريخ الهجري</h3><p>للتعديل اليدوي أدخل اليوم والشهر والسنة الهجرية.</p></div>
+            <div class="today-settings-grid">
+              <label>اليوم <input id="settingHijriDay" type="number" min="1" max="30" placeholder="تلقائي"></label>
+              <label>الشهر <select id="settingHijriMonth"><option value="">تلقائي</option><option value="7">رجب</option><option value="8">شعبان</option><option value="9">رمضان</option></select></label>
+              <label>السنة الهجرية <input id="settingHijriYear" type="number" min="1" placeholder="تلقائي"></label>
+            </div>
+          </div>
+          <div class="settings-card">
+            <div class="card-heading"><h3>تعديل أعمال اليوم</h3><p>اكتب كل عمل في سطر مستقل. إذا تركت القائمة فارغة فستُستخرج الأعمال تلقائياً من بيانات الأقسام.</p></div>
+            <label for="settingTodayTitle">عنوان البطاقة</label><input id="settingTodayTitle" type="text" placeholder="أعمال اليوم">
+            <label for="settingTodayItems">الأعمال (كل عمل في سطر)</label><textarea id="settingTodayItems" rows="7" placeholder="اكتب الأعمال التي تريد عرضها، كل عمل في سطر مستقل"></textarea>
+            <div class="action-grid"><button id="saveTodaySettings" class="admin-btn primary"><i class="fa-solid fa-floppy-disk"></i> حفظ إعدادات اليوم</button><button id="clearTodaySettings" class="admin-btn">إعادة إلى الوضع التلقائي</button></div>
+          </div>
+        </section>
         <section id="tab-publish" class="admin-panel">
           <div class="page-intro"><span>النشر والتحديث</span><h2>إعدادات النشر وربط GitHub</h2><p>احفظ التعديلات محلياً أو انشر بيانات الموقع للزوار.</p></div>
           <div class="settings-card"><div class="card-heading"><h3>النشر المباشر إلى الموقع</h3><p>رمز مخصص لهذا المستودع بصلاحية Contents: Read and write.</p></div><label for="githubToken">رمز GitHub الشخصي</label><input id="githubToken" type="password" autocomplete="off" placeholder="ألصق الرمز هنا عند النشر"><div class="publish-row"><button id="publishBtn" class="admin-btn primary"><i class="fa-solid fa-cloud-arrow-up"></i> نشر التعديلات على الموقع</button><span id="publishHint">لا تشارك الرمز مع أحد.</span></div></div>
