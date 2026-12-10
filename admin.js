@@ -108,6 +108,20 @@ function renderDashboard(){
   });
 }
 
+// إنشاء شهر جديد
+$("#addMonthBtn").addEventListener("click", () => {
+  const title = prompt("اكتب اسم الشهر الجديد:");
+  if (!title || !title.trim()) return;
+  const cleanTitle = title.trim();
+  let key = "month-" + cleanTitle.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  if (key === "month-") key = "month-" + Date.now();
+  if (workingData[key]) key += "-" + Date.now();
+  workingData[key] = {title:cleanTitle,sections:[]};
+  renderVisual();
+  renderDashboard();
+  setStatus("تم إنشاء الشهر. أضف أقسامه ثم احفظ التعديلات وانشرها.", "ok");
+});
+
 // ==================== المحرر المرئي ====================
 function renderVisual() {
   const root = $("#visualEditor");
@@ -222,18 +236,52 @@ function openSectionEditor(monthKey, sectionIdx) {
   $("#addSubItemBtn").onclick = () => { subItems.push({ title: "", file: "" }); renderSubItems(); };
   $("#f_hasItems").onchange = (e) => $("#itemsSection").style.display = e.target.checked ? 'block' : 'none';
 
-  // رفع الملفات
+  // رفع الملف الصوتي من الهاتف مباشرة إلى مستودع الموقع
   $("#uploadAudioBtn").onclick = () => $("#audioFileInput").click();
   $("#audioFileInput").onchange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    const fakePath = "uploaded/" + file.name;
+    const token = $("#githubToken").value.trim();
+    if (!token) {
+      setStatus("قبل رفع الصوت، أدخل رمز GitHub في إعدادات النشر ثم ارجع إلى القسم.", "err");
+      showAdminTab("publish");
+      e.target.value = "";
+      return;
+    }
+    if (!file.type.startsWith("audio/") && !/\.(mp3|m4a|aac|ogg|wav|opus)$/i.test(file.name)) {
+      setStatus("اختر ملفاً صوتياً صالحاً.", "err"); e.target.value = ""; return;
+    }
+    if (file.size > 25 * 1024 * 1024) {
+      setStatus("حجم الملف أكبر من 25 ميغابايت. اختر ملفاً أصغر.", "err"); e.target.value = ""; return;
+    }
+    const safeName = file.name.normalize("NFKD").replace(/[^\w.-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "") || ("audio-" + Date.now() + ".mp3");
+    const repoPath = "audio/" + monthKey + "/" + safeName;
+    const uploadButton = $("#uploadAudioBtn");
+    uploadButton.disabled = true;
+    uploadButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جارٍ الرفع...';
     try {
-      await saveAudioToDB(fakePath, file);
-      $("#f_file").value = fakePath;
-      setStatus("✅ تم رفع الملف وحفظه في المتصفح بنجاح", "ok");
-    } catch (err) {
-      setStatus("❌ فشل الرفع: " + err.message, "err");
+      const headers = {"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"};
+      const url = "https://api.github.com/repos/alaqeela14/aamal-rajab-shaban-ramadan/contents/" + repoPath.split("/").map(encodeURIComponent).join("/");
+      const get = await fetch(url + "?ref=main", {headers});
+      let sha = null;
+      if (get.ok) { const existing = await get.json(); sha = existing.sha; }
+      else if (get.status !== 404) { const err = await get.json(); throw new Error(err.message || "تعذر التحقق من الملف في GitHub."); }
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      let binary = "";
+      for (let i=0;i<bytes.length;i+=0x8000) binary += String.fromCharCode(...bytes.subarray(i,i+0x8000));
+      const payload = {message:"إضافة ملف صوتي من لوحة التحكم: "+safeName,content:btoa(binary),branch:"main"};
+      if (sha) payload.sha = sha;
+      const put = await fetch(url,{method:"PUT",headers,body:JSON.stringify(payload)});
+      const result = await put.json();
+      if (!put.ok) throw new Error(result.message || "رفض GitHub رفع الملف.");
+      $("#f_file").value = monthKey + "/" + safeName;
+      setStatus("تم رفع الملف الصوتي إلى الموقع بنجاح. احفظ بيانات القسم ثم انشرها.", "ok");
+    } catch(err) {
+      setStatus("تعذر رفع الملف: " + err.message, "err");
+    } finally {
+      uploadButton.disabled = false;
+      uploadButton.innerHTML = '<i class="fa-solid fa-upload"></i> رفع من الهاتف';
+      e.target.value = "";
     }
   };
 
@@ -258,6 +306,7 @@ function openSectionEditor(monthKey, sectionIdx) {
 
     $("#editModal").hidden = true;
     renderVisual();
+    renderDashboard();
   };
 
   $("#modalCancel").onclick = () => $("#editModal").hidden = true;
