@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>⚙️ لوحة التحكم | أعمال الأشهر الثلاثة</title>
+  <title>لوحة التحكم | أعمال الأشهر الثلاثة</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,64 +13,43 @@
   <link rel="stylesheet" href="admin.css">
 </head>
 <body class="admin-body">
-  <header class="main-header" style="padding: 20px 24px; border-radius: 0 0 20px 20px;">
-    <div class="header-top">
-      <button id="themeToggle" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
-      <a href="index.html" class="icon-btn" title="معاينة الموقع"><i class="fa-solid fa-eye"></i></a>
-    </div>
-    <div class="header-content">
-      <h1>لوحة التحكم</h1>
-      <p class="subtitle">إدارة البيانات والمقاطع الصوتية</p>
-    </div>
-  </header>
-
-  <section class="admin-auth" style="max-width:900px;margin:18px auto;padding:14px 20px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px">
-    <h2 style="font-size:17px;margin-bottom:6px">النشر المباشر إلى الموقع</h2>
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:9px">أدخل رمز GitHub المخصص لهذا المستودع بصلاحية Contents: Read and write. لا تشارك الرمز مع أحد؛ لا يتم حفظه في الموقع أو التخزين المحلي.</p>
-    <input id="githubToken" type="password" autocomplete="off" placeholder="رمز GitHub الشخصي" style="width:100%;padding:11px;border:1px solid var(--border);border-radius:9px;background:var(--bg-sub);color:var(--text-main)">
-    <button id="publishBtn" class="admin-btn primary" style="margin-top:10px"><i class="fa-solid fa-cloud-arrow-up"></i> نشر التعديلات على الموقع</button>
-    <span id="publishHint" style="font-size:12px;color:var(--text-muted);margin-right:8px">بعد الحفظ المحلي، استخدم هذا الزر لنشرها للزوار.</span>
-  </section>
-
-  <div class="admin-toolbar">
-    <button id="saveBtn" class="admin-btn primary"><i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات</button>
-    <button id="exportBtn" class="admin-btn"><i class="fa-solid fa-file-export"></i> تصدير data.js</button>
-    <button id="importBtn" class="admin-btn"><i class="fa-solid fa-file-import"></i> استيراد ملف</button>
-    <button id="resetBtn" class="admin-btn danger"><i class="fa-solid fa-rotate-left"></i> إعادة تعيين</button>
+  <div class="admin-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="adminSidebar">
+      <div class="brand"><div class="brand-mark"><i class="fa-solid fa-mosque"></i></div><div><strong>لوحة الإدارة</strong><span>أعمال الأشهر الثلاثة</span></div><button id="sidebarClose" class="sidebar-close"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="sidebar-caption">القائمة الرئيسية</div>
+      <nav class="sidebar-nav">
+        <button class="admin-nav-link active" data-tab="dashboard"><i class="fa-solid fa-gauge-high"></i><span>الرئيسية</span></button>
+        <button class="admin-nav-link" data-tab="visual"><i class="fa-solid fa-layer-group"></i><span>إدارة الأشهر والأقسام</span></button>
+        <button class="admin-nav-link" data-tab="publish"><i class="fa-brands fa-github"></i><span>إعدادات النشر</span></button>
+        <button class="admin-nav-link" data-tab="json"><i class="fa-solid fa-code"></i><span>محرر البيانات JSON</span></button>
+        <button class="admin-nav-link" data-tab="favorites"><i class="fa-solid fa-heart"></i><span>المفضلة</span></button>
+        <button class="admin-nav-link" data-tab="help"><i class="fa-regular fa-circle-question"></i><span>المساعدة</span></button>
+      </nav>
+      <div class="sidebar-bottom"><a class="site-preview" href="index.html"><i class="fa-solid fa-eye"></i><span>معاينة الموقع</span></a><button id="themeToggle" class="theme-control"><i class="fa-solid fa-moon"></i><span>تغيير المظهر</span></button></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="topbar-start"><button id="sidebarToggle" class="menu-toggle"><i class="fa-solid fa-bars"></i></button><div><span class="topbar-eyebrow">إدارة الموقع</span><h1 id="pageTitle">الرئيسية</h1></div></div><a class="topbar-profile" href="index.html"><i class="fa-solid fa-user-gear"></i></a></header>
+      <div class="page-content">
+        <div id="status" class="admin-status" hidden></div>
+        <section id="tab-dashboard" class="admin-panel active">
+          <div class="welcome-card"><div><span class="welcome-label">مرحباً بك</span><h2>إدارة أعمال الأشهر الثلاثة</h2><p>تابع محتوى الموقع وأدر الأشهر والأقسام من مكان واحد.</p></div><i class="fa-solid fa-book-open welcome-icon"></i></div>
+          <div class="section-heading"><div><span>نظرة عامة</span><h2>محتوى الموقع</h2></div><button class="text-action" data-go-tab="visual">إدارة المحتوى ←</button></div>
+          <div id="dashboardStats" class="stats-grid"></div><div class="section-heading"><div><span>الأقسام المنشورة</span><h2>الأشهر الثلاثة</h2></div></div><div id="dashboardMonths" class="dashboard-months"></div>
+          <div class="quick-actions"><button data-go-tab="visual">إدارة الأقسام</button><button data-go-tab="publish">إعدادات النشر</button><a href="index.html">مشاهدة الموقع</a></div>
+        </section>
+        <section id="tab-visual" class="admin-panel"><div class="page-intro"><span>إدارة المحتوى</span><h2>الأشهر والأقسام والأعمال</h2><p>اعرض الأقسام وعدّلها أو أضف أقساماً جديدة أو احذفها ورتّبها.</p></div><div id="visualEditor"></div></section>
+        <section id="tab-publish" class="admin-panel">
+          <div class="page-intro"><span>النشر والتحديث</span><h2>إعدادات النشر وربط GitHub</h2><p>احفظ التعديلات محلياً أو انشر بيانات الموقع للزوار.</p></div>
+          <div class="settings-card"><div class="card-heading"><h3>النشر المباشر إلى الموقع</h3><p>رمز مخصص لهذا المستودع بصلاحية Contents: Read and write.</p></div><label for="githubToken">رمز GitHub الشخصي</label><input id="githubToken" type="password" autocomplete="off" placeholder="ألصق الرمز هنا عند النشر"><div class="publish-row"><button id="publishBtn" class="admin-btn primary"><i class="fa-solid fa-cloud-arrow-up"></i> نشر التعديلات على الموقع</button><span id="publishHint">لا تشارك الرمز مع أحد.</span></div></div>
+          <div class="settings-card"><div class="card-heading"><h3>إدارة البيانات والنسخ الاحتياطي</h3><p>حفظ واستيراد وتصدير بيانات الموقع.</p></div><div class="action-grid"><button id="saveBtn" class="admin-btn primary"><i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات</button><button id="exportBtn" class="admin-btn"><i class="fa-solid fa-file-export"></i> تصدير data.js</button><button id="importBtn" class="admin-btn"><i class="fa-solid fa-file-import"></i> استيراد ملف</button><button id="resetBtn" class="admin-btn danger"><i class="fa-solid fa-rotate-left"></i> إعادة تعيين</button></div><p class="security-note">الحفظ المحلي يخص هذا المتصفح فقط. للنشر للزوار استخدم النشر المباشر.</p></div>
+        </section>
+        <section id="tab-json" class="admin-panel"><div class="page-intro"><span>أدوات متقدمة</span><h2>محرر البيانات JSON</h2></div><div class="settings-card"><textarea id="jsonEditor" spellcheck="false"></textarea><button id="applyJsonBtn" class="admin-btn primary">تطبيق البيانات</button></div></section>
+        <section id="tab-favorites" class="admin-panel"><div class="page-intro"><span>عناصر الموقع</span><h2>المفضلة</h2></div><div class="settings-card"><div id="adminFavContent"></div></div></section>
+        <section id="tab-help" class="admin-panel"><div class="page-intro"><span>الدليل</span><h2>المساعدة</h2></div><div class="admin-help"><h3>النشر المباشر</h3><p>أدخل رمز GitHub المخصص للمستودع بصلاحية Contents: Read and write ثم اضغط نشر التعديلات. لا تشارك الرمز.</p><h3>حفظ البيانات</h3><p>الحفظ المحلي يخزن البيانات في متصفحك الحالي فقط. استخدم النشر المباشر لإرسالها إلى GitHub.</p><h3>الملفات الصوتية</h3><p>رفع الصوت من المحرر الحالي يحفظ نسخة تجريبية في متصفحك فقط، ولا يرفعها إلى المستودع.</p><h3>المعاينة</h3><p>افتح الموقع من رابط معاينة الموقع في القائمة الجانبية دون إجراء أي تعديل.</p></div></section>
+      </div>
+    </main>
   </div>
-
-  <div id="status" class="admin-status" hidden></div>
-
-  <div class="admin-tabs">
-    <button class="admin-tab active" data-tab="visual"><i class="fa-solid fa-folder-tree"></i> المحرر المرئي</button>
-    <button class="admin-tab" data-tab="json"><i class="fa-solid fa-code"></i> JSON</button>
-    <button class="admin-tab" data-tab="favorites"><i class="fa-solid fa-heart"></i> المفضلة</button>
-    <button class="admin-tab" data-tab="help"><i class="fa-solid fa-circle-info"></i> مساعدة</button>
-  </div>
-
-  <div id="tab-visual" class="admin-panel active">
-    <div id="visualEditor"></div>
-  </div>
-
-  <div id="tab-json" class="admin-panel">
-    <p class="admin-hint">تعديل البنية كـ JSON مباشرة.</p>
-    <textarea id="jsonEditor" spellcheck="false"></textarea>
-    <button id="applyJsonBtn" class="admin-btn primary" style="margin-top:8px"><i class="fa-solid fa-check"></i> تطبيق</button>
-  </div>
-
-  <div id="tab-favorites" class="admin-panel">
-    <div id="adminFavContent"></div>
-  </div>
-
-  <div id="tab-help" class="admin-panel">
-    <div class="admin-help">
-      <h3>💡 كيف ترفع ملفاً صوتياً؟</h3>
-      <p>اضغط على زر "رفع ملف صوتي" بجانب القسم. سيتم حفظ الملف في متصفحك (IndexedDB) لتتمكن من تجربته فوراً في الموقع. <b>ولكن لكي يراه الجميع، يجب رفع الملفات إلى الاستضافة (عبر cPanel أو FTP) ووضعها في مجلد <code>audio</code>.</b></p>
-      <h3>📤 التصدير</h3>
-      <p>بعد الانتهاء من التعديلات، اضغط على "تصدير data.js" وضع الملف في الاستضافة ليتم تحديث الموقع للجميع.</p>
-    </div>
-  </div>
-
   <div id="editModal" class="admin-modal" hidden>
     <div class="admin-modal-content">
       <h2 id="modalTitle">تعديل</h2>
