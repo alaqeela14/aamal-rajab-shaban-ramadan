@@ -24,6 +24,14 @@
     </div>
   </header>
 
+  <section class="admin-auth" style="max-width:900px;margin:18px auto;padding:14px 20px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px">
+    <h2 style="font-size:17px;margin-bottom:6px">النشر المباشر إلى الموقع</h2>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:9px">أدخل رمز GitHub المخصص لهذا المستودع بصلاحية Contents: Read and write. لا تشارك الرمز مع أحد؛ لا يتم حفظه في الموقع أو التخزين المحلي.</p>
+    <input id="githubToken" type="password" autocomplete="off" placeholder="رمز GitHub الشخصي" style="width:100%;padding:11px;border:1px solid var(--border);border-radius:9px;background:var(--bg-sub);color:var(--text-main)">
+    <button id="publishBtn" class="admin-btn primary" style="margin-top:10px"><i class="fa-solid fa-cloud-arrow-up"></i> نشر التعديلات على الموقع</button>
+    <span id="publishHint" style="font-size:12px;color:var(--text-muted);margin-right:8px">بعد الحفظ المحلي، استخدم هذا الزر لنشرها للزوار.</span>
+  </section>
+
   <div class="admin-toolbar">
     <button id="saveBtn" class="admin-btn primary"><i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات</button>
     <button id="exportBtn" class="admin-btn"><i class="fa-solid fa-file-export"></i> تصدير data.js</button>
