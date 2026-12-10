@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚙️ لوحة التحكم | أعمال الأشهر الثلاثة</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <header class="main-header" style="padding: 20px 24px; border-radius: 0 0 20px 20px;">
+    <div class="header-top">
+      <button id="themeToggle" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+      <a href="index.html" class="icon-btn" title="معاينة الموقع"><i class="fa-solid fa-eye"></i></a>
+    </div>
+    <div class="header-content">
+      <h1>لوحة التحكم</h1>
+      <p class="subtitle">إدارة البيانات والمقاطع الصوتية</p>
+    </div>
+  </header>
+
+  <div class="admin-toolbar">
+    <button id="saveBtn" class="admin-btn primary"><i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات</button>
+    <button id="exportBtn" class="admin-btn"><i class="fa-solid fa-file-export"></i> تصدير data.js</button>
+    <button id="importBtn" class="admin-btn"><i class="fa-solid fa-file-import"></i> استيراد ملف</button>
+    <button id="resetBtn" class="admin-btn danger"><i class="fa-solid fa-rotate-left"></i> إعادة تعيين</button>
+  </div>
+
+  <div id="status" class="admin-status" hidden></div>
+
+  <div class="admin-tabs">
+    <button class="admin-tab active" data-tab="visual"><i class="fa-solid fa-folder-tree"></i> المحرر المرئي</button>
+    <button class="admin-tab" data-tab="json"><i class="fa-solid fa-code"></i> JSON</button>
+    <button class="admin-tab" data-tab="favorites"><i class="fa-solid fa-heart"></i> المفضلة</button>
+    <button class="admin-tab" data-tab="help"><i class="fa-solid fa-circle-info"></i> مساعدة</button>
+  </div>
+
+  <div id="tab-visual" class="admin-panel active">
+    <div id="visualEditor"></div>
+  </div>
+
+  <div id="tab-json" class="admin-panel">
+    <p class="admin-hint">تعديل البنية كـ JSON مباشرة.</p>
+    <textarea id="jsonEditor" spellcheck="false"></textarea>
+    <button id="applyJsonBtn" class="admin-btn primary" style="margin-top:8px"><i class="fa-solid fa-check"></i> تطبيق</button>
+  </div>
+
+  <div id="tab-favorites" class="admin-panel">
+    <div id="adminFavContent"></div>
+  </div>
+
+  <div id="tab-help" class="admin-panel">
+    <div class="admin-help">
+      <h3>💡 كيف ترفع ملفاً صوتياً؟</h3>
+      <p>اضغط على زر "رفع ملف صوتي" بجانب القسم. سيتم حفظ الملف في متصفحك (IndexedDB) لتتمكن من تجربته فوراً في الموقع. <b>ولكن لكي يراه الجميع، يجب رفع الملفات إلى الاستضافة (عبر cPanel أو FTP) ووضعها في مجلد <code>audio</code>.</b></p>
+      <h3>📤 التصدير</h3>
+      <p>بعد الانتهاء من التعديلات، اضغط على "تصدير data.js" وضع الملف في الاستضافة ليتم تحديث الموقع للجميع.</p>
+    </div>
+  </div>
+
+  <div id="editModal" class="admin-modal" hidden>
+    <div class="admin-modal-content">
+      <h2 id="modalTitle">تعديل</h2>
+      <div id="modalBody"></div>
+      <div class="admin-modal-actions">
+        <button id="modalSave" class="admin-btn primary">حفظ</button>
+        <button id="modalCancel" class="admin-btn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="importFile" accept=".json,.js" hidden>
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

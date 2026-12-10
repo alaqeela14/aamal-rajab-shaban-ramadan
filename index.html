@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1A4331">
+  <title>أعمال الأشهر الثلاثة | رجب • شعبان • رمضان</title>
+  
+  <!-- خط عربي راقي -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <!-- أيقونات FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* ==================== التصميم (CSS) ==================== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F4F7F6;
+      --bg-card: #FFFFFF;
+      --bg-sub: #FDFDFD;
+      --text-main: #2C3E50;
+      --text-muted: #7F8C8D;
+      --primary: #1A4331;
+      --accent: #C5A059;
+      --accent-light: #F4E8D1;
+      --border: #E2E8F0;
+      --shadow: 0 4px 20px rgba(26, 67, 49, 0.06);
+      --shadow-hover: 0 10px 30px rgba(26, 67, 49, 0.12);
+      --radius: 16px;
+      --heart: #E74C3C;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0F1714;
+      --bg-card: #16211D;
+      --bg-sub: #1A2722;
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --primary: #C5A059;
+      --accent: #C5A059;
+      --border: #2D3A35;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 180px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* ===== الهيدر ===== */
+    .main-header {
+      background: linear-gradient(135deg, #113122 0%, #1A4331 100%);
+      color: #fff;
+      padding: 20px 24px 40px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      position: relative;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.05); }
+
+    .badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: bold;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #1A4331;
+    }
+
+    .header-content h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+      color: #F4E8D1;
+    }
+
+    .header-content .subtitle {
+      font-size: 16px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .header-content .note {
+      font-size: 13px;
+      opacity: 0.7;
+      font-weight: 400;
+    }
+
+    /* ===== المحتوى ===== */
+    main {
+      max-width: 800px;
+      margin: -20px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .view[hidden] { display: none; }
+    .fade-in { animation: fadeIn 0.4s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 30px 0 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .section-heading .line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ===== بطاقات الأشهر ===== */
+    .months-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .month-card {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .month-card::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .month-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: transparent;
+    }
+    .month-card:hover::before { opacity: 1; }
+
+    .month-icon-wrapper {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-left: 18px;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+    .month-card:hover .month-icon-wrapper { transform: scale(1.1) rotate(-5deg); }
+
+    .bg-rajab { background: #E8F4F8; color: #2980B9; }
+    .bg-shaban { background: #FEF5E7; color: #D68910; }
+    .bg-ramadan { background: #EAECEE; color: #273746; }
+
+    [data-theme="dark"] .bg-rajab { background: rgba(41, 128, 185, 0.15); }
+    [data-theme="dark"] .bg-shaban { background: rgba(214, 137, 16, 0.15); }
+    [data-theme="dark"] .bg-ramadan { background: rgba(234, 236, 238, 0.1); }
+
+    .month-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .month-name {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    [data-theme="dark"] .month-name { color: var(--text-main); }
+    .month-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .month-arrow {
+      color: var(--border);
+      font-size: 16px;
+      transition: transform 0.3s, color 0.3s;
+    }
+    .month-card:hover .month-arrow { transform: translateX(-5px); color: var(--accent); }
+
+    /* ===== أعمال اليوم ===== */
+    .today-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 20px;
+      border: 1px solid var(--accent);
+      border-right-width: 4px;
+      box-shadow: 0 4px 15px rgba(197, 160, 89, 0.15);
+    }
+    .today-card[hidden] { display: none; }
+    .today-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .today-icon { font-size: 28px; color: var(--accent); }
+    .today-title { font-size: 18px; font-weight: 700; color: var(--primary); }
+    [data-theme="dark"] .today-title { color: var(--accent); }
+    .today-date { font-size: 13px; color: var(--text-muted); }
+    .today-act { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .today-act:last-child { border-bottom: none; }
+    .today-act-title { flex: 1; font-size: 15px; }
+    .today-act-title small { color: var(--text-muted); font-size: 12px; }
+
+    /* ===== صفحة الشهر ===== */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .back-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .view-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    [data-theme="dark"] .view-title { color: var(--text-main); }
+
+    .search-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    .search-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+    #search {
+      width: 100%;
+      padding: 14px 16px 14px 44px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      box-shadow: var(--shadow);
+      transition: border-color 0.3s;
+    }
+    #search:focus { outline: none; border-color: var(--accent); }
+
+    /* ===== الأقسام ===== */
+    .content { display: flex; flex-direction: column; gap: 12px; }
+
+    .section {
+      background: var(--bg-card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      transition: all 0.2s;
+    }
+    .section:hover { border-color: var(--accent); }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .section-header.no-items { cursor: default; }
+
+    .section-title {
+      flex: 1;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    [data-theme="dark"] .section-title { color: var(--text-main); }
+    .section-title small { font-weight: normal; font-size: 12px; color: var(--text-muted); }
+
+    .section-toggle { color: var(--text-muted); transition: transform 0.3s; font-size: 14px; }
+    .section.open .section-toggle { transform: rotate(-90deg); color: var(--accent); }
+
+    .section-body {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg-sub);
+    }
+    .section.open .section-body { display: block; }
+
+    .sub-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sub-item:last-child { border-bottom: none; }
+    .sub-title { flex: 1; font-size: 14.5px; }
+
+    /* ===== الأزرار ===== */
+    .play-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+      box-shadow: 0 4px 10px rgba(26, 67, 49, 0.2);
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .play-btn { background: var(--accent); color: #000; }
+    .play-btn:hover { transform: scale(1.1); background: var(--accent); color: #fff; }
+    [data-theme="dark"] .play-btn:hover { background: #fff; }
+    .play-btn.playing { background: var(--accent); animation: pulse 1.5s infinite; }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(197, 160, 89, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+    }
+
+    .dl-btn, .fav-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .dl-btn:hover { background: var(--text-main); color: var(--bg-card); }
+    .fav-btn:hover { background: #FFE4E1; color: var(--heart); border-color: #FFE4E1; }
+    .fav-btn.active { color: var(--heart); border-color: var(--heart); background: #FFF0F0; }
+    [data-theme="dark"] .fav-btn.active { background: rgba(231, 76, 60, 0.2); }
+
+    .sub-item .play-btn { width: 34px; height: 34px; font-size: 13px; }
+    .sub-item .dl-btn, .sub-item .fav-btn { width: 30px; height: 30px; font-size: 12px; }
+
+    /* ===== المفضلة الفارغة ===== */
+    .empty-fav { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+    .empty-fav i { font-size: 64px; margin-bottom: 16px; opacity: 0.4; color: var(--heart); }
+    .empty-fav p { margin: 8px 0; font-size: 15px; }
+
+    /* ===== التذييل ===== */
+    .main-footer {
+      text-align: center;
+      padding: 40px 20px 20px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .main-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .main-footer a:hover { text-decoration: underline; }
+    .main-footer .sep { margin: 0 10px; opacity: 0.5; }
+    .admin-link { font-size: 12px; opacity: 0.8; }
+
+    /* ===== المشغل السفلي ===== */
+    .player {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(26, 67, 49, 0.95);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      color: #fff;
+      padding: 12px 20px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.2);
+      z-index: 100;
+    }
+    [data-theme="dark"] .player { background: rgba(15, 23, 20, 0.98); border-color: var(--border); }
+    .player[hidden] { display: none; }
+
+    .player-info { text-align: center; margin-bottom: 8px; }
+    .player-title { font-size: 16px; font-weight: 700; color: var(--accent); display: block; }
+    .player-sub { font-size: 12px; opacity: 0.7; display: block; }
+    .resume-badge { display: inline-block; margin-top: 4px; font-size: 10px; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 10px; }
+    .resume-badge[hidden] { display: none; }
+
+    .player audio { width: 100%; height: 36px; border-radius: 10px; margin-bottom: 8px; }
+
+    .player-controls { display: flex; justify-content: center; align-items: center; gap: 16px; }
+    .p-btn {
+      background: transparent; border: none; color: #fff;
+      font-size: 20px; cursor: pointer; transition: color 0.2s;
+    }
+    .p-btn:hover { color: var(--accent); }
+    .p-btn:disabled { opacity: 0.3; }
+
+    .speed-control { display: flex; align-items: center; gap: 6px; color: #ccc; font-size: 14px; }
+    .speed-control select {
+      background: rgba(255,255,255,0.1); color: #fff;
+      border: none; padding: 4px 8px; border-radius: 6px;
+      font-family: inherit; font-size: 13px; outline: none; cursor: pointer;
+    }
+    .speed-control select option { background: var(--primary); color: #fff; }
+
+    @media (max-width: 480px) {
+      .header-content h1 { font-size: 24px; }
+      .month-card { padding: 16px; }
+      .month-icon-wrapper { width: 50px; height: 50px; font-size: 22px; margin-left: 14px; }
+      .month-name { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== الهيدر ==================== -->
+  <header class="main-header">
+    <div class="header-top">
+      <button id="themeToggle" class="icon-btn" aria-label="الوضع الليلي">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button id="favHeaderBtn" class="icon-btn fav-btn-header" aria-label="المفضلة">
+        <i class="fa-solid fa-heart"></i>
+        <span id="favCount" class="badge">0</span>
+      </button>
+    </div>
+    <div class="header-content">
+      <h1>أعمال الأشهر الثلاثة</h1>
+      <p class="subtitle">رجب • شعبان • شهر رمضان المبارك</p>
+      <p class="note">بصوت سماحة السيد مهدي الحسيني الشيرازي (دامت تأييداته)</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== الصفحة الرئيسية ==================== -->
+    <div id="homeView" class="view fade-in">
+      <div id="todayCard" class="today-card" hidden>
+        <div class="today-header">
+          <i class="fa-regular fa-calendar-check today-icon"></i>
+          <div>
+            <h3 class="today-title">أعمال اليوم</h3>
+            <p class="today-date" id="todayDate"></p>
+          </div>
+        </div>
+        <div id="todayContent" class="today-content"></div>
+      </div>
+
+      <div class="section-heading">
+        <span>اختر الشهر</span>
+        <div class="line"></div>
+      </div>
+
+      <div class="months-grid">
+        <button class="month-card" data-month="rajab">
+          <div class="month-icon-wrapper bg-rajab">
+            <i class="fa-solid fa-moon"></i>
+          </div>
+          <div class="month-info">
+            <span class="month-name">أعمال شهر رجب</span>
+            <span class="month-desc">الأدعية والزيارات والأعمال المختصة</span>
+          </div>
+          <i class="fa-solid fa-chevron-left month-arrow"></i>
+        </button>
+
+        <button class="month-card" data-month="shaban">
+          <div class="month-icon-wrapper bg-shaban">
+            <i class="fa-solid fa-cloud-moon"></i>
+          </div>
+          <div class="month-info">
+            <span class="month-name">أعمال شهر شعبان</span>
+            <span class="month-desc">المناجاة والزيارات وأعمال النصف</span>
+          </div>
+          <i class="fa-solid fa-chevron-left month-arrow"></i>
+        </button>
+
+        <button class="month-card" data-month="ramadan">
+          <div class="month-icon-wrapper bg-ramadan">
+            <i class="fa-solid fa-star-and-crescent"></i>
+          </div>
+          <div class="month-info">
+            <span class="month-name">أعمال شهر رمضان</span>
+            <span class="month-desc">أدعية السحر والإفطار وليالي القدر</span>
+          </div>
+          <i class="fa-solid fa-chevron-left month-arrow"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== صفحة الشهر ==================== -->
+    <div id="monthView" class="view fade-in" hidden>
+      <button id="backBtn" class="back-btn">
+        <i class="fa-solid fa-arrow-right"></i> العودة
+      </button>
+      <h2 id="monthTitle" class="view-title"></h2>
+      
+      <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="search" id="search" placeholder="ابحث داخل هذا الشهر...">
+      </div>
+      
+      <div id="content" class="content"></div>
+    </div>
+
+    <!-- ==================== صفحة المفضلة ==================== -->
+    <div id="favoritesView" class="view fade-in" hidden>
+      <button id="backFromFav" class="back-btn">
+        <i class="fa-solid fa-arrow-right"></i> العودة
+      </button>
+      <h2 class="view-title"><i class="fa-solid fa-heart" style="color:var(--heart)"></i> المفضلة</h2>
+      <div id="favoritesContent" class="content"></div>
+    </div>
+
+    <footer class="main-footer">
+      <p>
+        المصدر: <a href="https://t.me/DuaandZiyarahAudiobook" target="_blank">قناة الدعاء والزيارة</a>
+        <span class="sep">•</span>
+        <a href="admin.html" class="admin-link"><i class="fa-solid fa-gear"></i> لوحة التحكم</a>
+      </p>
+    </footer>
+  </main>
+
+  <!-- المشغل الصوتي -->
+  <div class="player" id="player" hidden>
+    <div class="player-info">
+      <span class="player-title" id="playerTitle"></span>
+      <span class="player-sub" id="playerSub"></span>
+      <span class="resume-badge" id="resumeBadge" hidden>استئناف من آخر موضع</span>
+    </div>
+    <audio id="audio" controls preload="metadata"></audio>
+    <div class="player-controls">
+      <button id="prevBtn" class="p-btn"><i class="fa-solid fa-backward-step"></i></button>
+      <button id="nextBtn" class="p-btn"><i class="fa-solid fa-forward-step"></i></button>
+      <div class="speed-control">
+        <i class="fa-solid fa-gauge-high"></i>
+        <select id="speedSelect">
+          <option value="0.75">0.75×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.25">1.25×</option>
+          <option value="1.5">1.5×</option>
+          <option value="1.75">1.75×</option>
+          <option value="2">2×</option>
+        </select>
+      </div>
+      <button id="downloadBtn" class="p-btn"><i class="fa-solid fa-download"></i></button>
+    </div>
+  </div>
+
+  <!-- ==================== البيانات والبرمجة (JS) ==================== -->
+  <script>
+    // ---------------- البيانات (DATA) ----------------
+    const AUDIO_BASE = "audio/";
+
+    const ramadanDayNames = [
+      "الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر",
+      "الحادي عشر","الثاني عشر","الثالث عشر","الرابع عشر","الخامس عشر","السادس عشر",
+      "السابع عشر","الثامن عشر","التاسع عشر","العشرون","الحادي والعشرون","الثاني والعشرون",
+      "الثالث والعشرون","الرابع والعشرون","الخامس والعشرون","السادس والعشرون","السابع والعشرون",
+      "الثامن والعشرون","التاسع والعشرون","الثلاثون"
+    ];
+
+    const ramadanDays = ramadanDayNames.map((name, i) => ({
+      title: `دعاء اليوم ${name}`,
+      file: `ramadan/days/day-${String(i + 1).padStart(2, "0")}.mp3`,
+      hijriMonth: "ramadan",
+      hijriDays: [i + 1]
+    }));
+
+    const DATA = {
+      rajab: {
+        title: "شهر رجب",
+        sections: [
+          { title: "فضـل صـوم رجـب", file: "rajab/01-fadl-sawm-rajab.mp3", hijriMonth: "rajab", hijriDays: "all" },
+          { title: "الأعمال المشتركة (أدعية تُقرأ كل يوم)", file: "rajab/02-aamal-mushtaraka.mp3", hijriMonth: "all", hijriDays: "all" },
+          { title: "أعمال ليلة الرغائب", file: "rajab/03-laylat-al-raghaib.mp3", hijriMonth: "rajab", hijriDays: [1] },
+          { title: "أعمال العشرة الأولى", file: "rajab/04-ashara-ula.mp3", hijriMonth: "rajab", hijriDays: [1,2,3,4,5,6,7,8,9,10] },
+          { title: "أعمال ليلة ١١ من رجب فما بعد", file: "rajab/05-laylat-11.mp3", hijriMonth: "rajab", hijriDays: [11,12,13,14,15,16,17,18,19,20] },
+          { title: "أعمال ليالي البيض", file: "rajab/06-layali-al-bid.mp3", hijriMonth: "rajab", hijriDays: [13,14,15] },
+          { title: "عمل أم داود", file: "rajab/07-amal-um-dawud.mp3", hijriMonth: "rajab", hijriDays: [13,14,15] },
+          { title: "أعمال ليلة ٢١ من رجب فما بعد", file: "rajab/08-laylat-21.mp3", hijriMonth: "rajab", hijriDays: [21,22,23,24,25,26] },
+          { title: "أعمال ليلة ٢٧ من رجب (ليلة المبعث)", file: "rajab/09-laylat-27.mp3", hijriMonth: "rajab", hijriDays: [27] },
+          { title: "أعمال يوم ٢٧ من رجب (يوم المبعث)", file: "rajab/10-yawm-27.mp3", hijriMonth: "rajab", hijriDays: [27] }
+        ]
+      },
+      shaban: {
+        title: "شهر شعبان",
+        sections: [
+          { title: "فضل صوم شعبان", file: "shaban/01-fadl-sawm.mp3", hijriMonth: "shaban", hijriDays: "all" },
+          { title: "الأعمال المشتركة", file: "shaban/02-aamal-mushtaraka.mp3", hijriMonth: "shaban", hijriDays: "all" },
+          { title: "مناجاة أمير المؤمنين (ع) والصلوات عند الزوال كل يوم", file: "shaban/03-munajat-ali.mp3", hijriMonth: "shaban", hijriDays: "all" },
+          { title: "أعمال الليلة الأولى والثانية واليوم الأول", file: "shaban/04-laylat-1-2.mp3", hijriMonth: "shaban", hijriDays: [1,2] },
+          { title: "أعمال ليلة ويوم ولادة الإمام الحسين (ع)", file: "shaban/05-wiladat-hussein.mp3", hijriMonth: "shaban", hijriDays: [3] },
+          { title: "أعمال الليلة ٤ إلى ١٠ من شعبان", file: "shaban/06-laylat-4-10.mp3", hijriMonth: "shaban", hijriDays: [4,5,6,7,8,9,10] },
+          { title: "أعمال ليلة ١١ إلى ليلة ١٤", file: "shaban/07-laylat-11-14.mp3", hijriMonth: "shaban", hijriDays: [11,12,13,14] },
+          { title: "أعمال ليلة ويوم النصف من شعبان (ولادة الإمام المهدي عج)", file: "shaban/08-nisf-shaban.mp3", hijriMonth: "shaban", hijriDays: [15] },
+          { title: "زيارة الإمام الحسين (ع) في النصف من شعبان", file: "shaban/09-ziyarat-hussein-nisf.mp3", hijriMonth: "shaban", hijriDays: [15] },
+          { title: "أعمال ليلة ١٦ إلى ليلة ٢٠", file: "shaban/10-laylat-16-20.mp3", hijriMonth: "shaban", hijriDays: [16,17,18,19,20] },
+          { title: "أعمال ليلة ٢١ إلى ٢٨ من شعبان", file: "shaban/11-laylat-21-28.mp3", hijriMonth: "shaban", hijriDays: [21,22,23,24,25,26,27,28] },
+          { title: "عمل ثلاثة أيام في آخر الشهر", file: "shaban/12-thalathat-ayyam.mp3", hijriMonth: "shaban", hijriDays: [28,29,30] }
+        ]
+      },
+      ramadan: {
+        title: "شهر رمضان المبارك",
+        sections: [
+          { title: "فضل شهر رمضان", file: "ramadan/01-fadl-shahr.mp3", hijriMonth: "ramadan", hijriDays: "all" },
+          { title: "الأدعية بعد الصلوات اليومية", file: "ramadan/02-adaia-baad-salat.mp3", hijriMonth: "ramadan", hijriDays: "all" },
+          { title: "الأدعية عند الإفطار", file: "ramadan/03-adaia-iftar.mp3", hijriMonth: "ramadan", hijriDays: "all" },
+          { title: "الأدعية في الليالي", file: "ramadan/04-adaia-layali.mp3", hijriMonth: "ramadan", hijriDays: "all" },
+          { title: "دعاء المباهلة (البهاء)", file: "ramadan/05-dua-al-baha.mp3", hijriMonth: "ramadan", hijriDays: "all" },
+          { title: "دعاء أبي حمزة الثمالي", file: "ramadan/06-dua-abi-hamza.mp3", hijriMonth: "ramadan", hijriDays: "all" },
+          { title: "دعاء إدريس النبي (يقرأ في السحر)", file: "ramadan/07-dua-idris.mp3", hijriMonth: "ramadan", hijriDays: "all" },
+          { title: "أدعية الأيام (٣٠ مقطع)", items: ramadanDays },
+          { title: "دعاء قبل وبعد قراءة القرآن وختمه", file: "ramadan/09-dua-quran.mp3", hijriMonth: "ramadan", hijriDays: "all" },
+          { title: "الأعمال الخاصة بالعشرة الأولى", file: "ramadan/10-ashara-ula.mp3", hijriMonth: "ramadan", hijriDays: [1,2,3,4,5,6,7,8,9,10] },
+          { title: "الأعمال الخاصة بالعشرة الثانية", file: "ramadan/11-ashara-thaniya.mp3", hijriMonth: "ramadan", hijriDays: [11,12,13,14,15,16,17,18,19,20] },
+          { title: "أعمال ليلة القدر الأولى", file: "ramadan/12-laylat-qadr-1.mp3", hijriMonth: "ramadan", hijriDays: [19] },
+          { title: "الأعمال الخاصة بالعشرة الثالثة", file: "ramadan/13-ashara-thalitha.mp3", hijriMonth: "ramadan", hijriDays: [21,22,23,24,25,26,27,28,29,30] },
+          { title: "أعمال ليلة القدر الثانية", file: "ramadan/14-laylat-qadr-2.mp3", hijriMonth: "ramadan", hijriDays: [21] },
+          { title: "أعمال ليلة القدر الثالثة", file: "ramadan/15-laylat-qadr-3.mp3", hijriMonth: "ramadan", hijriDays: [23] },
+          { title: "عمل آخر جمعة من الشهر", file: "ramadan/16-akhir-juma.mp3", hijriMonth: "ramadan", hijriDays: [25,26,27,28,29,30] },
+          { title: "وداع شهر رمضان", file: "ramadan/17-wida-ramadan.mp3", hijriMonth: "ramadan", hijriDays: [30] }
+        ]
+      }
+    };
+
+    // ---------------- البرمجة (JS) ----------------
+    const $ = (sel) => document.querySelector(sel);
+
+    const homeView = $("#homeView");
+    const monthView = $("#monthView");
+    const favoritesView = $("#favoritesView");
+    const monthTitle = $("#monthTitle");
+    const contentEl = $("#content");
+    const favoritesContent = $("#favoritesContent");
+    const todayCard = $("#todayCard");
+    const todayDate = $("#todayDate");
+    const todayContent = $("#todayContent");
+    const searchEl = $("#search");
+    const audioEl = $("#audio");
+    const playerEl = $("#player");
+    const playerTitle = $("#playerTitle");
+    const playerSub = $("#playerSub");
+    const resumeBadge = $("#resumeBadge");
+    const prevBtn = $("#prevBtn");
+    const nextBtn = $("#nextBtn");
+    const downloadBtn = $("#downloadBtn");
+    const speedSelect = $("#speedSelect");
+    const themeToggle = $("#themeToggle");
+    const favHeaderBtn = $("#favHeaderBtn");
+    const favCount = $("#favCount");
+
+    const LS = {
+      theme: "aamal_theme",
+      speed: "aamal_speed",
+      positions: "aamal_positions",
+      lastPlayed: "aamal_last_played",
+      favorites: "aamal_favorites",
+      data: "aamal_data"
+    };
+
+    let currentMonth = null;
+    let currentPlaylist = [];
+    let currentIndex = -1;
+    let currentKey = null;
+    let currentFile = null;
+
+    // دمج البيانات من لوحة التحكم (إن وجدت)
+    function loadSavedData() {
+      try {
+        const saved = localStorage.getItem(LS.data);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === "object") {
+            Object.keys(parsed).forEach((k) => { DATA[k] = parsed[k]; });
+          }
+        }
+      } catch (e) { console.warn("خطأ في تحميل البيانات المحفوظة:", e); }
+    }
+
+    // التخزين المحلي للمواضع
+    function loadPositions() {
+      try { return JSON.parse(localStorage.getItem(LS.positions) || "{}"); }
+      catch { return {}; }
+    }
+    function savePosition(key, time) {
+      if (!key || !time || time < 5) return;
+      const all = loadPositions();
+      all[key] = { time: Math.floor(time), date: Date.now() };
+      const cutoff = Date.now() - 90 * 24 * 3600 * 1000;
+      Object.keys(all).forEach((k) => { if (all[k].date < cutoff) delete all[k]; });
+      try { localStorage.setItem(LS.positions, JSON.stringify(all)); } catch {}
+    }
+    function getPosition(key) {
+      const all = loadPositions();
+      return all[key] ? all[key].time : 0;
+    }
+    function clearPosition(key) {
+      const all = loadPositions();
+      delete all[key];
+      try { localStorage.setItem(LS.positions, JSON.stringify(all)); } catch {}
+    }
+
+    // المفضلة
+    function loadFavorites() {
+      try { return JSON.parse(localStorage.getItem(LS.favorites) || "[]"); }
+      catch { return []; }
+    }
+    function saveFavorites(favs) {
+      try { localStorage.setItem(LS.favorites, JSON.stringify(favs)); } catch {}
+    }
+    function isFavorite(key) { return loadFavorites().some((f) => f.key === key); }
+    function toggleFavorite(item) {
+      let favs = loadFavorites();
+      const idx = favs.findIndex((f) => f.key === item.key);
+      if (idx >= 0) { favs.splice(idx, 1); } 
+      else {
+        favs.unshift({ key: item.key, title: item.title, file: item.file, month: currentMonth, parent: item.parent || null, savedAt: Date.now() });
+      }
+      saveFavorites(favs);
+      updateFavCount();
+      markFavorites();
+      if (!favoritesView.hidden) renderFavorites();
+    }
+    function updateFavCount() {
+      const n = loadFavorites().length;
+      favCount.textContent = n;
+    }
+    function markFavorites() {
+      document.querySelectorAll(".fav-btn").forEach((btn) => {
+        const active = isFavorite(btn.dataset.favKey);
+        btn.classList.toggle("active", active);
+        btn.innerHTML = active ? '<i class="fa-solid fa-heart"></i>' : '<i class="fa-regular fa-heart"></i>';
+      });
+    }
+
+    // الوضع الليلي
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      themeToggle.innerHTML = theme === "dark" ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+      try { localStorage.setItem(LS.theme, theme); } catch {}
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = theme === "dark" ? "#0F1714" : "#1A4331";
+    }
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem(LS.theme); } catch {}
+      if (!saved) saved = window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      applyTheme(saved);
+    }
+    themeToggle.addEventListener("click", () => {
+      applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+
+    // السرعة
+    function initSpeed() {
+      let saved = "1";
+      try { saved = localStorage.getItem(LS.speed) || "1"; } catch {}
+      speedSelect.value = saved;
+      audioEl.playbackRate = parseFloat(saved);
+    }
+    speedSelect.addEventListener("change", () => {
+      audioEl.playbackRate = parseFloat(speedSelect.value);
+      try { localStorage.setItem(LS.speed, speedSelect.value); } catch {}
+    });
+
+    // التنقل
+    function hideAll() {
+      homeView.hidden = true;
+      monthView.hidden = true;
+      favoritesView.hidden = true;
+    }
+    function showHome() {
+      hideAll();
+      homeView.hidden = false;
+      currentMonth = null;
+      searchEl.value = "";
+      renderToday();
+    }
+    function showMonth(monthKey) {
+      hideAll();
+      monthView.hidden = false;
+      currentMonth = monthKey;
+      monthTitle.textContent = DATA[monthKey].title;
+      searchEl.value = "";
+      renderMonth(monthKey);
+    }
+    function showFavorites() {
+      hideAll();
+      favoritesView.hidden = false;
+      renderFavorites();
+    }
+
+    document.querySelectorAll(".month-card").forEach((card) => {
+      card.addEventListener("click", () => showMonth(card.dataset.month));
+    });
+    $("#backBtn").addEventListener("click", showHome);
+    $("#backFromFav").addEventListener("click", showHome);
+    favHeaderBtn.addEventListener("click", showFavorites);
+
+    // التاريخ الهجري
+    function getHijriToday() {
+      try {
+        const fmt = new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" });
+        const parts = fmt.formatToParts(new Date());
+        const day = parseInt(parts.find((p) => p.type === "day").value);
+        const month = parseInt(parts.find((p) => p.type === "month").value);
+        const year = parseInt(parts.find((p) => p.type === "year").value);
+        const map = { 7: "rajab", 8: "shaban", 9: "ramadan" };
+        return { day, month, year, monthKey: map[month] || null };
+      } catch { return null; }
+    }
+    const hijriMonthNames = { 7: "رجب", 8: "شعبان", 9: "رمضان" };
+
+    function getTodayActs() {
+      const today = getHijriToday();
+      if (!today || !today.monthKey) return { today, acts: [] };
+      const acts = [];
+      Object.keys(DATA).forEach((monthKey) => {
+        DATA[monthKey].sections.forEach((sec, si) => {
+          const checkItem = (item, parentTitle, key) => {
+            const m = item.hijriMonth;
+            const d = item.hijriDays;
+            if (!m && !d) return;
+            const monthOK = m === "all" || m === today.monthKey;
+            const dayOK = d === "all" || (Array.isArray(d) && d.includes(today.day));
+            if (monthOK && dayOK) acts.push({ ...item, parent: parentTitle, month: monthKey, key });
+          };
+          if (sec.items && sec.items.length) {
+            sec.items.forEach((it, ii) => checkItem(it, sec.title, `${monthKey}-${si}-${ii}`));
+          } else {
+            checkItem(sec, null, `${monthKey}-${si}`);
+          }
+        });
+      });
+      return { today, acts };
+    }
+
+    function renderToday() {
+      const { today, acts } = getTodayActs();
+      if (!today || !today.monthKey || acts.length === 0) {
+        todayCard.hidden = true;
+        return;
+      }
+      todayCard.hidden = false;
+      todayDate.textContent = `${today.day} ${hijriMonthNames[today.month]} ${today.year}هـ`;
+
+      todayContent.innerHTML = "";
+      currentPlaylist = [];
+      acts.forEach((item, idx) => {
+        const itemEl = { ...item, key: `today-${idx}` };
+        currentPlaylist.push(itemEl);
+        const row = document.createElement("div");
+        row.className = "today-act";
+        const title = document.createElement("span");
+        title.className = "today-act-title";
+        title.innerHTML = item.title + (item.parent ? ` <small>— ${item.parent}</small>` : "");
+        row.appendChild(title);
+        row.appendChild(makeFavBtn(itemEl));
+        row.appendChild(makePlayBtn(itemEl));
+        todayContent.appendChild(row);
+      });
+    }
+
+    // رسم المفضلة
+    function renderFavorites() {
+      const favs = loadFavorites();
+      favoritesContent.innerHTML = "";
+      currentPlaylist = [];
+
+      if (favs.length === 0) {
+        favoritesContent.innerHTML = `
+          <div class="empty-fav">
+            <i class="fa-regular fa-heart"></i>
+            <p>لا توجد مقاطع في المفضلة بعد.</p>
+            <p style="font-size:13px">اضغط على القلب بجانب أي دعاء لإضافته.</p>
+          </div>`;
+        return;
+      }
+
+      favs.forEach((fav, idx) => {
+        const itemEl = { ...fav, key: fav.key };
+        currentPlaylist.push(itemEl);
+        const row = document.createElement("div");
+        row.className = "section";
+        const header = document.createElement("div");
+        header.className = "section-header no-items";
+        const title = document.createElement("span");
+        title.className = "section-title";
+        const monthName = DATA[fav.month]?.title || "";
+        title.innerHTML = fav.title + ` <small>— ${monthName}${fav.parent ? " • " + fav.parent : ""}</small>`;
+        header.appendChild(title);
+        header.appendChild(makeFavBtn(itemEl));
+        if (itemEl.file) header.appendChild(buildDownloadBtn(itemEl));
+        header.appendChild(makePlayBtn(itemEl));
+        row.appendChild(header);
+        favoritesContent.appendChild(row);
+      });
+      markPlaying();
+      markFavorites();
+    }
+
+    // أدوات مساعدة
+    function flatPlayables(sections, monthKey) {
+      const list = [];
+      sections.forEach((sec, si) => {
+        if (sec.items && sec.items.length) {
+          sec.items.forEach((it, ii) => {
+            if (it.file) list.push({ ...it, parent: sec.title, key: `${monthKey}-${si}-${ii}` });
+          });
+        } else if (sec.file) {
+          list.push({ ...sec, parent: null, key: `${monthKey}-${si}` });
+        }
+      });
+      return list;
+    }
+
+    function markPlaying() {
+      document.querySelectorAll(".play-btn").forEach((btn) => {
+        const isCur = btn.dataset.key === currentKey;
+        btn.classList.toggle("playing", isCur);
+        btn.innerHTML = isCur && !audioEl.paused ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
+      });
+    }
+
+    function makeFavBtn(item) {
+      const btn = document.createElement("button");
+      btn.className = "fav-btn";
+      btn.dataset.favKey = item.key;
+      const active = isFavorite(item.key);
+      btn.innerHTML = active ? '<i class="fa-solid fa-heart"></i>' : '<i class="fa-regular fa-heart"></i>';
+      if (active) btn.classList.add("active");
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleFavorite(item);
+      });
+      return btn;
+    }
+
+    function buildDownloadBtn(item) {
+      const btn = document.createElement("button");
+      btn.className = "dl-btn";
+      btn.innerHTML = '<i class="fa-solid fa-download"></i>';
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!item.file) return;
+        const a = document.createElement("a");
+        a.href = AUDIO_BASE + item.file;
+        a.download = item.file.split("/").pop();
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+      return btn;
+    }
+
+    // التشغيل
+    function playItem(item) {
+      if (!item.file) return;
+      currentKey = item.key;
+      currentFile = item.file;
+      audioEl.src = AUDIO_BASE + item.file;
+      playerEl.hidden = false;
+      playerTitle.textContent = item.title;
+      playerSub.textContent = item.parent || "";
+
+      const savedTime = getPosition(item.key);
+      if (savedTime > 5) {
+        resumeBadge.hidden = false;
+        const onMeta = () => {
+          try { audioEl.currentTime = savedTime; } catch {}
+          audioEl.removeEventListener("loadedmetadata", onMeta);
+        };
+        audioEl.addEventListener("loadedmetadata", onMeta);
+      } else {
+        resumeBadge.hidden = true;
+      }
+
+      const idx = currentPlaylist.findIndex((p) => p.key === item.key);
+      if (idx !== -1) {
+        currentIndex = idx;
+        prevBtn.disabled = currentIndex <= 0;
+        nextBtn.disabled = currentIndex >= currentPlaylist.length - 1;
+      }
+
+      audioEl.playbackRate = parseFloat(speedSelect.value);
+      audioEl.play().catch((err) => {
+        console.warn("تعذّر التشغيل:", err);
+        playerTitle.textContent = "⚠ تعذّر تشغيل الملف";
+      });
+
+      try { localStorage.setItem(LS.lastPlayed, JSON.stringify({ key: item.key, month: currentMonth })); } catch {}
+      markPlaying();
+    }
+
+    function playNext() { if (currentIndex < currentPlaylist.length - 1) playItem(currentPlaylist[currentIndex + 1]); }
+    function playPrev() { if (currentIndex > 0) playItem(currentPlaylist[currentIndex - 1]); }
+
+    function makePlayBtn(item) {
+      const btn = document.createElement("button");
+      btn.className = "play-btn";
+      btn.dataset.key = item.key || "";
+      btn.innerHTML = '<i class="fa-solid fa-play"></i>';
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (currentKey === item.key) {
+          if (audioEl.paused) audioEl.play();
+          else audioEl.pause();
+        } else {
+          playItem(item);
+        }
+      });
+      return btn;
+    }
+
+    // رسم الشهر
+    function renderMonth(monthKey) {
+      contentEl.innerHTML = "";
+      currentPlaylist = flatPlayables(DATA[monthKey].sections, monthKey);
+      currentIndex = currentPlaylist.findIndex((p) => p.key === currentKey);
+
+      DATA[monthKey].sections.forEach((sec, si) => {
+        const sectionEl = document.createElement("div");
+        sectionEl.className = "section";
+        const hasItems = sec.items && sec.items.length > 0;
+        const header = document.createElement("div");
+        header.className = "section-header" + (hasItems ? "" : " no-items");
+
+        const title = document.createElement("span");
+        title.className = "section-title";
+        title.textContent = sec.title;
+        header.appendChild(title);
+
+        if (hasItems) {
+          const toggle = document.createElement("span");
+          toggle.className = "section-toggle";
+          toggle.innerHTML = '<i class="fa-solid fa-chevron-down"></i>';
+          header.appendChild(toggle);
+          header.addEventListener("click", () => sectionEl.classList.toggle("open"));
+        } else {
+          const item = currentPlaylist.find((p) => p.key === `${monthKey}-${si}`);
+          if (item) {
+            header.appendChild(makeFavBtn(item));
+            header.appendChild(buildDownloadBtn(item));
+            header.appendChild(makePlayBtn(item));
+          }
+        }
+        sectionEl.appendChild(header);
+
+        if (hasItems) {
+          const body = document.createElement("div");
+          body.className = "section-body";
+          sec.items.forEach((it, ii) => {
+            const sub = currentPlaylist.find((p) => p.key === `${monthKey}-${si}-${ii}`);
+            if (!sub) return;
+            const row = document.createElement("div");
+            row.className = "sub-item";
+            const t = document.createElement("span");
+            t.className = "sub-title";
+            t.textContent = it.title;
+            row.appendChild(t);
+            row.appendChild(makeFavBtn(sub));
+            row.appendChild(buildDownloadBtn(sub));
+            row.appendChild(makePlayBtn(sub));
+            body.appendChild(row);
+          });
+          sectionEl.appendChild(body);
+        }
+        contentEl.appendChild(sectionEl);
+      });
+      markPlaying();
+      markFavorites();
+    }
+
+    // البحث
+    function renderSearch(query) {
+      if (!currentMonth) return;
+      const q = query.trim();
+      if (!q) { renderMonth(currentMonth); return; }
+
+      contentEl.innerHTML = "";
+      currentPlaylist = [];
+      let found = 0;
+
+      DATA[currentMonth].sections.forEach((sec, si) => {
+        const push = (item, parent) => {
+          const itemEl = { ...item, parent: parent || null, key: `${currentMonth}-search-${found}` };
+          currentPlaylist.push(itemEl);
+          const row = document.createElement("div");
+          row.className = "section";
+          const header = document.createElement("div");
+          header.className = "section-header no-items";
+          const t = document.createElement("span");
+          t.className = "section-title";
+          t.innerHTML = item.title + (parent ? ` <small>— ${parent}</small>` : "");
+          header.appendChild(t);
+          header.appendChild(makeFavBtn(itemEl));
+          if (itemEl.file) header.appendChild(buildDownloadBtn(itemEl));
+          header.appendChild(makePlayBtn(itemEl));
+          row.appendChild(header);
+          contentEl.appendChild(row);
+          found++;
+        };
+        if (sec.items) sec.items.forEach((it) => { if (it.title.includes(q)) push(it, sec.title); });
+        else if (sec.title.includes(q)) push(sec, null);
+      });
+
+      if (found === 0) {
+        contentEl.innerHTML = `<div class="section"><div class="section-header no-items"><span class="section-title">لا توجد نتائج</span></div></div>`;
+      }
+      markPlaying();
+      markFavorites();
+    }
+    searchEl.addEventListener("input", (e) => renderSearch(e.target.value));
+
+    // أحداث المشغل
+    prevBtn.addEventListener("click", playPrev);
+    nextBtn.addEventListener("click", playNext);
+    downloadBtn.addEventListener("click", () => {
+      if (!currentFile) return;
+      const a = document.createElement("a");
+      a.href = AUDIO_BASE + currentFile;
+      a.download = currentFile.split("/").pop();
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+
+    audioEl.addEventListener("play", markPlaying);
+    audioEl.addEventListener("pause", markPlaying);
+    audioEl.addEventListener("ended", () => {
+      if (currentKey) clearPosition(currentKey);
+      if (currentIndex >= 0 && currentIndex < currentPlaylist.length - 1) playNext();
+      else markPlaying();
+    });
+
+    let lastSaved = 0;
+    audioEl.addEventListener("timeupdate", () => {
+      if (!currentKey) return;
+      const now = Date.now();
+      if (now - lastSaved > 5000 && audioEl.currentTime > 5) {
+        lastSaved = now;
+        savePosition(currentKey, audioEl.currentTime);
+      }
+    });
+    audioEl.addEventListener("pause", () => {
+      if (currentKey && audioEl.currentTime > 5 && !audioEl.ended) {
+        savePosition(currentKey, audioEl.currentTime);
+      }
+    });
+    window.addEventListener("beforeunload", () => {
+      if (currentKey && audioEl.currentTime > 5 && !audioEl.ended) {
+        savePosition(currentKey, audioEl.currentTime);
+      }
+    });
+
+    // التشغيل الأولي
+    loadSavedData();
+    initTheme();
+    initSpeed();
+    updateFavCount();
+    showHome();
+  </script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+const $ = (sel) => document.querySelector(sel);
+const LS_DATA = "aamal_data";
+const LS_THEME = "aamal_theme";
+const LS_FAV = "aamal_favorites";
+
+let workingData = null;
+
+// ==================== إعداد قاعدة البيانات (IndexedDB) ====================
+window.dbPromise = new Promise((resolve, reject) => {
+  const request = indexedDB.open("AamalAudioDB", 1);
+  request.onupgradeneeded = (e) => {
+    const db = e.target.result;
+    if (!db.objectStoreNames.contains("audio")) db.createObjectStore("audio");
+  };
+  request.onsuccess = () => resolve(request.result);
+  request.onerror = () => reject(request.error);
+});
+
+async function saveAudioToDB(key, fileBlob) {
+  const db = await window.dbPromise;
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("audio", "readwrite");
+    tx.objectStore("audio").put(fileBlob, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+// ==================== الوضع الليلي ====================
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $("#themeToggle").innerHTML = theme === "dark" ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+  localStorage.setItem(LS_THEME, theme);
+}
+function initTheme() {
+  const saved = localStorage.getItem(LS_THEME) || (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  applyTheme(saved);
+}
+$("#themeToggle").addEventListener("click", () => {
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+});
+
+// ==================== تحميل البيانات ====================
+function loadWorkingData() {
+  workingData = JSON.parse(JSON.stringify(DATA));
+  const saved = localStorage.getItem(LS_DATA);
+  if (saved) {
+    try { workingData = JSON.parse(saved); } catch (e) {}
+  }
+}
+
+function persist() {
+  localStorage.setItem(LS_DATA, JSON.stringify(workingData));
+  setStatus("✅ تم الحفظ في المتصفح. استخدم 'تصدير data.js' لنشره.", "ok");
+}
+
+let statusTimer;
+function setStatus(msg, type) {
+  const el = $("#status");
+  el.textContent = msg;
+  el.className = "admin-status " + type;
+  el.hidden = false;
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => { el.hidden = true; }, 5000);
+}
+
+// ==================== التبويبات ====================
+document.querySelectorAll(".admin-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".admin-tab").forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+    document.querySelectorAll(".admin-panel").forEach((p) => p.classList.remove("active"));
+    document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
+    
+    if (tab.dataset.tab === "json") $("#jsonEditor").value = JSON.stringify(workingData, null, 2);
+    if (tab.dataset.tab === "favorites") renderAdminFavorites();
+  });
+});
+
+// ==================== المحرر المرئي ====================
+function renderVisual() {
+  const root = $("#visualEditor");
+  root.innerHTML = "";
+  const monthNames = { rajab: "🌙 رجب", shaban: "🌕 شعبان", ramadan: "⭐ رمضان" };
+
+  Object.keys(workingData).forEach((monthKey) => {
+    const month = workingData[monthKey];
+    const block = document.createElement("div");
+    block.className = "admin-month-block";
+    block.innerHTML = `<div class="admin-month-header">${monthNames[monthKey] || month.title}</div>`;
+
+    month.sections.forEach((sec, si) => {
+      const row = document.createElement("div");
+      row.className = "admin-section-row";
+
+      const info = document.createElement("div");
+      info.style.flex = "1";
+      info.innerHTML = `<span class="admin-section-title">${sec.title}</span>
+        <span class="admin-section-meta">${sec.file ? '📄 ' + sec.file.split('/').pop() : ''} ${sec.items ? '🎵 ' + sec.items.length + ' مقطع' : ''}</span>`;
+      row.appendChild(info);
+
+      // أزرار التحكم
+      const btnEdit = document.createElement("button");
+      btnEdit.className = "admin-icon-btn"; btnEdit.innerHTML = '<i class="fa-solid fa-pen"></i>';
+      btnEdit.onclick = () => openSectionEditor(monthKey, si);
+
+      const btnUp = document.createElement("button");
+      btnUp.className = "admin-icon-btn"; btnUp.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+      btnUp.onclick = () => { if (si > 0) { [month.sections[si-1], month.sections[si]] = [month.sections[si], month.sections[si-1]]; renderVisual(); } };
+
+      const btnDown = document.createElement("button");
+      btnDown.className = "admin-icon-btn"; btnDown.innerHTML = '<i class="fa-solid fa-arrow-down"></i>';
+      btnDown.onclick = () => { if (si < month.sections.length - 1) { [month.sections[si+1], month.sections[si]] = [month.sections[si], month.sections[si+1]]; renderVisual(); } };
+
+      const btnDel = document.createElement("button");
+      btnDel.className = "admin-icon-btn danger"; btnDel.innerHTML = '<i class="fa-solid fa-trash"></i>';
+      btnDel.onclick = () => { if (confirm("حذف هذا القسم؟")) { month.sections.splice(si, 1); renderVisual(); } };
+
+      row.appendChild(btnEdit); row.appendChild(btnUp); row.appendChild(btnDown); row.appendChild(btnDel);
+      block.appendChild(row);
+    });
+
+    const addBtn = document.createElement("button");
+    addBtn.className = "admin-add-btn"; addBtn.textContent = "+ إضافة قسم جديد";
+    addBtn.onclick = () => openSectionEditor(monthKey, -1);
+    block.appendChild(addBtn);
+    root.appendChild(block);
+  });
+}
+
+// ==================== محرر القسم ====================
+function openSectionEditor(monthKey, sectionIdx) {
+  const isNew = sectionIdx === -1;
+  const sec = isNew ? { title: "", file: "" } : JSON.parse(JSON.stringify(workingData[monthKey].sections[sectionIdx]));
+  
+  $("#modalTitle").textContent = isNew ? "إضافة قسم" : "تعديل قسم";
+  $("#modalBody").innerHTML = `
+    <div class="form-group"><label>عنوان القسم</label><input type="text" id="f_title" value="${sec.title || ''}"></div>
+    <div class="form-group">
+      <label>مسار الملف الصوتي (أو اسم الملف المرفوع)</label>
+      <div style="display:flex; gap:10px">
+        <input type="text" id="f_file" value="${sec.file || ''}" placeholder="مثال: rajab/01.mp3" style="flex:1">
+        <button type="button" id="uploadAudioBtn" class="admin-btn primary" style="padding: 0 15px"><i class="fa-solid fa-upload"></i> رفع</button>
+      </div>
+      <div class="hint">يمكنك رفع ملف تجريبي ليُحفظ في متصفحك، أو كتابة مسار الملف في الاستضافة.</div>
+      <input type="file" id="audioFileInput" accept="audio/*" hidden>
+    </div>
+    <div class="form-group">
+      <label>الشهر الهجري للتذكير</label>
+      <select id="f_hijriMonth">
+        <option value="">— بدون —</option>
+        <option value="rajab" ${sec.hijriMonth === 'rajab' ? 'selected' : ''}>رجب</option>
+        <option value="shaban" ${sec.hijriMonth === 'shaban' ? 'selected' : ''}>شعبان</option>
+        <option value="ramadan" ${sec.hijriMonth === 'ramadan' ? 'selected' : ''}>رمضان</option>
+        <option value="all" ${sec.hijriMonth === 'all' ? 'selected' : ''}>كل الأشهر</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>أيام التذكير</label>
+      <input type="text" id="f_hijriDays" value="${Array.isArray(sec.hijriDays) ? sec.hijriDays.join(',') : (sec.hijriDays || '')}" placeholder="مثال: 1,2,3 أو all">
+    </div>
+    <div class="form-group">
+      <label><input type="checkbox" id="f_hasItems" ${sec.items ? 'checked' : ''}> يحتوي على مقاطع فرعية</label>
+    </div>
+    <div id="itemsSection" style="display:${sec.items ? 'block' : 'none'}">
+      <div class="form-group"><label>المقاطع الفرعية</label><div id="subItemsList"></div>
+        <button type="button" id="addSubItemBtn" class="admin-btn" style="margin-top:8px">+ إضافة مقطع</button>
+      </div>
+    </div>
+  `;
+
+  let subItems = sec.items ? JSON.parse(JSON.stringify(sec.items)) : [];
+  function renderSubItems() {
+    const list = $("#subItemsList"); list.innerHTML = "";
+    subItems.forEach((it, i) => {
+      const div = document.createElement("div"); div.style.cssText = "display:flex; gap:5px; margin-bottom:5px;";
+      div.innerHTML = `<input type="text" value="${it.title || ''}" placeholder="العنوان" style="flex:1" oninput="this.dataset.i=${i}; this.dataset.k='title'">
+                       <input type="text" value="${it.file || ''}" placeholder="المسار" style="flex:1" oninput="this.dataset.i=${i}; this.dataset.k='file'">
+                       <button type="button" class="admin-icon-btn danger" onclick="this.parentElement.remove()"><i class="fa-solid fa-xmark"></i></button>`;
+      // Note: Simplified binding for brevity, in a real app use addEventListener
+      div.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          subItems[e.target.dataset.i][e.target.dataset.k] = e.target.value;
+        });
+      });
+      list.appendChild(div);
+    });
+  }
+  renderSubItems();
+
+  $("#addSubItemBtn").onclick = () => { subItems.push({ title: "", file: "" }); renderSubItems(); };
+  $("#f_hasItems").onchange = (e) => $("#itemsSection").style.display = e.target.checked ? 'block' : 'none';
+
+  // رفع الملفات
+  $("#uploadAudioBtn").onclick = () => $("#audioFileInput").click();
+  $("#audioFileInput").onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const fakePath = "uploaded/" + file.name;
+    try {
+      await saveAudioToDB(fakePath, file);
+      $("#f_file").value = fakePath;
+      setStatus("✅ تم رفع الملف وحفظه في المتصفح بنجاح", "ok");
+    } catch (err) {
+      setStatus("❌ فشل الرفع: " + err.message, "err");
+    }
+  };
+
+  $("#modalSave").onclick = () => {
+    const title = $("#f_title").value.trim();
+    if (!title) return alert("أدخل عنوان القسم");
+    const newSec = { title };
+    const file = $("#f_file").value.trim();
+    if (file) newSec.file = file;
+    const hm = $("#f_hijriMonth").value;
+    if (hm) newSec.hijriMonth = hm;
+    const hd = $("#f_hijriDays").value.trim();
+    if (hd) newSec.hijriDays = hd === 'all' ? 'all' : hd.split(',').map(Number);
+
+    if ($("#f_hasItems").checked) {
+      const clean = subItems.filter(it => it.title.trim());
+      if (clean.length) newSec.items = clean;
+    }
+
+    if (isNew) workingData[monthKey].sections.push(newSec);
+    else workingData[monthKey].sections[sectionIdx] = newSec;
+
+    $("#editModal").hidden = true;
+    renderVisual();
+  };
+
+  $("#modalCancel").onclick = () => $("#editModal").hidden = true;
+  $("#editModal").hidden = false;
+}
+
+// ==================== أدوات التصدير والحفظ ====================
+$("#saveBtn").onclick = persist;
+$("#exportBtn").onclick = () => {
+  const content = "const AUDIO_BASE = \"audio/\";\n\nconst DATA = " + JSON.stringify(workingData, null, 2) + ";\n";
+  const blob = new Blob([content], { type: "text/javascript;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "data.js"; a.click();
+  setStatus("✅ تم تصدير الملف، ضعه في الاستضافة.", "ok");
+};
+
+$("#importBtn").onclick = () => $("#importFile").click();
+$("#importFile").onchange = (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      let text = ev.target.result;
+      if (text.includes("const DATA")) text = text.match(/const\s+DATA\s*=\s*({[\s\S]*});?\s*$/)[1];
+      workingData = JSON.parse(text);
+      renderVisual(); persist();
+    } catch (err) { setStatus("❌ خطأ في الملف", "err"); }
+  };
+  reader.readAsText(file);
+};
+
+$("#resetBtn").onclick = () => {
+  if (confirm("إعادة تعيين البيانات؟")) {
+    localStorage.removeItem(LS_DATA);
+    loadWorkingData();
+    renderVisual();
+  }
+};
+
+$("#applyJsonBtn").onclick = () => {
+  try {
+    workingData = JSON.parse($("#jsonEditor").value);
+    renderVisual(); setStatus("✅ تم التطبيق", "ok");
+  } catch (e) { setStatus("❌ JSON غير صالح", "err"); }
+};
+
+function renderAdminFavorites() {
+  const root = $("#adminFavContent");
+  const favs = JSON.parse(localStorage.getItem(LS_FAV) || "[]");
+  if (favs.length === 0) return root.innerHTML = "<p style='text-align:center'>لا توجد عناصر.</p>";
+  root.innerHTML = favs.map((f, i) => `
+    <div class="admin-section-row">
+      <span class="admin-section-title">${f.title}</span>
+      <button class="admin-icon-btn danger" onclick="removeFav(${i})"><i class="fa-solid fa-trash"></i></button>
+    </div>
+  `).join("");
+}
+
+window.removeFav = (i) => {
+  const favs = JSON.parse(localStorage.getItem(LS_FAV) || "[]");
+  favs.splice(i, 1);
+  localStorage.setItem(LS_FAV, JSON.stringify(favs));
+  renderAdminFavorites();
+};
+
+// التهيئة
+initTheme();
+loadWorkingData();
+renderVisual();
