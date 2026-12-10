@@ -60,16 +60,16 @@
     .main-header {
       background: linear-gradient(135deg, #113122 0%, #1A4331 100%);
       color: #fff;
-      padding: 10px 20px 22px;
-      border-bottom-left-radius: 30px;
-      border-bottom-right-radius: 30px;
+      padding: 6px 16px 16px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
       position: relative;
       text-align: center;
       box-shadow: 0 4px 20px rgba(0,0,0,0.1);
     }
 
-    .header-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
-    .bismillah { color:#F4E8D1; font-family:'Amiri','Tajawal',serif; font-size:19px; font-weight:700; margin-bottom:5px; }
+    .header-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; }
+    .bismillah { color:#F4E8D1; font-family:'Amiri','Tajawal',serif; font-size:17px; font-weight:700; margin-bottom:5px; }
     .menu-wrap { position:relative; }
     .menu-panel { position:absolute; top:50px; right:0; min-width:170px; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow-hover); padding:6px; z-index:200; }
     .menu-panel[hidden] { display:none; }
@@ -119,22 +119,24 @@
     }
 
     .header-content h1 {
-      font-size: 23px;
+      font-size: 20px;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
       letter-spacing: -0.5px;
       color: #F4E8D1;
     }
 
+    .header-content .book-source { font-size: 10px; color: #E8D8B5; opacity: .85; margin: 0 0 4px; }
+
     .header-content .subtitle {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--accent);
       font-weight: 500;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .header-content .note {
-      font-size: 11px;
+      font-size: 10px;
       opacity: 0.7;
       font-weight: 400;
     }
@@ -436,9 +438,7 @@
     }
     .main-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
     .main-footer a:hover { text-decoration: underline; }
-    .main-footer .sep { margin: 0 10px; opacity: 0.5; }
-    .admin-link { font-size: 12px; opacity: 0.8; }
-
+ 
     /* ===== المشغل السفلي ===== */
     .player {
       position: fixed;
@@ -482,8 +482,8 @@
     .speed-control select option { background: var(--primary); color: #fff; }
 
     @media (max-width: 480px) {
-      .header-content h1 { font-size: 21px; }
-      .bismillah { font-size: 17px; }
+      .header-content h1 { font-size: 19px; }
+      .bismillah { font-size: 16px; }
       .month-card { padding: 16px; }
       .month-icon-wrapper { display: none; }
       .month-name { font-size: 17px; }
@@ -506,6 +506,7 @@
     <div class="header-content">
       <p class="bismillah">بسم الله الرحمن الرحيم</p>
       <h1>أعمال الأشهر الثلاثة</h1>
+      <p class="book-source">من كتاب الدعاء والزيارة للإمام الشيرازي (رحمه الله)</p>
       <p class="subtitle">رجب • شعبان • شهر رمضان المبارك</p>
       <p class="note">بصوت سماحة السيد مهدي الحسيني الشيرازي (دامت تأييداته)</p>
     </div>
@@ -592,7 +593,7 @@
       <div id="favoritesContent" class="content"></div>
     </div>
 
-    <footer class="main-footer"><p>من كتاب الدعاء والزيارة للإمام الشيرازي (رحمه الله)</p><p>جميع الحقوق محفوظة لدى مؤسسة العقيلة الثقافية الخيرية</p></footer>
+    <footer class="main-footer"><p>جميع الحقوق محفوظة لدى مؤسسة العقيلة الثقافية الخيرية</p></footer>
   </main>
 
   <!-- المشغل الصوتي -->
@@ -859,7 +860,14 @@
     $("#backBtn").addEventListener("click",()=>history.back());
     $("#backFromFav").addEventListener("click",()=>history.back());
     favHeaderBtn.addEventListener("click",showFavorites);
-    window.addEventListener("popstate",event=>renderRoute(event.state||{view:"home"}));
+    window.addEventListener("popstate",event=>{
+      const route=event.state||{view:"home"};
+      renderRoute(route);
+      if(route.view==="month" && Number.isInteger(route.expanded)) {
+        const section=contentEl.children[route.expanded];
+        if(section) section.classList.add("open");
+      }
+    });
     $("#menuToggle").addEventListener("click",()=>{const p=$("#menuPanel");p.hidden=!p.hidden;$("#menuToggle").setAttribute("aria-expanded",String(!p.hidden));});
     $("#menuHome").addEventListener("click",showHome);
     $("#menuFavorites").addEventListener("click",showFavorites);
@@ -1120,7 +1128,15 @@
           toggle.className = "section-toggle";
           toggle.innerHTML = '<i class="fa-solid fa-chevron-down"></i>';
           header.appendChild(toggle);
-          header.addEventListener("click", () => sectionEl.classList.toggle("open"));
+          header.addEventListener("click", () => {
+            if(sectionEl.classList.contains("open")) {
+              if(history.state && Number.isInteger(history.state.expanded)) history.back();
+              else sectionEl.classList.remove("open");
+            } else {
+              history.pushState({view:"month",month:monthKey,expanded:si},"","#month-"+monthKey+"-section-"+si);
+              sectionEl.classList.add("open");
+            }
+          });
         } else {
           const item = currentPlaylist.find((p) => p.key === `${monthKey}-${si}`);
           if (item) {
