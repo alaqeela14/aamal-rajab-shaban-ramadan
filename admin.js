@@ -187,7 +187,7 @@ function openSectionEditor(monthKey, sectionIdx) {
         <input type="text" id="f_file" value="${sec.file || ''}" placeholder="مثال: rajab/01.mp3" style="flex:1">
         <button type="button" id="uploadAudioBtn" class="admin-btn primary" style="padding: 0 15px"><i class="fa-solid fa-upload"></i> رفع</button>
       </div>
-      <div class="hint">يمكنك رفع ملف تجريبي ليُحفظ في متصفحك، أو كتابة مسار الملف في الاستضافة.</div>
+      <div class="hint">اختر ملفاً صوتياً من هاتفك لرفعه إلى مجلد الصوتيات في الموقع. يلزم رمز GitHub بصلاحية Contents: Read and write.</div>
       <input type="file" id="audioFileInput" accept="audio/*" hidden>
     </div>
     <div class="form-group">
@@ -343,6 +343,7 @@ $("#resetBtn").onclick = () => {
     localStorage.removeItem(LS_DATA);
     loadWorkingData();
     renderVisual();
+    renderDashboard();
   }
 };
 
