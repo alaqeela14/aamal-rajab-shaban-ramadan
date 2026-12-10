@@ -51,6 +51,7 @@ function loadWorkingData() {
 
 function persist() {
   localStorage.setItem(LS_DATA, JSON.stringify(workingData));
+  renderDashboard();
   setStatus("✅ تم الحفظ في المتصفح. استخدم 'تصدير data.js' لنشره.", "ok");
 }
 
@@ -64,18 +65,48 @@ function setStatus(msg, type) {
   statusTimer = setTimeout(() => { el.hidden = true; }, 5000);
 }
 
-// ==================== التبويبات ====================
-document.querySelectorAll(".admin-tab").forEach((tab) => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".admin-tab").forEach((t) => t.classList.remove("active"));
-    tab.classList.add("active");
-    document.querySelectorAll(".admin-panel").forEach((p) => p.classList.remove("active"));
-    document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
-    
-    if (tab.dataset.tab === "json") $("#jsonEditor").value = JSON.stringify(workingData, null, 2);
-    if (tab.dataset.tab === "favorites") renderAdminFavorites();
+// ==================== التنقل بين أقسام لوحة التحكم ====================
+const pageTitles = {dashboard:"الرئيسية",visual:"إدارة الأشهر والأقسام",publish:"إعدادات النشر",json:"محرر البيانات",favorites:"المفضلة",help:"المساعدة"};
+function closeSidebar(){ $("#adminSidebar").classList.remove("open"); $("#sidebarBackdrop").classList.remove("show"); }
+function showAdminTab(name){
+  document.querySelectorAll(".admin-nav-link").forEach(function(item){item.classList.toggle("active",item.dataset.tab===name);});
+  document.querySelectorAll(".admin-panel").forEach(function(panel){panel.classList.toggle("active",panel.id==="tab-"+name);});
+  $("#pageTitle").textContent=pageTitles[name]||"لوحة التحكم";
+  if(name==="json") $("#jsonEditor").value=JSON.stringify(workingData,null,2);
+  if(name==="favorites") renderAdminFavorites();
+  closeSidebar();
+}
+document.querySelectorAll(".admin-nav-link").forEach(function(item){item.addEventListener("click",function(){showAdminTab(item.dataset.tab);});});
+document.querySelectorAll("[data-go-tab]").forEach(function(item){item.addEventListener("click",function(){showAdminTab(item.dataset.goTab);});});
+$("#sidebarToggle").addEventListener("click",function(){$("#adminSidebar").classList.add("open");$("#sidebarBackdrop").classList.add("show");});
+$("#sidebarClose").addEventListener("click",closeSidebar);
+$("#sidebarBackdrop").addEventListener("click",closeSidebar);
+
+function renderDashboard(){
+  var months=Object.keys(workingData||{});
+  var sectionCount=0,workCount=0;
+  months.forEach(function(key){
+    var sections=workingData[key].sections||[];
+    sectionCount+=sections.length;
+    sections.forEach(function(sec){workCount+=sec.items?sec.items.length:(sec.file?1:0);});
   });
-});
+  $("#dashboardStats").innerHTML=
+    '<div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-calendar-days"></i></div><div><strong>'+months.length+'</strong><span>الأشهر المتاحة</span></div></div>'+
+    '<div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div><div><strong>'+sectionCount+'</strong><span>إجمالي الأقسام</span></div></div>'+
+    '<div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-music"></i></div><div><strong>'+workCount+'</strong><span>الأعمال والملفات</span></div></div>';
+  var names={rajab:"شهر رجب",shaban:"شهر شعبان",ramadan:"شهر رمضان"};
+  $("#dashboardMonths").innerHTML=months.map(function(key){
+    return '<article class="month-card"><h3>'+(names[key]||workingData[key].title||key)+'</h3><p>'+(workingData[key].sections||[]).length+' قسماً في هذا الشهر</p><button type="button" data-open-month="'+key+'">عرض الأقسام وإدارتها ←</button></article>';
+  }).join("");
+  document.querySelectorAll("[data-open-month]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      showAdminTab("visual");
+      var index=months.indexOf(btn.dataset.openMonth);
+      var blocks=document.querySelectorAll(".admin-month-block");
+      if(blocks[index]) blocks[index].scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+}
 
 // ==================== المحرر المرئي ====================
 function renderVisual() {
@@ -252,7 +283,7 @@ $("#importFile").onchange = (e) => {
       let text = ev.target.result;
       if (text.includes("const DATA")) text = text.match(/const\s+DATA\s*=\s*({[\s\S]*});?\s*$/)[1];
       workingData = JSON.parse(text);
-      renderVisual(); persist();
+      renderVisual(); renderDashboard(); persist();
     } catch (err) { setStatus("❌ خطأ في الملف", "err"); }
   };
   reader.readAsText(file);
@@ -269,7 +300,7 @@ $("#resetBtn").onclick = () => {
 $("#applyJsonBtn").onclick = () => {
   try {
     workingData = JSON.parse($("#jsonEditor").value);
-    renderVisual(); setStatus("✅ تم التطبيق", "ok");
+    renderVisual(); renderDashboard(); setStatus("✅ تم التطبيق", "ok");
   } catch (e) { setStatus("❌ JSON غير صالح", "err"); }
 };
 
@@ -296,6 +327,7 @@ window.removeFav = (i) => {
 initTheme();
 loadWorkingData();
 renderVisual();
+renderDashboard();
 
 // ==================== النشر المباشر إلى GitHub Pages ====================
 $("#publishBtn").addEventListener("click", async () => {
@@ -331,6 +363,7 @@ $("#publishBtn").addEventListener("click", async () => {
     const result = await putResponse.json();
     if (!putResponse.ok) throw new Error(result.message || "رفض GitHub نشر التعديلات.");
     localStorage.setItem(LS_DATA, JSON.stringify(workingData));
+    renderDashboard();
     setStatus("تم نشر البيانات بنجاح. سيظهر التحديث للزوار بعد تحديث GitHub Pages.", "ok");
     $("#githubToken").value = "";
   } catch (error) {
