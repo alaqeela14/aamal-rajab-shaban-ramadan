@@ -546,6 +546,42 @@
       .month-icon-wrapper { display: none; }
       .month-name { font-size: 17px; }
     }
+  
+    /* تحسينات الواجهة المطلوبة */
+    :root{--font-scale:1}
+    body{font-size:calc(16px * var(--font-scale,1))}
+    .main-header{position:sticky;top:0;z-index:160;transition:padding .22s ease,border-radius .22s ease}
+    .main-header.compact{padding:3px 14px 7px;border-radius:0 0 15px 15px}
+    .main-header.compact .header-content .bismillah,
+    .main-header.compact .header-content .book-source,
+    .main-header.compact .header-content .subtitle,
+    .main-header.compact .header-content .note{display:none}
+    .main-header.compact .header-content h1{font-size:16px;margin:0}
+    .header-actions{display:flex;align-items:center;gap:12px}
+    .bismillah{font-size:14px;margin-bottom:1px}
+    .header-content h1{margin-bottom:2px}
+    .badge[hidden]{display:none}
+    .home-search{position:relative;display:block;margin:16px 0 8px}
+    .home-search input{width:100%;padding:12px 14px 12px 50px;color:var(--text-main);font-size:15px}
+    .home-search input::placeholder,#search::placeholder{color:var(--text-muted);opacity:1}
+    .home-search button{position:absolute;left:5px;top:5px;bottom:5px;width:40px;padding:0;border-radius:9px}
+    .today-card{padding:14px;margin-top:16px}
+    .today-header{margin-bottom:10px;padding-bottom:8px}
+    .today-act{gap:7px;padding:5.5px 0}
+    .today-act-title{font-size:calc(14px * var(--font-scale,1))}
+    .play-btn,.sub-item .play-btn{width:42px;height:42px;font-size:14px}
+    .dl-btn,.fav-btn,.sub-item .dl-btn,.sub-item .fav-btn{width:24px;height:24px;border:0;border-radius:0;background:transparent;font-size:15px;box-shadow:none}
+    .fav-btn.active{background:transparent}
+    .section-header,.sub-item{gap:8px}
+    .section-header{padding:12px}
+    .sub-item{padding:10px 12px}
+    .view-heading .view-back{display:none}
+    .drawer-overlay{z-index:300}
+    .side-drawer{z-index:310}
+    [data-theme="dark"]{--bg:#0b100e;--bg-card:#151d19;--bg-sub:#1b2621;--text-main:#edf2ef;--text-muted:#b0bdb6;--border:#303d36}
+    [data-theme="dark"] .home-search input{background:var(--bg-card)}
+    @media(max-width:480px){main{padding:0 14px}.today-card{padding:12px}.today-act{padding:5px 0}}
+
   </style>
 </head>
 <body>
@@ -602,7 +638,7 @@
         <div id="todayContent" class="today-content"></div>
       </div>
 
-      <div class="home-search"><input type="search" id="globalSearch" placeholder="ابحث في جميع أعمال الأشهر الثلاثة..." aria-label="بحث شامل"><button type="button" id="globalSearchBtn"><i class="fa-solid fa-magnifying-glass"></i> بحث</button></div>
+      <div class="home-search"><input type="search" id="globalSearch" placeholder="ابحث في جميع أعمال الأشهر الثلاثة..." aria-label="بحث شامل"><button type="button" id="globalSearchBtn" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button></div>
       <div id="globalResults" class="global-results" aria-live="polite"></div>
       <div class="section-heading">
         <span>اختر الشهر</span>
@@ -958,6 +994,7 @@
     function setFontScale(value){const scale=Math.max(.85,Math.min(1.4,value));document.documentElement.style.setProperty("--font-scale",scale);$("#fontScaleLabel").textContent=Math.round(scale*100)+"%";try{localStorage.setItem(FONT_KEY,String(scale));}catch{}}
     let savedFont=1;try{savedFont=parseFloat(localStorage.getItem(FONT_KEY)||"1");}catch{}setFontScale(Number.isFinite(savedFont)?savedFont:1);
     $("#fontIncrease").addEventListener("click",()=>setFontScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-scale")||"1")+.1));
+    window.addEventListener("scroll",()=>document.querySelector(".main-header").classList.toggle("compact",window.scrollY>45),{passive:true});
     $("#fontDecrease").addEventListener("click",()=>setFontScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-scale")||"1")-.1));
 
     function renderGlobalSearch(query){
