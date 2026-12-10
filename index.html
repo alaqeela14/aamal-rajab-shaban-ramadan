@@ -444,14 +444,7 @@
     .main-footer a:hover { text-decoration: underline; }
 
     /* واجهة الهاتف والقائمة الجانبية */
-    .header-top { direction:rtl; }
-    .header-actions { display:flex; align-items:center; gap:12px; direction:ltr; }
-    .header-top .menu-wrap { margin-left:auto; }
-    .icon-btn { width:40px; height:40px; }
-    .badge[hidden] { display:none; }
-    .main-header { position:sticky; top:0; z-index:120; transition:padding .22s ease, border-radius .22s ease; }
-    .main-header.is-compact { padding-top:3px; padding-bottom:7px; border-radius:0 0 16px 16px; }
-    .main-header.is-compact .header-content { display:none; }
+    .header-actions { display:flex; align-items:center; gap:12px; }
     .drawer-overlay { position:fixed; inset:0; background:rgba(0,0,0,.52); z-index:300; opacity:1; }
     .drawer-overlay[hidden] { display:none; }
     .side-drawer { position:fixed; top:0; right:0; bottom:0; width:min(82vw,330px); background:var(--bg-card); color:var(--text-main); z-index:310; transform:translateX(105%); transition:transform .28s ease; box-shadow:-12px 0 35px rgba(0,0,0,.22); padding:18px 14px; overflow-y:auto; }
@@ -478,28 +471,6 @@
     .today-title { font-size:calc(18px * var(--font-scale,1)); }
     .today-date,.empty-fav p,.main-footer,.search-wrapper input,.home-search input { font-size:calc(14px * var(--font-scale,1)); }
     .month-desc,.section-title,.sub-title,.today-act-title,.drawer-item { line-height:1.65; }
-    .view-heading { display:flex; align-items:center; gap:10px; margin:4px 0 16px; }
-    .view-heading .view-title { margin:0; }
-    .view-back { border:0; background:transparent; color:var(--primary); width:36px;height:36px;font-size:18px; cursor:pointer; }
-    .back-btn { display:none !important; }
-    .view-title { font-size:22px; }
-    .today-act { gap:8px; padding:5.5px 0; }
-    .today-act-title { font-size:14px; }
-    .play-btn { width:42px;height:42px;font-size:14px; }
-    .today-act .play-btn { width:42px;height:42px; }
-    .dl-btn,.fav-btn { width:24px;height:24px;border:0;border-radius:0;font-size:15px; }
-    .sub-item .dl-btn,.sub-item .fav-btn { width:24px;height:24px;font-size:15px; }
-    .fav-btn.active { background:transparent; }
-    .dl-btn:hover,.fav-btn:hover { background:transparent; }
-    .section-header { gap:9px; }
-    .sub-item { gap:8px; padding:10px 12px; }
-    .home-search { position:relative; display:block; }
-    .home-search input { width:100%; padding:12px 14px 12px 46px; color:var(--text-main); }
-    .home-search input::placeholder { color:var(--text-muted); opacity:1; }
-    .home-search button { position:absolute; left:6px; top:6px; width:38px; height:38px; padding:0; border-radius:9px; font-size:0; }
-    .home-search button i { font-size:15px; }
-    #search::placeholder { color:var(--text-muted); opacity:1; }
-    @media(max-width:480px) { .bismillah { font-size:14px; margin-bottom:2px; } .today-card { padding:14px; } }
  
     /* ===== المشغل السفلي ===== */
     .player {
@@ -554,36 +525,11 @@
     /* تحسينات الواجهة المطلوبة */
     :root{--font-scale:1}
     body{font-size:calc(16px * var(--font-scale,1))}
-    .main-header{position:sticky;top:0;z-index:160;transition:padding .22s ease,border-radius .22s ease}
-    .main-header.compact{padding:3px 14px 7px;border-radius:0 0 15px 15px}
-    .main-header.compact .header-content .bismillah,
-    .main-header.compact .header-content .book-source,
-    .main-header.compact .header-content .subtitle,
-    .main-header.compact .header-content .note{display:none}
-    .main-header.compact .header-content h1{font-size:16px;margin:0}
-    .header-actions{display:flex;align-items:center;gap:12px}
-    .bismillah{font-size:14px;margin-bottom:1px}
-    .header-content h1{margin-bottom:2px}
-    .badge[hidden]{display:none}
-    .home-search{position:relative;display:block;margin:16px 0 8px}
-    .home-search input{width:100%;padding:12px 14px 12px 50px;color:var(--text-main);font-size:15px}
-    .home-search input::placeholder,#search::placeholder{color:var(--text-muted);opacity:1}
-    .home-search button{position:absolute;left:5px;top:5px;bottom:5px;width:40px;padding:0;border-radius:9px}
-    .today-card{padding:14px;margin-top:16px}
-    .today-header{margin-bottom:10px;padding-bottom:8px}
-    .today-act{gap:7px;padding:5.5px 0}
     .today-act-title{font-size:calc(14px * var(--font-scale,1))}
-    .play-btn,.sub-item .play-btn{width:42px;height:42px;font-size:14px}
-    .dl-btn,.fav-btn,.sub-item .dl-btn,.sub-item .fav-btn{width:24px;height:24px;border:0;border-radius:0;background:transparent;font-size:15px;box-shadow:none}
-    .fav-btn.active{background:transparent}
-    .section-header,.sub-item{gap:8px}
-    .section-header{padding:12px}
-    .sub-item{padding:10px 12px}
     .view-heading .view-back{display:none}
     .drawer-overlay{z-index:300}
     .side-drawer{z-index:310}
     [data-theme="dark"]{--bg:#0b100e;--bg-card:#151d19;--bg-sub:#1b2621;--text-main:#edf2ef;--text-muted:#b0bdb6;--border:#303d36}
-    [data-theme="dark"] .home-search input{background:var(--bg-card)}
 
     .section-title{font-size:calc(16px * var(--font-scale,1))}
     .sub-title{font-size:calc(14.5px * var(--font-scale,1))}
@@ -595,7 +541,6 @@
     .section-heading{font-size:calc(14px * var(--font-scale,1))}
     #search,.home-search input{font-size:calc(15px * var(--font-scale,1))}
     .main-footer{font-size:calc(13px * var(--font-scale,1))}
-    @media(max-width:480px){main{padding:0 14px}.today-card{padding:12px}.today-act{padding:5px 0}}
 
   </style>
 </head>
@@ -608,7 +553,7 @@
       <button id="themeToggle" class="icon-btn" aria-label="تغيير المظهر"><i class="fa-solid fa-moon"></i></button>
       <button id="favHeaderBtn" class="icon-btn fav-btn-header" aria-label="المفضلة">
         <i class="fa-solid fa-heart"></i>
-        <span id="favCount" class="badge" hidden>0</span>
+        <span id="favCount" class="badge">0</span>
       </button>
       </div>
     </div>
@@ -654,7 +599,7 @@
         <div id="todayContent" class="today-content"></div>
       </div>
 
-      <div class="home-search"><input type="search" id="globalSearch" placeholder="ابحث في جميع أعمال الأشهر الثلاثة..." aria-label="بحث شامل"><button type="button" id="globalSearchBtn" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button></div>
+      <div class="home-search"><input type="search" id="globalSearch" placeholder="ابحث في جميع أعمال الأشهر الثلاثة..." aria-label="بحث شامل"><button type="button" id="globalSearchBtn"><i class="fa-solid fa-magnifying-glass"></i> بحث</button></div>
       <div id="globalResults" class="global-results" aria-live="polite"></div>
       <div class="section-heading">
         <span>اختر الشهر</span>
@@ -699,7 +644,8 @@
 
     <!-- ==================== صفحة الشهر ==================== -->
     <div id="monthView" class="view fade-in" hidden>
-      <div class="view-heading"><button id="viewBackBtn" class="view-back" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2 id="monthTitle" class="view-title"></h2></div>
+      <button id="backBtn" class="back-btn"><i class="fa-solid fa-arrow-right"></i> العودة</button>
+      <h2 id="monthTitle" class="view-title"></h2>
       
       <div class="search-wrapper">
         <i class="fa-solid fa-magnifying-glass search-icon"></i>
@@ -711,7 +657,8 @@
 
     <!-- ==================== صفحة المفضلة ==================== -->
     <div id="favoritesView" class="view fade-in" hidden>
-      <div class="view-heading"><button id="viewBackBtnFav" class="view-back" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2 class="view-title"><i class="fa-solid fa-heart" style="color:var(--heart)"></i> المفضلة</h2></div>
+      <button id="backFromFav" class="back-btn"><i class="fa-solid fa-arrow-right"></i> العودة</button>
+      <h2 class="view-title"><i class="fa-solid fa-heart" style="color:var(--heart)"></i> المفضلة</h2>
       <div id="favoritesContent" class="content"></div>
     </div>
 
@@ -922,7 +869,6 @@
     function updateFavCount() {
       const n = loadFavorites().length;
       favCount.textContent = n;
-      favCount.hidden = n === 0;
     }
     function markFavorites() {
       document.querySelectorAll(".fav-btn").forEach((btn) => {
@@ -983,8 +929,8 @@
     function showMonth(monthKey){navigate({view:"month",month:monthKey});}
     function showFavorites(){navigate({view:"favorites"});}
     document.querySelectorAll(".month-card").forEach(card=>card.addEventListener("click",()=>showMonth(card.dataset.month)));
-    $("#viewBackBtn").addEventListener("click",()=>history.back());
-    $("#viewBackBtnFav").addEventListener("click",()=>history.back());
+    $("#backBtn").addEventListener("click",()=>history.back());
+    $("#backFromFav").addEventListener("click",()=>history.back());
     favHeaderBtn.addEventListener("click",showFavorites);
     window.addEventListener("popstate",event=>{
       const route=event.state||{view:"home"};
@@ -1010,7 +956,6 @@
     function setFontScale(value){const scale=Math.max(.85,Math.min(1.4,value));document.documentElement.style.setProperty("--font-scale",scale);$("#fontScaleLabel").textContent=Math.round(scale*100)+"%";try{localStorage.setItem(FONT_KEY,String(scale));}catch{}}
     let savedFont=1;try{savedFont=parseFloat(localStorage.getItem(FONT_KEY)||"1");}catch{}setFontScale(Number.isFinite(savedFont)?savedFont:1);
     $("#fontIncrease").addEventListener("click",()=>setFontScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-scale")||"1")+.1));
-    window.addEventListener("scroll",()=>document.querySelector(".main-header").classList.toggle("compact",window.scrollY>45),{passive:true});
     $("#fontDecrease").addEventListener("click",()=>setFontScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-scale")||"1")-.1));
 
     function renderGlobalSearch(query){
@@ -1090,7 +1035,6 @@
         title.innerHTML = item.title + (item.parent ? ` <small>— ${item.parent}</small>` : "");
         row.appendChild(title);
         row.appendChild(makeFavBtn(itemEl));
-        if(itemEl.file) row.appendChild(buildDownloadBtn(itemEl));
         row.appendChild(makePlayBtn(itemEl));
         todayContent.appendChild(row);
       });
@@ -1396,7 +1340,6 @@
         savePosition(currentKey, audioEl.currentTime);
       }
     });
-    window.addEventListener("scroll",()=>document.querySelector(".main-header").classList.toggle("is-compact",window.scrollY>70),{passive:true});
     window.addEventListener("beforeunload", () => {
       if (currentKey && audioEl.currentTime > 5 && !audioEl.ended) {
         savePosition(currentKey, audioEl.currentTime);
