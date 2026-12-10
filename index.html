@@ -750,81 +750,9 @@
   </div>
 
   <!-- ==================== البيانات والبرمجة (JS) ==================== -->
+  <script src="data.js"></script>
   <script>
-    // ---------------- البيانات (DATA) ----------------
-    const AUDIO_BASE = "audio/";
-
-    const ramadanDayNames = [
-      "الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر",
-      "الحادي عشر","الثاني عشر","الثالث عشر","الرابع عشر","الخامس عشر","السادس عشر",
-      "السابع عشر","الثامن عشر","التاسع عشر","العشرون","الحادي والعشرون","الثاني والعشرون",
-      "الثالث والعشرون","الرابع والعشرون","الخامس والعشرون","السادس والعشرون","السابع والعشرون",
-      "الثامن والعشرون","التاسع والعشرون","الثلاثون"
-    ];
-
-    const ramadanDays = ramadanDayNames.map((name, i) => ({
-      title: `دعاء اليوم ${name}`,
-      file: `ramadan/days/day-${String(i + 1).padStart(2, "0")}.mp3`,
-      hijriMonth: "ramadan",
-      hijriDays: [i + 1]
-    }));
-
-    const DATA = {
-      rajab: {
-        title: "شهر رجب",
-        sections: [
-          { title: "فضـل صـوم رجـب", file: "rajab/01-fadl-sawm-rajab.mp3", hijriMonth: "rajab", hijriDays: "all" },
-          { title: "الأعمال المشتركة (أدعية تُقرأ كل يوم)", file: "rajab/02-aamal-mushtaraka.mp3", hijriMonth: "all", hijriDays: "all" },
-          { title: "أعمال ليلة الرغائب", file: "rajab/03-laylat-al-raghaib.mp3", hijriMonth: "rajab", hijriDays: [1] },
-          { title: "أعمال العشرة الأولى", file: "rajab/04-ashara-ula.mp3", hijriMonth: "rajab", hijriDays: [1,2,3,4,5,6,7,8,9,10] },
-          { title: "أعمال ليلة ١١ من رجب فما بعد", file: "rajab/05-laylat-11.mp3", hijriMonth: "rajab", hijriDays: [11,12,13,14,15,16,17,18,19,20] },
-          { title: "أعمال ليالي البيض", file: "rajab/06-layali-al-bid.mp3", hijriMonth: "rajab", hijriDays: [13,14,15] },
-          { title: "عمل أم داود", file: "rajab/07-amal-um-dawud.mp3", hijriMonth: "rajab", hijriDays: [13,14,15] },
-          { title: "أعمال ليلة ٢١ من رجب فما بعد", file: "rajab/08-laylat-21.mp3", hijriMonth: "rajab", hijriDays: [21,22,23,24,25,26] },
-          { title: "أعمال ليلة ٢٧ من رجب (ليلة المبعث)", file: "rajab/09-laylat-27.mp3", hijriMonth: "rajab", hijriDays: [27] },
-          { title: "أعمال يوم ٢٧ من رجب (يوم المبعث)", file: "rajab/10-yawm-27.mp3", hijriMonth: "rajab", hijriDays: [27] }
-        ]
-      },
-      shaban: {
-        title: "شهر شعبان",
-        sections: [
-          { title: "فضل صوم شعبان", file: "shaban/01-fadl-sawm.mp3", hijriMonth: "shaban", hijriDays: "all" },
-          { title: "الأعمال المشتركة", file: "shaban/02-aamal-mushtaraka.mp3", hijriMonth: "shaban", hijriDays: "all" },
-          { title: "مناجاة أمير المؤمنين (ع) والصلوات عند الزوال كل يوم", file: "shaban/03-munajat-ali.mp3", hijriMonth: "shaban", hijriDays: "all" },
-          { title: "أعمال الليلة الأولى والثانية واليوم الأول", file: "shaban/04-laylat-1-2.mp3", hijriMonth: "shaban", hijriDays: [1,2] },
-          { title: "أعمال ليلة ويوم ولادة الإمام الحسين (ع)", file: "shaban/05-wiladat-hussein.mp3", hijriMonth: "shaban", hijriDays: [3] },
-          { title: "أعمال الليلة ٤ إلى ١٠ من شعبان", file: "shaban/06-laylat-4-10.mp3", hijriMonth: "shaban", hijriDays: [4,5,6,7,8,9,10] },
-          { title: "أعمال ليلة ١١ إلى ليلة ١٤", file: "shaban/07-laylat-11-14.mp3", hijriMonth: "shaban", hijriDays: [11,12,13,14] },
-          { title: "أعمال ليلة ويوم النصف من شعبان (ولادة الإمام المهدي عج)", file: "shaban/08-nisf-shaban.mp3", hijriMonth: "shaban", hijriDays: [15] },
-          { title: "زيارة الإمام الحسين (ع) في النصف من شعبان", file: "shaban/09-ziyarat-hussein-nisf.mp3", hijriMonth: "shaban", hijriDays: [15] },
-          { title: "أعمال ليلة ١٦ إلى ليلة ٢٠", file: "shaban/10-laylat-16-20.mp3", hijriMonth: "shaban", hijriDays: [16,17,18,19,20] },
-          { title: "أعمال ليلة ٢١ إلى ٢٨ من شعبان", file: "shaban/11-laylat-21-28.mp3", hijriMonth: "shaban", hijriDays: [21,22,23,24,25,26,27,28] },
-          { title: "عمل ثلاثة أيام في آخر الشهر", file: "shaban/12-thalathat-ayyam.mp3", hijriMonth: "shaban", hijriDays: [28,29,30] }
-        ]
-      },
-      ramadan: {
-        title: "شهر رمضان المبارك",
-        sections: [
-          { title: "فضل شهر رمضان", file: "ramadan/01-fadl-shahr.mp3", hijriMonth: "ramadan", hijriDays: "all" },
-          { title: "الأدعية بعد الصلوات اليومية", file: "ramadan/02-adaia-baad-salat.mp3", hijriMonth: "ramadan", hijriDays: "all" },
-          { title: "الأدعية عند الإفطار", file: "ramadan/03-adaia-iftar.mp3", hijriMonth: "ramadan", hijriDays: "all" },
-          { title: "الأدعية في الليالي", file: "ramadan/04-adaia-layali.mp3", hijriMonth: "ramadan", hijriDays: "all" },
-          { title: "دعاء المباهلة (البهاء)", file: "ramadan/05-dua-al-baha.mp3", hijriMonth: "ramadan", hijriDays: "all" },
-          { title: "دعاء أبي حمزة الثمالي", file: "ramadan/06-dua-abi-hamza.mp3", hijriMonth: "ramadan", hijriDays: "all" },
-          { title: "دعاء إدريس النبي (يقرأ في السحر)", file: "ramadan/07-dua-idris.mp3", hijriMonth: "ramadan", hijriDays: "all" },
-          { title: "أدعية الأيام (٣٠ مقطع)", items: ramadanDays },
-          { title: "دعاء قبل وبعد قراءة القرآن وختمه", file: "ramadan/09-dua-quran.mp3", hijriMonth: "ramadan", hijriDays: "all" },
-          { title: "الأعمال الخاصة بالعشرة الأولى", file: "ramadan/10-ashara-ula.mp3", hijriMonth: "ramadan", hijriDays: [1,2,3,4,5,6,7,8,9,10] },
-          { title: "الأعمال الخاصة بالعشرة الثانية", file: "ramadan/11-ashara-thaniya.mp3", hijriMonth: "ramadan", hijriDays: [11,12,13,14,15,16,17,18,19,20] },
-          { title: "أعمال ليلة القدر الأولى", file: "ramadan/12-laylat-qadr-1.mp3", hijriMonth: "ramadan", hijriDays: [19] },
-          { title: "الأعمال الخاصة بالعشرة الثالثة", file: "ramadan/13-ashara-thalitha.mp3", hijriMonth: "ramadan", hijriDays: [21,22,23,24,25,26,27,28,29,30] },
-          { title: "أعمال ليلة القدر الثانية", file: "ramadan/14-laylat-qadr-2.mp3", hijriMonth: "ramadan", hijriDays: [21] },
-          { title: "أعمال ليلة القدر الثالثة", file: "ramadan/15-laylat-qadr-3.mp3", hijriMonth: "ramadan", hijriDays: [23] },
-          { title: "عمل آخر جمعة من الشهر", file: "ramadan/16-akhir-juma.mp3", hijriMonth: "ramadan", hijriDays: [25,26,27,28,29,30] },
-          { title: "وداع شهر رمضان", file: "ramadan/17-wida-ramadan.mp3", hijriMonth: "ramadan", hijriDays: [30] }
-        ]
-      }
-    };
+    // بيانات الموقع محملة من data.js قبل هذا السكربت.
 
     // ---------------- البرمجة (JS) ----------------
     const $ = (sel) => document.querySelector(sel);
