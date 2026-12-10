@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1A4331"/>
+  <path d="M256 78c-86 0-156 70-156 156 0 74 51 136 120 152-42-25-70-71-70-123 0-79 64-143 143-143 17 0 33 3 48 8-25-31-63-50-105-50z" fill="#C5A059"/>
+  <path d="M256 190l19 40 44 6-32 31 8 44-39-21-39 21 8-44-32-31 44-6z" fill="#F4E8D1"/>
+  <path d="M128 388h256" stroke="#C5A059" stroke-width="12" stroke-linecap="round"/>
+  <text x="256" y="444" text-anchor="middle" font-family="serif" font-size="34" font-weight="bold" fill="#F4E8D1">الأشهر الثلاثة</text>
+</svg>
