@@ -542,6 +542,35 @@
     #search,.home-search input{font-size:calc(15px * var(--font-scale,1))}
     .main-footer{font-size:calc(13px * var(--font-scale,1))}
 
+
+    /* تعديلات الواجهة الجديدة */
+    .home-search { gap:6px; margin:14px 0 8px; }
+    .home-search input { padding:9px 11px; border-radius:10px; font-size:13px; }
+    .home-search button { padding:0 12px; border-radius:10px; font-size:13px; }
+    .header-actions { gap:8px; }
+    .header-actions .icon-btn { width:36px; height:36px; font-size:15px; }
+    .header-actions .badge { width:18px; height:18px; font-size:10px; }
+    .main-header { position:relative; overflow:visible; padding-bottom:28px; }
+    .header-top { position:relative; }
+    .menu-wrap { position:absolute; right:0; bottom:-48px; z-index:30; }
+    .menu-wrap .icon-btn { width:44px; height:44px; }
+    main { padding-top:24px; }
+    .today-card { background:transparent; border:0; border-radius:0; box-shadow:none; padding:0; margin-top:8px; }
+    .today-header { margin:0; padding:10px 12px; border:1px solid var(--border); border-right:3px solid var(--accent); border-radius:12px; background:var(--bg-card); box-shadow:var(--shadow); }
+    .today-trigger { width:100%; color:inherit; text-align:right; cursor:pointer; font:inherit; }
+    .today-heading-text { display:flex; flex:1; flex-direction:column; align-items:flex-start; gap:0; }
+    .today-icon { font-size:19px; }
+    .today-title { font-size:16px; }
+    .today-date { font-size:11px; }
+    .today-chevron { color:var(--text-muted); font-size:12px; transition:transform .2s; }
+    .today-trigger[aria-expanded="true"] .today-chevron { transform:rotate(180deg); color:var(--accent); }
+    .today-content { margin-top:8px; padding:8px 12px; border:1px solid var(--border); border-radius:12px; background:var(--bg-card); }
+    .today-content[hidden] { display:none; }
+    .play-btn { width:32px; height:32px; font-size:13px; }
+    .dl-btn,.fav-btn { width:28px; height:28px; font-size:12px; }
+    .sub-item .play-btn { width:28px; height:28px; font-size:11px; }
+    .sub-item .dl-btn,.sub-item .fav-btn { width:25px; height:25px; font-size:10px; }
+
   </style>
 </head>
 <body>
@@ -589,14 +618,15 @@
     <!-- ==================== الصفحة الرئيسية ==================== -->
     <div id="homeView" class="view fade-in">
       <div id="todayCard" class="today-card" hidden>
-        <div class="today-header">
+        <button type="button" id="todayToggle" class="today-header today-trigger" aria-expanded="false">
           <i class="fa-regular fa-calendar-check today-icon"></i>
-          <div>
-            <h3 class="today-title">أعمال اليوم</h3>
-            <p class="today-date" id="todayDate"></p>
-          </div>
-        </div>
-        <div id="todayContent" class="today-content"></div>
+          <span class="today-heading-text">
+            <span class="today-title">أعمال اليوم</span>
+            <span class="today-date" id="todayDate"></span>
+          </span>
+          <i class="fa-solid fa-chevron-down today-chevron"></i>
+        </button>
+        <div id="todayContent" class="today-content" hidden></div>
       </div>
 
       <div class="home-search"><input type="search" id="globalSearch" placeholder="ابحث في جميع أعمال الأشهر الثلاثة..." aria-label="بحث شامل"><button type="button" id="globalSearchBtn"><i class="fa-solid fa-magnifying-glass"></i> بحث</button></div>
@@ -644,7 +674,6 @@
 
     <!-- ==================== صفحة الشهر ==================== -->
     <div id="monthView" class="view fade-in" hidden>
-      <button id="backBtn" class="back-btn"><i class="fa-solid fa-arrow-right"></i> العودة</button>
       <h2 id="monthTitle" class="view-title"></h2>
       
       <div class="search-wrapper">
@@ -657,7 +686,6 @@
 
     <!-- ==================== صفحة المفضلة ==================== -->
     <div id="favoritesView" class="view fade-in" hidden>
-      <button id="backFromFav" class="back-btn"><i class="fa-solid fa-arrow-right"></i> العودة</button>
       <h2 class="view-title"><i class="fa-solid fa-heart" style="color:var(--heart)"></i> المفضلة</h2>
       <div id="favoritesContent" class="content"></div>
     </div>
@@ -917,8 +945,8 @@
     function renderRoute(route) {
       const state=route||{view:"home"}; hideAll();
       const internal=state.view!=="home";
-      $("#menuToggle").innerHTML=internal?'<i class="fa-solid fa-arrow-right"></i>':'<i class="fa-solid fa-bars"></i>';
-      $("#menuToggle").setAttribute("aria-label",internal?"رجوع":"القائمة");
+      $("#menuToggle").innerHTML='<i class="fa-solid fa-bars"></i>';
+      $("#menuToggle").setAttribute("aria-label","القائمة");
       if(state.view==="month"&&DATA[state.month]){monthView.hidden=false;currentMonth=state.month;monthTitle.textContent=DATA[state.month].title;searchEl.value="";renderMonth(state.month);}
       else if(state.view==="favorites"){favoritesView.hidden=false;renderFavorites();}
       else{homeView.hidden=false;currentMonth=null;searchEl.value="";renderToday();}
@@ -929,8 +957,6 @@
     function showMonth(monthKey){navigate({view:"month",month:monthKey});}
     function showFavorites(){navigate({view:"favorites"});}
     document.querySelectorAll(".month-card").forEach(card=>card.addEventListener("click",()=>showMonth(card.dataset.month)));
-    $("#backBtn").addEventListener("click",()=>history.back());
-    $("#backFromFav").addEventListener("click",()=>history.back());
     favHeaderBtn.addEventListener("click",showFavorites);
     window.addEventListener("popstate",event=>{
       const route=event.state||{view:"home"};
@@ -942,7 +968,7 @@
     });
     function openDrawer(){ $("#drawerOverlay").hidden=false; requestAnimationFrame(()=>$("#sideDrawer").classList.add("open")); $("#sideDrawer").setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }
     function closeDrawer(){ $("#sideDrawer").classList.remove("open"); $("#sideDrawer").setAttribute("aria-hidden","true"); $("#drawerOverlay").hidden=true; document.body.style.overflow=""; }
-    $("#menuToggle").addEventListener("click",()=>{if(history.state && history.state.view && history.state.view!=="home") history.back(); else openDrawer();});
+    $("#menuToggle").addEventListener("click",openDrawer);
     $("#drawerClose").addEventListener("click",closeDrawer);
     $("#drawerOverlay").addEventListener("click",closeDrawer);
     $("#drawerHome").addEventListener("click",()=>{closeDrawer();showHome();});
@@ -1014,6 +1040,12 @@
       return { today, acts };
     }
 
+    $("#todayToggle").addEventListener("click",()=>{
+      const expanded=$("#todayToggle").getAttribute("aria-expanded")==="true";
+      $("#todayToggle").setAttribute("aria-expanded",String(!expanded));
+      todayContent.hidden=expanded;
+    });
+
     function renderToday() {
       const { today, acts } = getTodayActs();
       if (!today || !today.monthKey || acts.length === 0) {
@@ -1024,6 +1056,8 @@
       todayDate.textContent = `${today.day} ${hijriMonthNames[today.month]} ${today.year}هـ`;
 
       todayContent.innerHTML = "";
+      todayContent.hidden = true;
+      $("#todayToggle").setAttribute("aria-expanded","false");
       currentPlaylist = [];
       acts.forEach((item, idx) => {
         const itemEl = { ...item, key: `today-${idx}` };
