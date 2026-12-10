@@ -1,11 +1,16 @@
 const AUDIO_BASE = "audio/";
-const SITE_SETTINGS = { hijriDate: null, todayTitle: "أعمال اليوم", todayItems: [] };
+const SITE_SETTINGS = {
+  "hijriDate": null,
+  "todayTitle": "أعمال اليوم",
+  "todayItems": []
+};
+
 const DATA = {
   "rajab": {
     "title": "شهر رجب",
     "sections": [
       {
-        "title": "فضـل صـوم رجـب",
+        "title": "فضـل شهر رجب وصومه",
         "file": "rajab/01-fadl-sawm-rajab.mp3",
         "hijriMonth": "rajab",
         "hijriDays": "all"
