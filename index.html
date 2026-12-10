@@ -1028,27 +1028,20 @@
     const hijriMonthNames = { 7: "رجب", 8: "شعبان", 9: "رمضان" };
 
     function getTodayActs() {
-      const today = getHijriToday();
-      if (!today || !today.monthKey) return { today, acts: [] };
-      const acts = [];
-      Object.keys(DATA).forEach((monthKey) => {
-        DATA[monthKey].sections.forEach((sec, si) => {
-          const checkItem = (item, parentTitle, key) => {
-            const m = item.hijriMonth;
-            const d = item.hijriDays;
-            if (!m && !d) return;
-            const monthOK = m === "all" || m === today.monthKey;
-            const dayOK = d === "all" || (Array.isArray(d) && d.includes(today.day));
-            if (monthOK && dayOK) acts.push({ ...item, parent: parentTitle, month: monthKey, key });
-          };
-          if (sec.items && sec.items.length) {
-            sec.items.forEach((it, ii) => checkItem(it, sec.title, `${monthKey}-${si}-${ii}`));
-          } else {
-            checkItem(sec, null, `${monthKey}-${si}`);
-          }
-        });
+      const today=getHijriToday();if(!today||!today.monthKey)return {today,acts:[]};
+      const acts=[];
+      Object.keys(DATA).forEach(monthKey=>{
+        function walk(nodes,parent,path){
+          (nodes||[]).forEach((item,i)=>{
+            const key=path+"-"+i,full=parent?parent+" — "+item.title:item.title;
+            const m=item.hijriMonth,d=item.hijriDays;
+            if(item.file&&m&&d&&(m==="all"||m===today.monthKey)&&(d==="all"||(Array.isArray(d)&&d.includes(today.day))))acts.push({...item,parent:parent||null,fullParent:full,month:monthKey,key});
+            if(item.items)walk(item.items,full,key);
+          });
+        }
+        walk(DATA[monthKey].sections,"",monthKey);
       });
-      return { today, acts };
+      return {today,acts};
     }
 
     $("#todayToggle").addEventListener("click",()=>{
