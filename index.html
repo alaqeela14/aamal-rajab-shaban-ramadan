@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#1A4331">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json">
   <title>أعمال الأشهر الثلاثة | رجب • شعبان • رمضان</title>
   
   <!-- خط عربي راقي -->
@@ -49,6 +52,7 @@
 
     body {
       font-family: 'Tajawal', sans-serif;
+      font-size: calc(16px * var(--font-scale, 1));
       background-color: var(--bg);
       color: var(--text-main);
       line-height: 1.6;
@@ -438,6 +442,54 @@
     }
     .main-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
     .main-footer a:hover { text-decoration: underline; }
+
+    /* واجهة الهاتف والقائمة الجانبية */
+    .header-top { direction:rtl; }
+    .header-actions { display:flex; align-items:center; gap:12px; direction:ltr; }
+    .header-top .menu-wrap { margin-left:auto; }
+    .icon-btn { width:40px; height:40px; }
+    .badge[hidden] { display:none; }
+    .main-header { position:sticky; top:0; z-index:120; transition:padding .22s ease, border-radius .22s ease; }
+    .main-header.is-compact { padding-top:3px; padding-bottom:7px; border-radius:0 0 16px 16px; }
+    .main-header.is-compact .header-content { display:none; }
+    .drawer-overlay { position:fixed; inset:0; background:rgba(0,0,0,.52); z-index:300; opacity:1; }
+    .drawer-overlay[hidden] { display:none; }
+    .side-drawer { position:fixed; top:0; right:0; bottom:0; width:min(82vw,330px); background:var(--bg-card); color:var(--text-main); z-index:310; transform:translateX(105%); transition:transform .28s ease; box-shadow:-12px 0 35px rgba(0,0,0,.22); padding:18px 14px; overflow-y:auto; }
+    .side-drawer.open { transform:translateX(0); }
+    .drawer-head { display:flex; align-items:center; justify-content:space-between; padding:8px 6px 20px; color:var(--primary); font-size:17px; }
+    .drawer-close,.drawer-item,.font-controls button { border:0; cursor:pointer; font:inherit; }
+    .drawer-close { background:var(--bg-sub); color:var(--text-main); width:36px;height:36px;border-radius:50%; }
+    .drawer-item { width:100%; display:flex; align-items:center; gap:13px; text-align:right; padding:13px 12px; border-radius:10px; background:transparent; color:var(--text-main); font-size:15px; }
+    .drawer-item i { width:20px; color:var(--accent); text-align:center; }
+    .drawer-item:hover { background:var(--bg-sub); }
+    .drawer-divider { height:1px; background:var(--border); margin:8px 4px; }
+    .drawer-foot { margin-top:26px; padding:14px 8px; border-top:1px solid var(--border); color:var(--text-muted); text-align:center; font-size:12px; }
+    .settings-panel { padding:8px 12px 12px; background:var(--bg-sub); border-radius:10px; }
+    .settings-label { font-size:13px; color:var(--text-muted); margin-bottom:8px; }
+    .font-controls { display:flex; align-items:center; justify-content:center; gap:18px; margin:8px 0 12px; }
+    .font-controls button { width:38px;height:38px;border-radius:9px;background:var(--primary);color:white;font-size:22px; }
+    .view-heading { display:flex; align-items:center; gap:10px; margin:4px 0 16px; }
+    .view-heading .view-title { margin:0; }
+    .view-back { border:0; background:transparent; color:var(--primary); width:36px;height:36px;font-size:18px; cursor:pointer; }
+    .back-btn { display:none !important; }
+    .view-title { font-size:22px; }
+    .today-act { gap:8px; padding:5.5px 0; }
+    .today-act-title { font-size:14px; }
+    .play-btn { width:42px;height:42px;font-size:14px; }
+    .today-act .play-btn { width:42px;height:42px; }
+    .dl-btn,.fav-btn { width:24px;height:24px;border:0;border-radius:0;font-size:15px; }
+    .sub-item .dl-btn,.sub-item .fav-btn { width:24px;height:24px;font-size:15px; }
+    .fav-btn.active { background:transparent; }
+    .dl-btn:hover,.fav-btn:hover { background:transparent; }
+    .section-header { gap:9px; }
+    .sub-item { gap:8px; padding:10px 12px; }
+    .home-search { position:relative; display:block; }
+    .home-search input { width:100%; padding:12px 14px 12px 46px; color:var(--text-main); }
+    .home-search input::placeholder { color:var(--text-muted); opacity:1; }
+    .home-search button { position:absolute; left:6px; top:6px; width:38px; height:38px; padding:0; border-radius:9px; font-size:0; }
+    .home-search button i { font-size:15px; }
+    #search::placeholder { color:var(--text-muted); opacity:1; }
+    @media(max-width:480px) { .bismillah { font-size:14px; margin-bottom:2px; } .today-card { padding:14px; } }
  
     /* ===== المشغل السفلي ===== */
     .player {
@@ -494,14 +546,14 @@
   <!-- ==================== الهيدر ==================== -->
   <header class="main-header">
     <div class="header-top">
-      <div class="menu-wrap"><button id="menuToggle" class="icon-btn" aria-label="القائمة" aria-expanded="false"><i class="fa-solid fa-bars"></i></button><div id="menuPanel" class="menu-panel" hidden><button type="button" id="menuHome">الصفحة الرئيسية</button><button type="button" id="menuFavorites">المفضلة</button></div></div>
-      <button id="themeToggle" class="icon-btn" aria-label="تغيير المظهر">
-        <i class="fa-solid fa-moon"></i>
-      </button>
+      <div class="menu-wrap"><button id="menuToggle" class="icon-btn" aria-label="القائمة" aria-expanded="false"><i class="fa-solid fa-bars"></i></button></div>
+      <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" aria-label="تغيير المظهر"><i class="fa-solid fa-moon"></i></button>
       <button id="favHeaderBtn" class="icon-btn fav-btn-header" aria-label="المفضلة">
         <i class="fa-solid fa-heart"></i>
-        <span id="favCount" class="badge">0</span>
+        <span id="favCount" class="badge" hidden>0</span>
       </button>
+      </div>
     </div>
     <div class="header-content">
       <p class="bismillah">بسم الله الرحمن الرحيم</p>
@@ -511,6 +563,24 @@
       <p class="note">بصوت سماحة السيد مهدي الحسيني الشيرازي (دامت تأييداته)</p>
     </div>
   </header>
+
+  <div id="drawerOverlay" class="drawer-overlay" hidden></div>
+  <aside id="sideDrawer" class="side-drawer" aria-hidden="true">
+    <div class="drawer-head"><strong>أعمال الأشهر الثلاثة</strong><button id="drawerClose" class="drawer-close" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button></div>
+    <button class="drawer-item" id="drawerHome"><i class="fa-solid fa-house"></i> الرئيسية</button>
+    <button class="drawer-item" id="drawerFavorites"><i class="fa-regular fa-heart"></i> المفضلة</button>
+    <div class="drawer-divider"></div>
+    <button class="drawer-item" id="drawerSettings"><i class="fa-solid fa-sliders"></i> الإعدادات</button>
+    <div id="settingsPanel" class="settings-panel" hidden>
+      <div class="settings-label">حجم الخط</div>
+      <div class="font-controls"><button id="fontDecrease" aria-label="تصغير الخط">−</button><span id="fontScaleLabel">100%</span><button id="fontIncrease" aria-label="تكبير الخط">+</button></div>
+      <button class="drawer-item" id="drawerTheme"><i class="fa-solid fa-moon"></i> الوضع الليلي / النهاري</button>
+    </div>
+    <button class="drawer-item" id="drawerAbout"><i class="fa-solid fa-circle-info"></i> عن التطبيق</button>
+    <button class="drawer-item" id="drawerContact"><i class="fa-solid fa-envelope"></i> تواصل معنا</button>
+    <button class="drawer-item" id="drawerShare"><i class="fa-solid fa-share-nodes"></i> مشاركة التطبيق</button>
+    <div class="drawer-foot">مؤسسة العقيلة الثقافية الخيرية</div>
+  </aside>
 
   <main>
     <!-- ==================== الصفحة الرئيسية ==================== -->
@@ -571,10 +641,7 @@
 
     <!-- ==================== صفحة الشهر ==================== -->
     <div id="monthView" class="view fade-in" hidden>
-      <button id="backBtn" class="back-btn">
-        <i class="fa-solid fa-arrow-right"></i> العودة
-      </button>
-      <h2 id="monthTitle" class="view-title"></h2>
+      <div class="view-heading"><button id="viewBackBtn" class="view-back" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2 id="monthTitle" class="view-title"></h2></div>
       
       <div class="search-wrapper">
         <i class="fa-solid fa-magnifying-glass search-icon"></i>
@@ -586,10 +653,7 @@
 
     <!-- ==================== صفحة المفضلة ==================== -->
     <div id="favoritesView" class="view fade-in" hidden>
-      <button id="backFromFav" class="back-btn">
-        <i class="fa-solid fa-arrow-right"></i> العودة
-      </button>
-      <h2 class="view-title"><i class="fa-solid fa-heart" style="color:var(--heart)"></i> المفضلة</h2>
+      <div class="view-heading"><button id="viewBackBtnFav" class="view-back" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2 class="view-title"><i class="fa-solid fa-heart" style="color:var(--heart)"></i> المفضلة</h2></div>
       <div id="favoritesContent" class="content"></div>
     </div>
 
@@ -800,6 +864,7 @@
     function updateFavCount() {
       const n = loadFavorites().length;
       favCount.textContent = n;
+      favCount.hidden = n === 0;
     }
     function markFavorites() {
       document.querySelectorAll(".fav-btn").forEach((btn) => {
@@ -847,18 +912,21 @@
     }
     function renderRoute(route) {
       const state=route||{view:"home"}; hideAll();
+      const internal=state.view!=="home";
+      $("#menuToggle").innerHTML=internal?'<i class="fa-solid fa-arrow-right"></i>':'<i class="fa-solid fa-bars"></i>';
+      $("#menuToggle").setAttribute("aria-label",internal?"رجوع":"القائمة");
       if(state.view==="month"&&DATA[state.month]){monthView.hidden=false;currentMonth=state.month;monthTitle.textContent=DATA[state.month].title;searchEl.value="";renderMonth(state.month);}
       else if(state.view==="favorites"){favoritesView.hidden=false;renderFavorites();}
       else{homeView.hidden=false;currentMonth=null;searchEl.value="";renderToday();}
-      $("#menuPanel").hidden=true;$("#menuToggle").setAttribute("aria-expanded","false");
+      closeDrawer();
     }
     function navigate(route){history.pushState(route,"",route.view==="month"?"#month-"+route.month:"#"+route.view);renderRoute(route);}
     function showHome(){navigate({view:"home"});}
     function showMonth(monthKey){navigate({view:"month",month:monthKey});}
     function showFavorites(){navigate({view:"favorites"});}
     document.querySelectorAll(".month-card").forEach(card=>card.addEventListener("click",()=>showMonth(card.dataset.month)));
-    $("#backBtn").addEventListener("click",()=>history.back());
-    $("#backFromFav").addEventListener("click",()=>history.back());
+    $("#viewBackBtn").addEventListener("click",()=>history.back());
+    $("#viewBackBtnFav").addEventListener("click",()=>history.back());
     favHeaderBtn.addEventListener("click",showFavorites);
     window.addEventListener("popstate",event=>{
       const route=event.state||{view:"home"};
@@ -868,9 +936,23 @@
         if(section) section.classList.add("open");
       }
     });
-    $("#menuToggle").addEventListener("click",()=>{const p=$("#menuPanel");p.hidden=!p.hidden;$("#menuToggle").setAttribute("aria-expanded",String(!p.hidden));});
-    $("#menuHome").addEventListener("click",showHome);
-    $("#menuFavorites").addEventListener("click",showFavorites);
+    function openDrawer(){ $("#drawerOverlay").hidden=false; requestAnimationFrame(()=>$("#sideDrawer").classList.add("open")); $("#sideDrawer").setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }
+    function closeDrawer(){ $("#sideDrawer").classList.remove("open"); $("#sideDrawer").setAttribute("aria-hidden","true"); $("#drawerOverlay").hidden=true; document.body.style.overflow=""; }
+    $("#menuToggle").addEventListener("click",()=>{if(history.state && history.state.view && history.state.view!=="home") history.back(); else openDrawer();});
+    $("#drawerClose").addEventListener("click",closeDrawer);
+    $("#drawerOverlay").addEventListener("click",closeDrawer);
+    $("#drawerHome").addEventListener("click",()=>{closeDrawer();showHome();});
+    $("#drawerFavorites").addEventListener("click",()=>{closeDrawer();showFavorites();});
+    $("#drawerSettings").addEventListener("click",()=>{$("#settingsPanel").hidden=!$("#settingsPanel").hidden;});
+    $("#drawerTheme").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+    $("#drawerAbout").addEventListener("click",()=>{closeDrawer();alert("أعمال الأشهر الثلاثة\nإعداد مؤسسة العقيلة الثقافية الخيرية.");});
+    $("#drawerContact").addEventListener("click",()=>{location.href="mailto:alaqeelafoundation@gmail.com";});
+    $("#drawerShare").addEventListener("click",async()=>{const shareData={title:"أعمال الأشهر الثلاثة",text:"أعمال رجب وشعبان ورمضان",url:location.href};try{if(navigator.share)await navigator.share(shareData);else if(navigator.clipboard)await navigator.clipboard.writeText(location.href);else alert(location.href);}catch(e){}});
+    const FONT_KEY="aamal_font_scale";
+    function setFontScale(value){const scale=Math.max(.85,Math.min(1.4,value));document.documentElement.style.setProperty("--font-scale",scale);$("#fontScaleLabel").textContent=Math.round(scale*100)+"%";try{localStorage.setItem(FONT_KEY,String(scale));}catch{}}
+    let savedFont=1;try{savedFont=parseFloat(localStorage.getItem(FONT_KEY)||"1");}catch{}setFontScale(Number.isFinite(savedFont)?savedFont:1);
+    $("#fontIncrease").addEventListener("click",()=>setFontScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-scale")||"1")+.1));
+    $("#fontDecrease").addEventListener("click",()=>setFontScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-scale")||"1")-.1));
 
     function renderGlobalSearch(query){
       const root=$("#globalResults");root.innerHTML="";const q=query.trim();if(!q)return;
@@ -949,6 +1031,7 @@
         title.innerHTML = item.title + (item.parent ? ` <small>— ${item.parent}</small>` : "");
         row.appendChild(title);
         row.appendChild(makeFavBtn(itemEl));
+        if(itemEl.file) row.appendChild(buildDownloadBtn(itemEl));
         row.appendChild(makePlayBtn(itemEl));
         todayContent.appendChild(row);
       });
@@ -1248,6 +1331,7 @@
         savePosition(currentKey, audioEl.currentTime);
       }
     });
+    window.addEventListener("scroll",()=>document.querySelector(".main-header").classList.toggle("is-compact",window.scrollY>70),{passive:true});
     window.addEventListener("beforeunload", () => {
       if (currentKey && audioEl.currentTime > 5 && !audioEl.ended) {
         savePosition(currentKey, audioEl.currentTime);
@@ -1261,6 +1345,7 @@
     initSpeed();
     updateFavCount();
     renderRoute({view:"home"});
+    if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("SW:",err)));
   </script>
 </body>
 </html>
