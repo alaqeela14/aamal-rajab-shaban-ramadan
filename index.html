@@ -867,10 +867,13 @@
     function renderGlobalSearch(query){
       const root=$("#globalResults");root.innerHTML="";const q=query.trim();if(!q)return;
       const matches=[];
-      Object.keys(DATA).forEach(monthKey=>DATA[monthKey].sections.forEach((sec,si)=>{
-        if(sec.items&&sec.items.length)sec.items.forEach((it,ii)=>{if((it.title||"").includes(q)||(sec.title||"").includes(q))matches.push({...it,month:monthKey,parent:sec.title,key:`${monthKey}-${si}-${ii}`});});
-        else if((sec.title||"").includes(q))matches.push({...sec,month:monthKey,key:`${monthKey}-${si}`});
-      }));
+      Object.keys(DATA).forEach(monthKey=>{
+        const monthMatches=(DATA[monthKey].title||"").includes(q);
+        DATA[monthKey].sections.forEach((sec,si)=>{
+          if(sec.items&&sec.items.length)sec.items.forEach((it,ii)=>{if(monthMatches||(it.title||"").includes(q)||(sec.title||"").includes(q))matches.push({...it,month:monthKey,parent:sec.title,key:`${monthKey}-${si}-${ii}`});});
+          else if(monthMatches||(sec.title||"").includes(q))matches.push({...sec,month:monthKey,key:`${monthKey}-${si}`});
+        });
+      });
       currentPlaylist=matches;
       if(!matches.length){root.innerHTML='<div class="section"><div class="section-header no-items"><span class="section-title">لا توجد نتائج في محتويات الموقع</span></div></div>';return;}
       matches.forEach(item=>{const row=document.createElement("div");row.className="section";const h=document.createElement("div");h.className="section-header no-items";const t=document.createElement("span");t.className="section-title";t.textContent=item.title;const m=document.createElement("small");m.className="global-result-month";m.textContent=DATA[item.month].title+(item.parent?" — "+item.parent:"");t.appendChild(m);h.appendChild(t);h.appendChild(makeFavBtn(item));if(item.file){h.appendChild(buildDownloadBtn(item));h.appendChild(makePlayBtn(item));}row.appendChild(h);root.appendChild(row);});markPlaying();markFavorites();
@@ -1241,7 +1244,7 @@
     initTheme();
     initSpeed();
     updateFavCount();
-    showHome();
+    renderRoute({view:"home"});
   </script>
 </body>
 </html>
