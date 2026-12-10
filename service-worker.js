@@ -33,7 +33,9 @@ self.addEventListener("fetch", event => {
       const cache = await caches.open(AUDIO_CACHE);
       try {
         const response = await fetch(request);
-        if (response && response.ok) await cache.put(request, response.clone());
+        if (response && response.status === 200) {
+          try { await cache.put(request, response.clone()); } catch (cacheError) {}
+        }
         return response;
       } catch (error) {
         const cached = await cache.match(request);
