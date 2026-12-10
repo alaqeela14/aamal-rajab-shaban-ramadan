@@ -296,3 +296,52 @@ window.removeFav = (i) => {
 initTheme();
 loadWorkingData();
 renderVisual();
+
+// ==================== النشر المباشر إلى GitHub Pages ====================
+$("#publishBtn").addEventListener("click", async () => {
+  const token = $("#githubToken").value.trim();
+  if (!token) return setStatus("أدخل رمز GitHub أولاً.", "err");
+  const button = $("#publishBtn");
+  button.disabled = true;
+  try {
+    const headers = {
+      "Authorization": "Bearer " + token,
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "Content-Type": "application/json"
+    };
+    const fileUrl = "https://api.github.com/repos/alaqeela14/aamal-rajab-shaban-ramadan/contents/index.html";
+    const getResponse = await fetch(fileUrl + "?ref=main", { headers });
+    const fileInfo = await getResponse.json();
+    if (!getResponse.ok) throw new Error(fileInfo.message || "تعذر قراءة ملف الموقع من GitHub.");
+    const binary = atob(fileInfo.content.replace(/\\s/g, ""));
+    const bytes = Uint8Array.from(binary, ch => ch.charCodeAt(0));
+    const currentHtml = new TextDecoder().decode(bytes);
+    const dataPattern = /const DATA\\s*=\\s*\\{[\\s\\S]*?\\n    \\};/;
+    if (!dataPattern.test(currentHtml)) throw new Error("لم يتم العثور على بيانات الموقع في index.html.");
+    const replacement = "const DATA = " + JSON.stringify(workingData, null, 2) + ";";
+    const updatedHtml = currentHtml.replace(dataPattern, replacement);
+    const encodedBytes = new TextEncoder().encode(updatedHtml);
+    let encodedBinary = "";
+    for (let i = 0; i < encodedBytes.length; i += 0x8000) encodedBinary += String.fromCharCode(...encodedBytes.subarray(i, i + 0x8000));
+    const putResponse = await fetch(fileUrl, {
+      method: "PUT",
+      headers,
+      body: JSON.stringify({
+        message: "تحديث محتوى أعمال الأشهر الثلاثة من لوحة التحكم",
+        content: btoa(encodedBinary),
+        sha: fileInfo.sha,
+        branch: "main"
+      })
+    });
+    const result = await putResponse.json();
+    if (!putResponse.ok) throw new Error(result.message || "رفض GitHub نشر التعديلات.");
+    localStorage.setItem(LS_DATA, JSON.stringify(workingData));
+    setStatus("تم نشر التعديلات بنجاح على GitHub. سيُحدّث الموقع للزوار بعد اكتمال النشر.", "ok");
+    $("#githubToken").value = "";
+  } catch (error) {
+    setStatus("تعذر النشر: " + error.message + " — تأكد من صلاحية Contents: Read and write.", "err");
+  } finally {
+    button.disabled = false;
+  }
+});
