@@ -3,6 +3,7 @@ const LS_DATA = "aamal_data";
 const LS_THEME = "aamal_theme";
 const LS_FAV = "aamal_favorites";
 const LS_SITE_SETTINGS = "aamal_site_settings";
+const LS_GITHUB_TOKEN = "aamal_github_token";
 let siteSettings = (typeof SITE_SETTINGS !== "undefined") ? JSON.parse(JSON.stringify(SITE_SETTINGS)) : {hijriDate:null,todayTitle:"أعمال اليوم",todayItems:[]};
 
 let workingData = null;
@@ -413,6 +414,24 @@ loadWorkingData();
 renderVisual();
 renderDashboard();
 
+// ==================== حفظ رمز GitHub على هذا الجهاز ====================
+const githubTokenInput = $("#githubToken");
+try { githubTokenInput.value = localStorage.getItem(LS_GITHUB_TOKEN) || ""; } catch (e) {}
+githubTokenInput.addEventListener("input", () => {
+  try {
+    const value = githubTokenInput.value.trim();
+    if (value) localStorage.setItem(LS_GITHUB_TOKEN, value);
+    else localStorage.removeItem(LS_GITHUB_TOKEN);
+  } catch (e) {
+    setStatus("تعذر حفظ الرمز في هذا المتصفح. قد تكون مساحة التخزين غير متاحة.", "err");
+  }
+});
+$("#clearGithubToken").addEventListener("click", () => {
+  localStorage.removeItem(LS_GITHUB_TOKEN);
+  githubTokenInput.value = "";
+  setStatus("تم مسح الرمز المحفوظ من هذا الجهاز.", "ok");
+});
+
 // ==================== النشر المباشر إلى GitHub Pages ====================
 $("#publishBtn").addEventListener("click", async () => {
   const token = $("#githubToken").value.trim();
@@ -449,7 +468,7 @@ $("#publishBtn").addEventListener("click", async () => {
     localStorage.setItem(LS_DATA, JSON.stringify(workingData));
     renderDashboard();
     setStatus("تم نشر البيانات بنجاح. سيظهر التحديث للزوار بعد تحديث GitHub Pages.", "ok");
-    $("#githubToken").value = "";
+    // يبقى الرمز محفوظاً على هذا الجهاز لتسهيل عمليات النشر التالية.
   } catch (error) {
     setStatus("تعذر النشر: " + error.message + " — تحقق من صلاحية Contents: Read and write.", "err");
   } finally {
