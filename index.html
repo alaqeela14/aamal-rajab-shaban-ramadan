@@ -9,7 +9,7 @@
   <!-- خط عربي راقي -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
   
   <!-- أيقونات FontAwesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -60,7 +60,7 @@
     .main-header {
       background: linear-gradient(135deg, #113122 0%, #1A4331 100%);
       color: #fff;
-      padding: 20px 24px 40px;
+      padding: 10px 20px 22px;
       border-bottom-left-radius: 30px;
       border-bottom-right-radius: 30px;
       position: relative;
@@ -68,11 +68,20 @@
       box-shadow: 0 4px 20px rgba(0,0,0,0.1);
     }
 
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 24px;
-    }
+    .header-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .bismillah { color:#F4E8D1; font-family:'Amiri','Tajawal',serif; font-size:19px; font-weight:700; margin-bottom:5px; }
+    .menu-wrap { position:relative; }
+    .menu-panel { position:absolute; top:50px; right:0; min-width:170px; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow-hover); padding:6px; z-index:200; }
+    .menu-panel[hidden] { display:none; }
+    .menu-panel button { display:block; width:100%; border:0; background:transparent; color:var(--text-main); text-align:right; padding:10px 12px; border-radius:8px; font:inherit; cursor:pointer; }
+    .menu-panel button:hover { background:var(--bg-sub); color:var(--primary); }
+    .home-search { display:flex; gap:8px; margin:20px 0 8px; }
+    .home-search input { flex:1; min-width:0; padding:13px 14px; border:1px solid var(--border); border-radius:12px; background:var(--bg-card); color:var(--text-main); font:inherit; box-shadow:var(--shadow); }
+    .home-search input:focus { outline:none; border-color:var(--accent); }
+    .home-search button { border:0; border-radius:12px; padding:0 18px; background:var(--primary); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+    .global-results { display:flex; flex-direction:column; gap:8px; margin:12px 0 20px; }
+    .global-results:empty { display:none; }
+    .global-result-month { display:block; color:var(--text-muted); font-size:11px; margin-top:3px; }
 
     .icon-btn {
       background: rgba(255, 255, 255, 0.1);
@@ -110,7 +119,7 @@
     }
 
     .header-content h1 {
-      font-size: 28px;
+      font-size: 23px;
       font-weight: 800;
       margin-bottom: 8px;
       letter-spacing: -0.5px;
@@ -118,14 +127,14 @@
     }
 
     .header-content .subtitle {
-      font-size: 16px;
+      font-size: 13px;
       color: var(--accent);
       font-weight: 500;
       margin-bottom: 4px;
     }
 
     .header-content .note {
-      font-size: 13px;
+      font-size: 11px;
       opacity: 0.7;
       font-weight: 400;
     }
@@ -200,16 +209,7 @@
     .month-card:hover::before { opacity: 1; }
 
     .month-icon-wrapper {
-      width: 60px;
-      height: 60px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      margin-left: 18px;
-      flex-shrink: 0;
-      transition: transform 0.3s;
+      display: none;
     }
     .month-card:hover .month-icon-wrapper { transform: scale(1.1) rotate(-5deg); }
 
@@ -482,9 +482,10 @@
     .speed-control select option { background: var(--primary); color: #fff; }
 
     @media (max-width: 480px) {
-      .header-content h1 { font-size: 24px; }
+      .header-content h1 { font-size: 21px; }
+      .bismillah { font-size: 17px; }
       .month-card { padding: 16px; }
-      .month-icon-wrapper { width: 50px; height: 50px; font-size: 22px; margin-left: 14px; }
+      .month-icon-wrapper { display: none; }
       .month-name { font-size: 17px; }
     }
   </style>
@@ -493,7 +494,8 @@
   <!-- ==================== الهيدر ==================== -->
   <header class="main-header">
     <div class="header-top">
-      <button id="themeToggle" class="icon-btn" aria-label="الوضع الليلي">
+      <div class="menu-wrap"><button id="menuToggle" class="icon-btn" aria-label="القائمة" aria-expanded="false"><i class="fa-solid fa-bars"></i></button><div id="menuPanel" class="menu-panel" hidden><button type="button" id="menuHome">الصفحة الرئيسية</button><button type="button" id="menuFavorites">المفضلة</button></div></div>
+      <button id="themeToggle" class="icon-btn" aria-label="تغيير المظهر">
         <i class="fa-solid fa-moon"></i>
       </button>
       <button id="favHeaderBtn" class="icon-btn fav-btn-header" aria-label="المفضلة">
@@ -502,6 +504,7 @@
       </button>
     </div>
     <div class="header-content">
+      <p class="bismillah">بسم الله الرحمن الرحيم</p>
       <h1>أعمال الأشهر الثلاثة</h1>
       <p class="subtitle">رجب • شعبان • شهر رمضان المبارك</p>
       <p class="note">بصوت سماحة السيد مهدي الحسيني الشيرازي (دامت تأييداته)</p>
@@ -522,6 +525,8 @@
         <div id="todayContent" class="today-content"></div>
       </div>
 
+      <div class="home-search"><input type="search" id="globalSearch" placeholder="ابحث في جميع أعمال الأشهر الثلاثة..." aria-label="بحث شامل"><button type="button" id="globalSearchBtn"><i class="fa-solid fa-magnifying-glass"></i> بحث</button></div>
+      <div id="globalResults" class="global-results" aria-live="polite"></div>
       <div class="section-heading">
         <span>اختر الشهر</span>
         <div class="line"></div>
@@ -587,13 +592,7 @@
       <div id="favoritesContent" class="content"></div>
     </div>
 
-    <footer class="main-footer">
-      <p>
-        المصدر: <a href="https://t.me/DuaandZiyarahAudiobook" target="_blank">قناة الدعاء والزيارة</a>
-        <span class="sep">•</span>
-        <a href="admin.html" class="admin-link"><i class="fa-solid fa-gear"></i> لوحة التحكم</a>
-      </p>
-    </footer>
+    <footer class="main-footer"><p>من كتاب الدعاء والزيارة للإمام الشيرازي (رحمه الله)</p><p>جميع الحقوق محفوظة لدى مؤسسة العقيلة الثقافية الخيرية</p></footer>
   </main>
 
   <!-- المشغل الصوتي -->
@@ -790,7 +789,7 @@
       const idx = favs.findIndex((f) => f.key === item.key);
       if (idx >= 0) { favs.splice(idx, 1); } 
       else {
-        favs.unshift({ key: item.key, title: item.title, file: item.file, month: currentMonth, parent: item.parent || null, savedAt: Date.now() });
+        favs.unshift({ key: item.key, title: item.title, file: item.file, month: item.month || currentMonth, parent: item.parent || null, savedAt: Date.now() });
       }
       saveFavorites(favs);
       updateFavCount();
@@ -813,14 +812,14 @@
     function applyTheme(theme) {
       document.documentElement.dataset.theme = theme;
       themeToggle.innerHTML = theme === "dark" ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
-      try { localStorage.setItem(LS.theme, theme); } catch {}
+      try { localStorage.setItem("aamal_theme_preference", theme); } catch {}
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.content = theme === "dark" ? "#0F1714" : "#1A4331";
     }
     function initTheme() {
       let saved = null;
-      try { saved = localStorage.getItem(LS.theme); } catch {}
-      if (!saved) saved = window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      try { saved = localStorage.getItem("aamal_theme_preference"); } catch {}
+      if (!saved) saved = "light";
       applyTheme(saved);
     }
     themeToggle.addEventListener("click", () => {
@@ -845,33 +844,40 @@
       monthView.hidden = true;
       favoritesView.hidden = true;
     }
-    function showHome() {
-      hideAll();
-      homeView.hidden = false;
-      currentMonth = null;
-      searchEl.value = "";
-      renderToday();
+    function renderRoute(route) {
+      const state=route||{view:"home"}; hideAll();
+      if(state.view==="month"&&DATA[state.month]){monthView.hidden=false;currentMonth=state.month;monthTitle.textContent=DATA[state.month].title;searchEl.value="";renderMonth(state.month);}
+      else if(state.view==="favorites"){favoritesView.hidden=false;renderFavorites();}
+      else{homeView.hidden=false;currentMonth=null;searchEl.value="";renderToday();}
+      $("#menuPanel").hidden=true;$("#menuToggle").setAttribute("aria-expanded","false");
     }
-    function showMonth(monthKey) {
-      hideAll();
-      monthView.hidden = false;
-      currentMonth = monthKey;
-      monthTitle.textContent = DATA[monthKey].title;
-      searchEl.value = "";
-      renderMonth(monthKey);
-    }
-    function showFavorites() {
-      hideAll();
-      favoritesView.hidden = false;
-      renderFavorites();
-    }
+    function navigate(route){history.pushState(route,"",route.view==="month"?"#month-"+route.month:"#"+route.view);renderRoute(route);}
+    function showHome(){navigate({view:"home"});}
+    function showMonth(monthKey){navigate({view:"month",month:monthKey});}
+    function showFavorites(){navigate({view:"favorites"});}
+    document.querySelectorAll(".month-card").forEach(card=>card.addEventListener("click",()=>showMonth(card.dataset.month)));
+    $("#backBtn").addEventListener("click",()=>history.back());
+    $("#backFromFav").addEventListener("click",()=>history.back());
+    favHeaderBtn.addEventListener("click",showFavorites);
+    window.addEventListener("popstate",event=>renderRoute(event.state||{view:"home"}));
+    $("#menuToggle").addEventListener("click",()=>{const p=$("#menuPanel");p.hidden=!p.hidden;$("#menuToggle").setAttribute("aria-expanded",String(!p.hidden));});
+    $("#menuHome").addEventListener("click",showHome);
+    $("#menuFavorites").addEventListener("click",showFavorites);
 
-    document.querySelectorAll(".month-card").forEach((card) => {
-      card.addEventListener("click", () => showMonth(card.dataset.month));
-    });
-    $("#backBtn").addEventListener("click", showHome);
-    $("#backFromFav").addEventListener("click", showHome);
-    favHeaderBtn.addEventListener("click", showFavorites);
+    function renderGlobalSearch(query){
+      const root=$("#globalResults");root.innerHTML="";const q=query.trim();if(!q)return;
+      const matches=[];
+      Object.keys(DATA).forEach(monthKey=>DATA[monthKey].sections.forEach((sec,si)=>{
+        if(sec.items&&sec.items.length)sec.items.forEach((it,ii)=>{if((it.title||"").includes(q)||(sec.title||"").includes(q))matches.push({...it,month:monthKey,parent:sec.title,key:`${monthKey}-${si}-${ii}`});});
+        else if((sec.title||"").includes(q))matches.push({...sec,month:monthKey,key:`${monthKey}-${si}`});
+      }));
+      currentPlaylist=matches;
+      if(!matches.length){root.innerHTML='<div class="section"><div class="section-header no-items"><span class="section-title">لا توجد نتائج في محتويات الموقع</span></div></div>';return;}
+      matches.forEach(item=>{const row=document.createElement("div");row.className="section";const h=document.createElement("div");h.className="section-header no-items";const t=document.createElement("span");t.className="section-title";t.textContent=item.title;const m=document.createElement("small");m.className="global-result-month";m.textContent=DATA[item.month].title+(item.parent?" — "+item.parent:"");t.appendChild(m);h.appendChild(t);h.appendChild(makeFavBtn(item));if(item.file){h.appendChild(buildDownloadBtn(item));h.appendChild(makePlayBtn(item));}row.appendChild(h);root.appendChild(row);});markPlaying();markFavorites();
+    }
+    $("#globalSearchBtn").addEventListener("click",()=>renderGlobalSearch($("#globalSearch").value));
+    $("#globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter")renderGlobalSearch(e.target.value);});
+    $("#globalSearch").addEventListener("input",e=>{if(!e.target.value.trim())$("#globalResults").innerHTML="";});
 
     // التاريخ الهجري
     function getHijriToday() {
@@ -1064,7 +1070,7 @@
         playerTitle.textContent = "⚠ تعذّر تشغيل الملف";
       });
 
-      try { localStorage.setItem(LS.lastPlayed, JSON.stringify({ key: item.key, month: currentMonth })); } catch {}
+      try { localStorage.setItem(LS.lastPlayed, JSON.stringify({ key: item.key, month: item.month || currentMonth })); } catch {}
       markPlaying();
     }
 
@@ -1230,6 +1236,7 @@
     });
 
     // التشغيل الأولي
+    history.replaceState({view:"home"},"",location.pathname+location.search);
     loadSavedData();
     initTheme();
     initSpeed();
