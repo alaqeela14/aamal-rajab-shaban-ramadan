@@ -310,26 +310,20 @@ $("#publishBtn").addEventListener("click", async () => {
       "X-GitHub-Api-Version": "2022-11-28",
       "Content-Type": "application/json"
     };
-    const fileUrl = "https://api.github.com/repos/alaqeela14/aamal-rajab-shaban-ramadan/contents/index.html";
+    const fileUrl = "https://api.github.com/repos/alaqeela14/aamal-rajab-shaban-ramadan/contents/data.js";
     const getResponse = await fetch(fileUrl + "?ref=main", { headers });
     const fileInfo = await getResponse.json();
-    if (!getResponse.ok) throw new Error(fileInfo.message || "تعذر قراءة ملف الموقع من GitHub.");
-    const binary = atob(fileInfo.content.replace(/\s/g, ""));
-    const bytes = Uint8Array.from(binary, ch => ch.charCodeAt(0));
-    const currentHtml = new TextDecoder().decode(bytes);
-    const dataPattern = /const DATA\s*=\s*\{[\s\S]*?\n    \};/;
-    if (!dataPattern.test(currentHtml)) throw new Error("لم يتم العثور على بيانات الموقع في index.html.");
-    const replacement = "const DATA = " + JSON.stringify(workingData, null, 2) + ";";
-    const updatedHtml = currentHtml.replace(dataPattern, replacement);
-    const encodedBytes = new TextEncoder().encode(updatedHtml);
-    let encodedBinary = "";
-    for (let i = 0; i < encodedBytes.length; i += 0x8000) encodedBinary += String.fromCharCode(...encodedBytes.subarray(i, i + 0x8000));
+    if (!getResponse.ok) throw new Error(fileInfo.message || "تعذر قراءة ملف البيانات من GitHub.");
+    const content = "const AUDIO_BASE = \\"audio/\\";\\n\\nconst DATA = " + JSON.stringify(workingData, null, 2) + ";\\n";
+    const bytes = new TextEncoder().encode(content);
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
     const putResponse = await fetch(fileUrl, {
       method: "PUT",
       headers,
       body: JSON.stringify({
         message: "تحديث محتوى أعمال الأشهر الثلاثة من لوحة التحكم",
-        content: btoa(encodedBinary),
+        content: btoa(binary),
         sha: fileInfo.sha,
         branch: "main"
       })
@@ -337,10 +331,10 @@ $("#publishBtn").addEventListener("click", async () => {
     const result = await putResponse.json();
     if (!putResponse.ok) throw new Error(result.message || "رفض GitHub نشر التعديلات.");
     localStorage.setItem(LS_DATA, JSON.stringify(workingData));
-    setStatus("تم نشر التعديلات بنجاح على GitHub. سيُحدّث الموقع للزوار بعد اكتمال النشر.", "ok");
+    setStatus("تم نشر البيانات بنجاح. سيظهر التحديث للزوار بعد تحديث GitHub Pages.", "ok");
     $("#githubToken").value = "";
   } catch (error) {
-    setStatus("تعذر النشر: " + error.message + " — تأكد من صلاحية Contents: Read and write.", "err");
+    setStatus("تعذر النشر: " + error.message + " — تحقق من صلاحية Contents: Read and write.", "err");
   } finally {
     button.disabled = false;
   }
