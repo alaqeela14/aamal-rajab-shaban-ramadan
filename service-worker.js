@@ -1,6 +1,6 @@
-const SHELL_CACHE = "aamal-shell-v2";
+const SHELL_CACHE = "aamal-shell-v3";
 const AUDIO_CACHE = "aamal-audio-v1";
-const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg"];
+const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg", "./data.js"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
