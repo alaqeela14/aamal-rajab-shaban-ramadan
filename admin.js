@@ -217,26 +217,28 @@ function openSectionEditor(monthKey, sectionIdx) {
   `;
 
   let subItems = sec.items ? JSON.parse(JSON.stringify(sec.items)) : [];
-  function renderSubItems() {
-    const list = $("#subItemsList"); list.innerHTML = "";
-    subItems.forEach((it, i) => {
-      const div = document.createElement("div"); div.style.cssText = "display:flex; gap:5px; margin-bottom:5px;";
-      div.innerHTML = `<input type="text" value="${it.title || ''}" placeholder="العنوان" style="flex:1" oninput="this.dataset.i=${i}; this.dataset.k='title'">
-                       <input type="text" value="${it.file || ''}" placeholder="المسار" style="flex:1" oninput="this.dataset.i=${i}; this.dataset.k='file'">
-                       <button type="button" class="admin-icon-btn danger" onclick="this.parentElement.remove()"><i class="fa-solid fa-xmark"></i></button>`;
-      // Note: Simplified binding for brevity, in a real app use addEventListener
-      div.querySelectorAll('input').forEach(inp => {
-        inp.addEventListener('input', (e) => {
-          subItems[e.target.dataset.i][e.target.dataset.k] = e.target.value;
-        });
+  function renderSubItems(){
+    const root=$("#subItemsList");root.innerHTML="";
+    function draw(nodes,container,depth){
+      nodes.forEach((it,i)=>{
+        const card=document.createElement("div");card.style.cssText="display:flex;flex-direction:column;gap:7px;margin:8px 0;padding:10px;border:1px solid var(--border);border-radius:10px;margin-right:"+(depth*14)+"px;background:var(--card)";
+        const row=document.createElement("div");row.style.cssText="display:flex;gap:6px;align-items:center;flex-wrap:wrap";
+        const title=document.createElement("input");title.type="text";title.placeholder="عنوان القسم أو المقطع";title.value=it.title||"";title.style.flex="2 1 150px";title.addEventListener("input",()=>it.title=title.value);
+        const file=document.createElement("input");file.type="text";file.placeholder="مسار الصوت (اختياري للقسم)";file.value=it.file||"";file.style.flex="2 1 150px";file.addEventListener("input",()=>{if(file.value.trim())it.file=file.value.trim();else delete it.file;});
+        const addGroup=document.createElement("button");addGroup.type="button";addGroup.className="admin-btn";addGroup.textContent="+ قسم فرعي";addGroup.onclick=()=>{it.items=it.items||[];it.items.push({title:"",items:[]});renderSubItems();};
+        const addTrack=document.createElement("button");addTrack.type="button";addTrack.className="admin-btn";addTrack.textContent="+ مقطع صوتي";addTrack.onclick=()=>{it.items=it.items||[];it.items.push({title:"",file:""});renderSubItems();};
+        const del=document.createElement("button");del.type="button";del.className="admin-icon-btn danger";del.innerHTML='<i class="fa-solid fa-trash"></i>';del.onclick=()=>{nodes.splice(i,1);renderSubItems();};
+        row.append(title,file,addGroup,addTrack,del);card.appendChild(row);
+        if(it.items&&it.items.length){const nested=document.createElement("div");nested.style.cssText="border-right:2px solid var(--accent);padding-right:8px";draw(it.items,nested,depth+1);card.appendChild(nested);}
+        container.appendChild(card);
       });
-      list.appendChild(div);
-    });
+    }
+    draw(subItems,root,0);
   }
   renderSubItems();
+  $("#addSubItemBtn").onclick=()=>{subItems.push({title:"",file:""});renderSubItems();};
+  $("#f_hasItems").onchange=e=>$("#itemsSection").style.display=e.target.checked?"block":"none";
 
-  $("#addSubItemBtn").onclick = () => { subItems.push({ title: "", file: "" }); renderSubItems(); };
-  $("#f_hasItems").onchange = (e) => $("#itemsSection").style.display = e.target.checked ? 'block' : 'none';
 
   // رفع الملف الصوتي من الهاتف مباشرة إلى مستودع الموقع
   $("#uploadAudioBtn").onclick = () => $("#audioFileInput").click();
