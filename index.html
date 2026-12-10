@@ -1011,6 +1011,11 @@
     // التاريخ الهجري
     function getHijriToday() {
       try {
+        if (typeof SITE_SETTINGS !== "undefined" && SITE_SETTINGS.hijriDate && SITE_SETTINGS.hijriDate.day && SITE_SETTINGS.hijriDate.month && SITE_SETTINGS.hijriDate.year) {
+          const d = SITE_SETTINGS.hijriDate;
+          const map = { 7: "rajab", 8: "shaban", 9: "ramadan" };
+          return { day:Number(d.day), month:Number(d.month), year:Number(d.year), monthKey:map[Number(d.month)] || null };
+        }
         const fmt = new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" });
         const parts = fmt.formatToParts(new Date());
         const day = parseInt(parts.find((p) => p.type === "day").value);
@@ -1053,13 +1058,18 @@
     });
 
     function renderToday() {
-      const { today, acts } = getTodayActs();
+      const result = getTodayActs();
+      const today = result.today;
+      let acts = result.acts;
+      const customItems = typeof SITE_SETTINGS !== "undefined" && Array.isArray(SITE_SETTINGS.todayItems) ? SITE_SETTINGS.todayItems.filter(Boolean) : [];
+      if (customItems.length) acts = customItems.map((title, i) => ({title, key:"custom-today-"+i, file:null}));
       if (!today || !today.monthKey || acts.length === 0) {
         todayCard.hidden = true;
         return;
       }
       todayCard.hidden = false;
       todayDate.textContent = `${today.day} ${hijriMonthNames[today.month]} ${today.year}هـ`;
+      document.querySelector(".today-title").textContent = (typeof SITE_SETTINGS !== "undefined" && SITE_SETTINGS.todayTitle) || "أعمال اليوم";
 
       todayContent.innerHTML = "";
       todayContent.hidden = true;
@@ -1074,8 +1084,10 @@
         title.className = "today-act-title";
         title.innerHTML = item.title + (item.parent ? ` <small>— ${item.parent}</small>` : "");
         row.appendChild(title);
-        row.appendChild(makeFavBtn(itemEl));
-        row.appendChild(makePlayBtn(itemEl));
+        if (item.file) {
+          row.appendChild(makeFavBtn(itemEl));
+          row.appendChild(makePlayBtn(itemEl));
+        }
         todayContent.appendChild(row);
       });
     }
@@ -1346,6 +1358,15 @@
     searchEl.addEventListener("input", (e) => renderSearch(e.target.value));
 
     // أحداث المشغل
+    playerClose.addEventListener("click", () => {
+      audioEl.pause();
+      audioEl.removeAttribute("src");
+      audioEl.load();
+      playerEl.hidden = true;
+      currentKey = null;
+      currentFile = null;
+      markPlaying();
+    });
     playerClose.addEventListener("click", () => {
       audioEl.pause();
       audioEl.removeAttribute("src");
