@@ -671,12 +671,7 @@
         <div class="line"></div>
       </div>
 
-      <div class="months-grid">
-        <button class="month-card" data-month="rajab">
-          <div class="month-icon-wrapper bg-rajab">
-            <i class="fa-solid fa-moon"></i>
-          </div>
-          <div class="month-info">
+      <div class="months-grid" id="monthsGrid"></div>          <div class="month-info">
             <span class="month-name">أعمال شهر رجب</span>
             <span class="month-desc">الأدعية والزيارات والأعمال المختصة</span>
           </div>
@@ -884,6 +879,39 @@
         }
       } catch (e) { console.warn("خطأ في تحميل البيانات المحفوظة:", e); }
     }
+    function renderMonthCards() {
+      const grid = $("#monthsGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      const descriptions = {rajab:"الأدعية والزيارات والأعمال المختصة",shaban:"المناجاة والزيارات وأعمال النصف",ramadan:"أدعية السحر والإفطار وليالي القدر"};
+      const icons = {rajab:"fa-moon",shaban:"fa-cloud-moon",ramadan:"fa-star-and-crescent"};
+      Object.keys(DATA).forEach((key) => {
+        const month = DATA[key];
+        const card = document.createElement("button");
+        card.className = "month-card";
+        card.dataset.month = key;
+        const iconWrap = document.createElement("div");
+        iconWrap.className = "month-icon-wrapper bg-" + (["rajab","shaban","ramadan"].includes(key) ? key : "custom");
+        const icon = document.createElement("i");
+        icon.className = "fa-solid " + (icons[key] || "fa-calendar-days");
+        iconWrap.appendChild(icon);
+        const info = document.createElement("div");
+        info.className = "month-info";
+        const name = document.createElement("span");
+        name.className = "month-name";
+        name.textContent = month.title || key;
+        const desc = document.createElement("span");
+        desc.className = "month-desc";
+        desc.textContent = descriptions[key] || "الأعمال والأدعية الخاصة بهذا الشهر";
+        info.append(name,desc);
+        const arrow = document.createElement("i");
+        arrow.className = "fa-solid fa-chevron-left month-arrow";
+        card.append(iconWrap,info,arrow);
+        card.addEventListener("click",() => showMonth(key));
+        grid.appendChild(card);
+      });
+    }
+
 
     // التخزين المحلي للمواضع
     function loadPositions() {
@@ -1429,6 +1457,7 @@
     // التشغيل الأولي
     history.replaceState({view:"home"},"",location.pathname+location.search);
     loadSavedData();
+    renderMonthCards();
     initTheme();
     initSpeed();
     updateFavCount();
