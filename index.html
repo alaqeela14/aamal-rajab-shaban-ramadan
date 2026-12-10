@@ -1132,17 +1132,15 @@
 
     // أدوات مساعدة
     function flatPlayables(sections, monthKey) {
-      const list = [];
-      sections.forEach((sec, si) => {
-        if (sec.items && sec.items.length) {
-          sec.items.forEach((it, ii) => {
-            if (it.file) list.push({ ...it, parent: sec.title, key: `${monthKey}-${si}-${ii}` });
-          });
-        } else if (sec.file) {
-          list.push({ ...sec, parent: null, key: `${monthKey}-${si}` });
-        }
-      });
-      return list;
+      const list=[];
+      function walk(nodes,path,parent){
+        (nodes||[]).forEach((node,i)=>{
+          const key=path+"-"+i,label=parent?parent+" — "+node.title:node.title;
+          if(node.file)list.push({...node,parent:parent||null,fullParent:label,key,month:monthKey});
+          if(node.items&&node.items.length)walk(node.items,key,label);
+        });
+      }
+      walk(sections,monthKey,null);return list;
     }
 
     function markPlaying() {
@@ -1249,111 +1247,60 @@
       return btn;
     }
 
-    // رسم الشهر
+    // رسم الأقسام والمستويات الفرعية
     function renderMonth(monthKey) {
-      contentEl.innerHTML = "";
-      currentPlaylist = flatPlayables(DATA[monthKey].sections, monthKey);
-      currentIndex = currentPlaylist.findIndex((p) => p.key === currentKey);
-
-      DATA[monthKey].sections.forEach((sec, si) => {
-        const sectionEl = document.createElement("div");
-        sectionEl.className = "section";
-        const hasItems = sec.items && sec.items.length > 0;
-        const header = document.createElement("div");
-        header.className = "section-header" + (hasItems ? "" : " no-items");
-
-        const title = document.createElement("span");
-        title.className = "section-title";
-        title.textContent = sec.title;
-        header.appendChild(title);
-
-        if (hasItems) {
-          const toggle = document.createElement("span");
-          toggle.className = "section-toggle";
-          toggle.innerHTML = '<i class="fa-solid fa-chevron-down"></i>';
-          header.appendChild(toggle);
-          header.addEventListener("click", () => {
-            if(sectionEl.classList.contains("open")) {
-              if(history.state && Number.isInteger(history.state.expanded)) history.back();
-              else sectionEl.classList.remove("open");
-            } else {
-              history.pushState({view:"month",month:monthKey,expanded:si},"","#month-"+monthKey+"-section-"+si);
-              sectionEl.classList.add("open");
-            }
-          });
-        } else {
-          const item = currentPlaylist.find((p) => p.key === `${monthKey}-${si}`);
-          if (item) {
-            header.appendChild(makeFavBtn(item));
-            header.appendChild(buildDownloadBtn(item));
-            header.appendChild(makePlayBtn(item));
+      contentEl.innerHTML="";
+      currentPlaylist=flatPlayables(DATA[monthKey].sections,monthKey);
+      currentIndex=currentPlaylist.findIndex(p=>p.key===currentKey);
+      function draw(nodes,container,path,depth){
+        (nodes||[]).forEach((node,i)=>{
+          const key=path+"-"+i,el=document.createElement("div");
+          el.className="section"+(depth?" nested-section":"");
+          if(depth)el.style.marginRight=Math.min(depth*12,36)+"px";
+          const hasChildren=node.items&&node.items.length>0;
+          const header=document.createElement("div");header.className="section-header"+(hasChildren?"":" no-items");
+          const title=document.createElement("span");title.className="section-title";title.textContent=node.title||"قسم جديد";header.appendChild(title);
+          if(hasChildren){
+            const toggle=document.createElement("span");toggle.className="section-toggle";toggle.innerHTML='<i class="fa-solid fa-chevron-down"></i>';header.appendChild(toggle);
+            header.addEventListener("click",()=>el.classList.toggle("open"));
+          }else{
+            const item=currentPlaylist.find(p=>p.key===key);
+            if(item)header.append(makeFavBtn(item),buildDownloadBtn(item),makePlayBtn(item));
           }
-        }
-        sectionEl.appendChild(header);
-
-        if (hasItems) {
-          const body = document.createElement("div");
-          body.className = "section-body";
-          sec.items.forEach((it, ii) => {
-            const sub = currentPlaylist.find((p) => p.key === `${monthKey}-${si}-${ii}`);
-            if (!sub) return;
-            const row = document.createElement("div");
-            row.className = "sub-item";
-            const t = document.createElement("span");
-            t.className = "sub-title";
-            t.textContent = it.title;
-            row.appendChild(t);
-            row.appendChild(makeFavBtn(sub));
-            row.appendChild(buildDownloadBtn(sub));
-            row.appendChild(makePlayBtn(sub));
-            body.appendChild(row);
-          });
-          sectionEl.appendChild(body);
-        }
-        contentEl.appendChild(sectionEl);
-      });
-      markPlaying();
-      markFavorites();
+          el.appendChild(header);
+          if(hasChildren){const body=document.createElement("div");body.className="section-body";draw(node.items,body,key,depth+1);el.appendChild(body);}
+          container.appendChild(el);
+        });
+      }
+      draw(DATA[monthKey].sections,contentEl,monthKey,0);
+      markPlaying();markFavorites();
     }
 
     // البحث
     function renderSearch(query) {
-      if (!currentMonth) return;
-      const q = query.trim();
-      if (!q) { renderMonth(currentMonth); return; }
-
-      contentEl.innerHTML = "";
-      currentPlaylist = [];
-      let found = 0;
-
-      DATA[currentMonth].sections.forEach((sec, si) => {
-        const push = (item, parent) => {
-          const itemEl = { ...item, parent: parent || null, key: `${currentMonth}-search-${found}` };
-          currentPlaylist.push(itemEl);
-          const row = document.createElement("div");
-          row.className = "section";
-          const header = document.createElement("div");
-          header.className = "section-header no-items";
-          const t = document.createElement("span");
-          t.className = "section-title";
-          t.innerHTML = item.title + (parent ? ` <small>— ${parent}</small>` : "");
-          header.appendChild(t);
-          header.appendChild(makeFavBtn(itemEl));
-          if (itemEl.file) header.appendChild(buildDownloadBtn(itemEl));
-          header.appendChild(makePlayBtn(itemEl));
-          row.appendChild(header);
-          contentEl.appendChild(row);
-          found++;
-        };
-        if (sec.items) sec.items.forEach((it) => { if (it.title.includes(q)) push(it, sec.title); });
-        else if (sec.title.includes(q)) push(sec, null);
-      });
-
-      if (found === 0) {
-        contentEl.innerHTML = `<div class="section"><div class="section-header no-items"><span class="section-title">لا توجد نتائج</span></div></div>`;
+      if(!currentMonth)return;
+      const q=query.trim();if(!q){renderMonth(currentMonth);return;}
+      contentEl.innerHTML="";currentPlaylist=[];let found=0;
+      function walk(nodes,parent,path){
+        (nodes||[]).forEach((node,i)=>{
+          const key=path+"-"+i,full=parent?parent+" — "+node.title:node.title;
+          if(node.title&&node.title.includes(q)){
+            if(node.file){
+              const item={...node,parent:parent||null,fullParent:full,key,month:currentMonth};currentPlaylist.push(item);
+              const row=document.createElement("div"),h=document.createElement("div"),t=document.createElement("span");
+              row.className="section";h.className="section-header no-items";t.className="section-title";t.textContent=full;
+              h.append(t,makeFavBtn(item),buildDownloadBtn(item),makePlayBtn(item));row.appendChild(h);contentEl.appendChild(row);found++;
+            }else{
+              const row=document.createElement("div"),h=document.createElement("div"),t=document.createElement("span");
+              row.className="section";h.className="section-header no-items";t.className="section-title";t.textContent=full;h.appendChild(t);row.appendChild(h);contentEl.appendChild(row);found++;
+            }
+          }
+          if(node.items)walk(node.items,full,key);
+        });
       }
-      markPlaying();
-      markFavorites();
+      walk(DATA[currentMonth].sections,"",currentMonth);
+      if(!found)contentEl.innerHTML='<div class="section"><div class="section-header no-items"><span class="section-title">لا توجد نتائج</span></div></div>';
+      markPlaying();markFavorites();
     }
     searchEl.addEventListener("input", (e) => renderSearch(e.target.value));
 
