@@ -2,6 +2,8 @@ const $ = (sel) => document.querySelector(sel);
 const LS_DATA = "aamal_data";
 const LS_THEME = "aamal_theme";
 const LS_FAV = "aamal_favorites";
+const LS_SITE_SETTINGS = "aamal_site_settings";
+let siteSettings = (typeof SITE_SETTINGS !== "undefined") ? JSON.parse(JSON.stringify(SITE_SETTINGS)) : {hijriDate:null,todayTitle:"أعمال اليوم",todayItems:[]};
 
 let workingData = null;
 
@@ -33,8 +35,7 @@ function applyTheme(theme) {
   localStorage.setItem(LS_THEME, theme);
 }
 function initTheme() {
-  const saved = localStorage.getItem(LS_THEME) || (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  applyTheme(saved);
+  applyTheme("light");
 }
 $("#themeToggle").addEventListener("click", () => {
   applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
@@ -66,7 +67,7 @@ function setStatus(msg, type) {
 }
 
 // ==================== التنقل بين أقسام لوحة التحكم ====================
-const pageTitles = {dashboard:"الرئيسية",visual:"إدارة الأشهر والأقسام",publish:"إعدادات النشر",json:"محرر البيانات",favorites:"المفضلة",help:"المساعدة"};
+const pageTitles = {dashboard:"الرئيسية",visual:"إدارة الأشهر والأقسام",today:"التاريخ وأعمال اليوم",publish:"إعدادات النشر",json:"محرر البيانات",favorites:"المفضلة",help:"المساعدة"};
 function closeSidebar(){ $("#adminSidebar").classList.remove("open"); $("#sidebarBackdrop").classList.remove("show"); }
 function showAdminTab(name){
   document.querySelectorAll(".admin-nav-link").forEach(function(item){item.classList.toggle("active",item.dataset.tab===name);});
@@ -74,6 +75,7 @@ function showAdminTab(name){
   $("#pageTitle").textContent=pageTitles[name]||"لوحة التحكم";
   if(name==="json") $("#jsonEditor").value=JSON.stringify(workingData,null,2);
   if(name==="favorites") renderAdminFavorites();
+  if(name==="today") renderTodaySettings();
   closeSidebar();
 }
 document.querySelectorAll(".admin-nav-link").forEach(function(item){item.addEventListener("click",function(){showAdminTab(item.dataset.tab);});});
@@ -313,6 +315,34 @@ function openSectionEditor(monthKey, sectionIdx) {
   $("#editModal").hidden = false;
 }
 
+// ==================== إعدادات التاريخ وأعمال اليوم ====================
+function renderTodaySettings(){
+  const d=siteSettings.hijriDate||{};
+  $("#settingHijriDay").value=d.day||"";
+  $("#settingHijriMonth").value=d.month||"";
+  $("#settingHijriYear").value=d.year||"";
+  $("#settingTodayTitle").value=siteSettings.todayTitle||"أعمال اليوم";
+  $("#settingTodayItems").value=(siteSettings.todayItems||[]).join("\n");
+}
+$("#saveTodaySettings").addEventListener("click",()=>{
+  const day=$("#settingHijriDay").value.trim();
+  const month=$("#settingHijriMonth").value;
+  const year=$("#settingHijriYear").value.trim();
+  if((day||month||year) && !(day&&month&&year)) return setStatus("أدخل اليوم والشهر والسنة معاً، أو اتركها فارغة للتاريخ التلقائي.","err");
+  if(day && (Number(day)<1||Number(day)>30)) return setStatus("اليوم الهجري يجب أن يكون بين 1 و30.","err");
+  siteSettings.hijriDate=day?{day:Number(day),month:Number(month),year:Number(year)}:null;
+  siteSettings.todayTitle=$("#settingTodayTitle").value.trim()||"أعمال اليوم";
+  siteSettings.todayItems=$("#settingTodayItems").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  localStorage.setItem(LS_SITE_SETTINGS,JSON.stringify(siteSettings));
+  setStatus("تم حفظ إعدادات التاريخ وأعمال اليوم محلياً. انشر التعديلات لتظهر للزوار.","ok");
+});
+$("#clearTodaySettings").addEventListener("click",()=>{
+  siteSettings={hijriDate:null,todayTitle:"أعمال اليوم",todayItems:[]};
+  localStorage.removeItem(LS_SITE_SETTINGS);
+  renderTodaySettings();
+  setStatus("تمت إعادة التاريخ والأعمال إلى الوضع التلقائي. انشر التعديلات لتطبيقها على الموقع.","ok");
+});
+
 // ==================== أدوات التصدير والحفظ ====================
 $("#saveBtn").onclick = persist;
 $("#exportBtn").onclick = () => {
@@ -375,6 +405,7 @@ window.removeFav = (i) => {
 
 // التهيئة
 initTheme();
+try { const savedSettings=localStorage.getItem(LS_SITE_SETTINGS); if(savedSettings) siteSettings=JSON.parse(savedSettings); } catch(e) {}
 loadWorkingData();
 renderVisual();
 renderDashboard();
