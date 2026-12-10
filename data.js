@@ -1,4 +1,5 @@
 const AUDIO_BASE = "audio/";
+const SITE_SETTINGS = { hijriDate: null, todayTitle: "أعمال اليوم", todayItems: [] };
 const DATA = {
   "rajab": {
     "title": "شهر رجب",
