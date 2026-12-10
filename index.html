@@ -466,6 +466,8 @@
     .drawer-foot { margin-top:26px; padding:14px 8px; border-top:1px solid var(--border); color:var(--text-muted); text-align:center; font-size:12px; }
     .settings-panel { padding:8px 12px 12px; background:var(--bg-sub); border-radius:10px; }
     .settings-label { font-size:13px; color:var(--text-muted); margin-bottom:8px; }
+    .about-panel { padding:10px 12px; background:var(--bg-sub); border-radius:10px; color:var(--text-muted); font-size:13px; line-height:1.8; }
+    .about-panel p + p { margin-top:8px; }
     .font-controls { display:flex; align-items:center; justify-content:center; gap:18px; margin:8px 0 12px; }
     .font-controls button { width:38px;height:38px;border-radius:9px;background:var(--primary);color:white;font-size:22px; }
     .section-title { font-size:calc(16px * var(--font-scale,1)); }
@@ -632,6 +634,7 @@
       <button class="drawer-item" id="drawerTheme"><i class="fa-solid fa-moon"></i> الوضع الليلي / النهاري</button>
     </div>
     <button class="drawer-item" id="drawerAbout"><i class="fa-solid fa-circle-info"></i> عن التطبيق</button>
+    <div id="aboutPanel" class="settings-panel" hidden><p>موقع يجمع أعمال وأدعية وزيارات أشهر رجب وشعبان ورمضان، مع الاستماع إلى الملفات الصوتية وحفظ الأعمال المفضلة.</p><p>إعداد مؤسسة العقيلة الثقافية الخيرية.</p></div>
     <button class="drawer-item" id="drawerContact"><i class="fa-solid fa-envelope"></i> تواصل معنا</button>
     <button class="drawer-item" id="drawerShare"><i class="fa-solid fa-share-nodes"></i> مشاركة التطبيق</button>
     <div class="drawer-foot">مؤسسة العقيلة الثقافية الخيرية</div>
@@ -1000,7 +1003,7 @@
     $("#drawerFavorites").addEventListener("click",()=>{closeDrawer();showFavorites();});
     $("#drawerSettings").addEventListener("click",()=>{$("#settingsPanel").hidden=!$("#settingsPanel").hidden;});
     $("#drawerTheme").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
-    $("#drawerAbout").addEventListener("click",()=>{closeDrawer();alert("أعمال الأشهر الثلاثة\nإعداد مؤسسة العقيلة الثقافية الخيرية.");});
+    $("#drawerAbout").addEventListener("click",()=>{$("#aboutPanel").hidden=!$("#aboutPanel").hidden;});
     $("#drawerContact").addEventListener("click",()=>{location.href="mailto:alaqeelafoundation@gmail.com";});
     $("#drawerShare").addEventListener("click",async()=>{const shareData={title:"أعمال الأشهر الثلاثة",text:"أعمال رجب وشعبان ورمضان",url:location.href};try{if(navigator.share)await navigator.share(shareData);else if(navigator.clipboard)await navigator.clipboard.writeText(location.href);else alert(location.href);}catch(e){}});
     const FONT_KEY="aamal_font_scale";
