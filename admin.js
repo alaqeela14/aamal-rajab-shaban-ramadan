@@ -211,7 +211,7 @@ function openSectionEditor(monthKey, sectionIdx) {
     </div>
     <div id="itemsSection" style="display:${sec.items ? 'block' : 'none'}">
       <div class="form-group"><label>المقاطع الفرعية</label><div id="subItemsList"></div>
-        <button type="button" id="addSubItemBtn" class="admin-btn" style="margin-top:8px">+ إضافة مقطع</button>
+        <button type="button" id="addSubSectionBtn" class="admin-btn" style="margin-top:8px">+ إضافة قسم فرعي</button> <button type="button" id="addSubItemBtn" class="admin-btn" style="margin-top:8px">+ إضافة مقطع صوتي</button>
       </div>
     </div>
   `;
@@ -237,6 +237,7 @@ function openSectionEditor(monthKey, sectionIdx) {
   }
   renderSubItems();
   $("#addSubItemBtn").onclick=()=>{subItems.push({title:"",file:""});renderSubItems();};
+  $("#addSubSectionBtn").onclick=()=>{subItems.push({title:"قسم فرعي جديد",items:[]});renderSubItems();};
   $("#f_hasItems").onchange=e=>$("#itemsSection").style.display=e.target.checked?"block":"none";
 
 
