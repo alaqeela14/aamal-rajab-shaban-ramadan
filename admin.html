@@ -49,6 +49,11 @@
               <label>الشهر <select id="settingHijriMonth"><option value="">تلقائي</option><option value="7">رجب</option><option value="8">شعبان</option><option value="9">رمضان</option></select></label>
               <label>السنة الهجرية <input id="settingHijriYear" type="number" min="1" placeholder="تلقائي"></label>
             </div>
+            <div class="form-group" style="margin-top:16px">
+              <label for="settingHijriOffset">تقديم أو تأخير التاريخ التلقائي (بالأيام)</label>
+              <input id="settingHijriOffset" type="number" min="-30" max="30" step="1" value="0" placeholder="0">
+              <p class="hint">اكتب 1 لتقديم التاريخ يوماً، و2 لتقديمه يومين. واكتب -1 لتأخيره يوماً، و-2 لتأخيره يومين. اكتب 0 للعودة إلى التاريخ التلقائي دون تعديل. يُطبّق هذا الخيار عندما تكون خانات التاريخ اليدوي فارغة.</p>
+            </div>
           </div>
           <div class="settings-card">
             <div class="card-heading"><h3>تعديل أعمال اليوم</h3><p>اكتب كل عمل في سطر مستقل. إذا تركت القائمة فارغة فستُستخرج الأعمال تلقائياً من بيانات الأقسام.</p></div>
