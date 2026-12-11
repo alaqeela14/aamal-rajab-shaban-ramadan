@@ -337,7 +337,7 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
     root.innerHTML="";
     function draw(nodes,container,depth){
       nodes.forEach((it,i)=>{
-        const isFolder=Array.isArray(it.items);
+        const isFolder=Array.isArray(it.items) || !it.file;
         const card=document.createElement("div");
         card.style.cssText="display:flex;flex-direction:column;gap:8px;margin:9px 0;padding:11px;border:1px solid var(--border);border-radius:10px;margin-right:"+(depth*14)+"px;background:var(--card)";
         const kind=document.createElement("strong");
@@ -497,8 +497,8 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
       function cleanTree(nodes){
         return nodes.filter(it => (it.title || "").trim()).map(it => {
           const node = {title:it.title.trim()};
-          if (Array.isArray(it.items)) node.items = cleanTree(it.items);
-          else if (it.file) node.file = String(it.file).trim();
+          if (Array.isArray(it.items) || !it.file) node.items = cleanTree(it.items || []);
+          else node.file = String(it.file).trim();
           return node;
         });
       }
