@@ -328,14 +328,6 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
       <label>أيام التذكير</label>
       <input type="text" id="f_hijriDays" value="${Array.isArray(sec.hijriDays) ? sec.hijriDays.join(',') : (sec.hijriDays || '')}" placeholder="مثال: 1,2,3 أو all">
     </div>
-    <div class="form-group">
-      <label><input type="checkbox" id="f_hasItems" ${sec.items ? 'checked' : ''}> يحتوي على مقاطع فرعية</label>
-    </div>
-    <div id="itemsSection" style="display:${sec.items ? 'block' : 'none'}">
-      <div class="form-group"><label>المقاطع الفرعية</label><div id="subItemsList"></div>
-        <button type="button" id="addSubSectionBtn" class="admin-btn" style="margin-top:8px">+ إضافة قسم فرعي</button> <button type="button" id="addSubItemBtn" class="admin-btn" style="margin-top:8px">+ إضافة مقطع صوتي</button>
-      </div>
-    </div>
   `;
 
   let subItems = sec.items ? JSON.parse(JSON.stringify(sec.items)) : [];
