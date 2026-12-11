@@ -153,19 +153,51 @@ function renderVisual() {
       btnEdit.className = "admin-icon-btn"; btnEdit.innerHTML = '<i class="fa-solid fa-pen"></i>';
       btnEdit.onclick = () => openSectionEditor(monthKey, si);
 
+      const btnFirst = document.createElement("button");
+      btnFirst.type = "button";
+      btnFirst.className = "admin-icon-btn";
+      btnFirst.title = "نقل إلى البداية";
+      btnFirst.setAttribute("aria-label", "نقل القسم إلى البداية");
+      btnFirst.innerHTML = '<i class="fa-solid fa-angles-up"></i>';
+      btnFirst.disabled = si === 0;
+      btnFirst.onclick = () => {
+        if (si > 0) {
+          const section = month.sections.splice(si, 1)[0];
+          month.sections.unshift(section);
+          renderVisual();
+        }
+      };
+
       const btnUp = document.createElement("button");
       btnUp.className = "admin-icon-btn"; btnUp.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+      btnUp.title = "نقل للأعلى";
       btnUp.onclick = () => { if (si > 0) { [month.sections[si-1], month.sections[si]] = [month.sections[si], month.sections[si-1]]; renderVisual(); } };
 
       const btnDown = document.createElement("button");
       btnDown.className = "admin-icon-btn"; btnDown.innerHTML = '<i class="fa-solid fa-arrow-down"></i>';
+      btnDown.title = "نقل للأسفل";
       btnDown.onclick = () => { if (si < month.sections.length - 1) { [month.sections[si+1], month.sections[si]] = [month.sections[si], month.sections[si+1]]; renderVisual(); } };
+
+      const btnLast = document.createElement("button");
+      btnLast.type = "button";
+      btnLast.className = "admin-icon-btn";
+      btnLast.title = "نقل إلى النهاية";
+      btnLast.setAttribute("aria-label", "نقل القسم إلى النهاية");
+      btnLast.innerHTML = '<i class="fa-solid fa-angles-down"></i>';
+      btnLast.disabled = si === month.sections.length - 1;
+      btnLast.onclick = () => {
+        if (si < month.sections.length - 1) {
+          const section = month.sections.splice(si, 1)[0];
+          month.sections.push(section);
+          renderVisual();
+        }
+      };
 
       const btnDel = document.createElement("button");
       btnDel.className = "admin-icon-btn danger"; btnDel.innerHTML = '<i class="fa-solid fa-trash"></i>';
       btnDel.onclick = () => { if (confirm("حذف هذا القسم؟")) { month.sections.splice(si, 1); renderVisual(); } };
 
-      row.appendChild(btnEdit); row.appendChild(btnUp); row.appendChild(btnDown); row.appendChild(btnDel);
+      row.appendChild(btnEdit); row.appendChild(btnFirst); row.appendChild(btnUp); row.appendChild(btnDown); row.appendChild(btnLast); row.appendChild(btnDel);
       block.appendChild(row);
     });
 
