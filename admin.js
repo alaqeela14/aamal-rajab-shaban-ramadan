@@ -71,6 +71,7 @@ function setStatus(msg, type) {
 const pageTitles = {dashboard:"الرئيسية",visual:"إدارة الأشهر والأقسام",today:"التاريخ وأعمال اليوم",publish:"إعدادات النشر",json:"محرر البيانات",favorites:"المفضلة",help:"المساعدة"};
 function closeSidebar(){ $("#adminSidebar").classList.remove("open"); $("#sidebarBackdrop").classList.remove("show"); }
 function showAdminTab(name){
+  if (pageTitles[name]) history.replaceState({adminTab:name}, "", "#admin-" + name);
   document.querySelectorAll(".admin-nav-link").forEach(function(item){item.classList.toggle("active",item.dataset.tab===name);});
   document.querySelectorAll(".admin-panel").forEach(function(panel){panel.classList.toggle("active",panel.id==="tab-"+name);});
   $("#pageTitle").textContent=pageTitles[name]||"لوحة التحكم";
@@ -461,6 +462,13 @@ try { const savedSettings=localStorage.getItem(LS_SITE_SETTINGS); if(savedSettin
 loadWorkingData();
 renderVisual();
 renderDashboard();
+// Restore the selected admin tab after refresh.
+const initialAdminTab = location.hash.startsWith("#admin-") ? location.hash.slice(7) : "dashboard";
+showAdminTab(pageTitles[initialAdminTab] ? initialAdminTab : "dashboard");
+window.addEventListener("popstate", function () {
+  const tab = location.hash.startsWith("#admin-") ? location.hash.slice(7) : "dashboard";
+  showAdminTab(pageTitles[tab] ? tab : "dashboard");
+});
 
 // ==================== حفظ رمز GitHub على هذا الجهاز ====================
 const githubTokenInput = $("#githubToken");
