@@ -10,24 +10,24 @@ const DATA = {
     "title": "شهر رجب",
     "sections": [
       {
-        "title": "فضل شهر رجب وصومه",
+        "title": "فضـل شهر رجب وصومه",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/Fadl_Shahr_Rajab_Wa_Sawmihi.mp3",
         "hijriMonth": "rajab",
-        "hijriDays": "all",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/Fadl_Shahr_Rajab_Wa_Sawmihi.mp3"
+        "hijriDays": "all"
       },
       {
-        "title": "الأعمال المشتركة لشهر رجب",
-        "hijriMonth": "rajab",
-        "hijriDays": "all",
-        "file": "rajab/02-aamal-mushtaraka.mp3"
+        "title": "الأعمال المشتركة (أدعية تُقرأ كل يوم)",
+        "file": "rajab/02-aamal-mushtaraka.mp3",
+        "hijriMonth": "all",
+        "hijriDays": "all"
       },
       {
         "title": "أعمال ليلة الرغائب",
+        "file": "rajab/03-laylat-al-raghaib.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
           1
-        ],
-        "file": "rajab/03-laylat-al-raghaib.mp3"
+        ]
       },
       {
         "title": "أعمال الليلة الأولى",
@@ -178,12 +178,14 @@ const DATA = {
         ]
       },
       {
-        "title": "عمل ليالي البيض",
+        "title": "أعمال ليالي البيض",
+        "file": "rajab/06-layali-al-bid.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          13
-        ],
-        "file": "rajab/06-layali-al-bid.mp3"
+          13,
+          14,
+          15
+        ]
       },
       {
         "title": "عمل اليوم الثالث عشر من رجب",
@@ -217,11 +219,13 @@ const DATA = {
       },
       {
         "title": "عمل أم داود",
+        "file": "rajab/07-amal-um-dawud.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
+          13,
+          14,
           15
-        ],
-        "file": "rajab/07-amal-um-dawud.mp3"
+        ]
       },
       {
         "title": "عمل الليلتين السادسة عشرة والسابعة عشرة من رجب",
@@ -309,20 +313,20 @@ const DATA = {
         ]
       },
       {
-        "title": "أعمال ليلة السابعة والعشرين من رجب",
-        "hijriMonth": "rajab",
-        "hijriDays": [
-          26
-        ],
-        "file": "rajab/09-laylat-27.mp3"
-      },
-      {
-        "title": "أعمال يوم السابع والعشرين من رجب",
+        "title": "أعمال ليلة ٢٧ من رجب (ليلة المبعث)",
+        "file": "rajab/09-laylat-27.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
           27
-        ],
-        "file": "rajab/10-yawm-27.mp3"
+        ]
+      },
+      {
+        "title": "أعمال يوم ٢٧ من رجب (يوم المبعث)",
+        "file": "rajab/10-yawm-27.mp3",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          27
+        ]
       },
       {
         "title": "عمل ليلتي الثامنة والعشرين والتاسعة والعشرين من رجب",
@@ -344,6 +348,53 @@ const DATA = {
         "hijriMonth": "rajab",
         "hijriDays": [
           30
+        ]
+      },
+      {
+        "title": "أعمال العشرة الأولى",
+        "file": "rajab/04-ashara-ula.mp3",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "title": "أعمال ليلة ١١ من رجب فما بعد",
+        "file": "rajab/05-laylat-11.mp3",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "title": "أعمال ليلة ٢١ من رجب فما بعد",
+        "file": "rajab/08-laylat-21.mp3",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
         ]
       }
     ]
@@ -464,7 +515,8 @@ const DATA = {
           30
         ]
       }
-    ]
+    ],
+    "locked": true
   },
   "ramadan": {
     "title": "شهر رمضان المبارك",
@@ -858,6 +910,7 @@ const DATA = {
           30
         ]
       }
-    ]
+    ],
+    "locked": true
   }
 };
