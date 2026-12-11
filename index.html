@@ -732,7 +732,6 @@
 
       <div class="months-grid" id="monthsGrid"></div>          <div class="month-info">
             <span class="month-name">أعمال شهر رجب</span>
-            <span class="month-desc">الأدعية والزيارات والأعمال المختصة</span>
           </div>
           <i class="fa-solid fa-chevron-left month-arrow"></i>
         </button>
@@ -743,7 +742,6 @@
           </div>
           <div class="month-info">
             <span class="month-name">أعمال شهر شعبان</span>
-            <span class="month-desc">المناجاة والزيارات وأعمال النصف</span>
           </div>
           <i class="fa-solid fa-chevron-left month-arrow"></i>
         </button>
@@ -754,7 +752,6 @@
           </div>
           <div class="month-info">
             <span class="month-name">أعمال شهر رمضان</span>
-            <span class="month-desc">أدعية السحر والإفطار وليالي القدر</span>
           </div>
           <i class="fa-solid fa-chevron-left month-arrow"></i>
         </button>
@@ -881,7 +878,6 @@
       const grid = $("#monthsGrid");
       if (!grid) return;
       grid.innerHTML = "";
-      const descriptions = {rajab:"الأدعية والزيارات والأعمال المختصة",shaban:"المناجاة والزيارات وأعمال النصف",ramadan:"أدعية السحر والإفطار وليالي القدر"};
       const icons = {rajab:"fa-moon",shaban:"fa-cloud-moon",ramadan:"fa-star-and-crescent"};
       Object.keys(DATA).forEach((key) => {
         const month = DATA[key];
@@ -899,10 +895,7 @@
         const name = document.createElement("span");
         name.className = "month-name";
         name.textContent = month.title || key;
-        const desc = document.createElement("span");
-        desc.className = "month-desc";
-        desc.textContent = locked ? "هذا الشهر قيد التجهيز" : (descriptions[key] || "الأعمال والأدعية الخاصة بهذا الشهر");
-        info.append(name,desc);
+        info.append(name);
         const arrow = document.createElement("i");
         arrow.className = "fa-solid " + (locked ? "fa-lock month-lock-indicator" : "fa-chevron-left month-arrow");
         if (locked) card.classList.add("month-card-locked");
