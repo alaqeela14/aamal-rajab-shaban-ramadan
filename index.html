@@ -1014,28 +1014,34 @@
       $("#globalSearch").focus();
     });
 
-    // التاريخ الهجري
+    // التاريخ الهجري المعتمد من موقع السيد الشيرازي
+    let officialHijriDate = null;
     function getHijriToday() {
-      try {
-        if (typeof SITE_SETTINGS !== "undefined" && SITE_SETTINGS.hijriDate && SITE_SETTINGS.hijriDate.day && SITE_SETTINGS.hijriDate.month && SITE_SETTINGS.hijriDate.year) {
-          const d = SITE_SETTINGS.hijriDate;
-          const map = { 7: "rajab", 8: "shaban", 9: "ramadan" };
-          return { day:Number(d.day), month:Number(d.month), year:Number(d.year), monthKey:map[Number(d.month)] || null };
-        }
-        const offsetDays = Number(typeof SITE_SETTINGS !== "undefined" && SITE_SETTINGS.hijriDateOffsetDays) || 0;
-        const adjustedDate = new Date();
-        adjustedDate.setDate(adjustedDate.getDate() + offsetDays);
-        const fmt = new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" });
-        const parts = fmt.formatToParts(adjustedDate);
-        const day = parseInt(parts.find((p) => p.type === "day").value);
-        const month = parseInt(parts.find((p) => p.type === "month").value);
-        const year = parseInt(parts.find((p) => p.type === "year").value);
-        const map = { 7: "rajab", 8: "shaban", 9: "ramadan" };
-        return { day, month, year, monthKey: map[month] || null };
-      } catch { return null; }
+      const d = officialHijriDate;
+      if (!d || !d.day || !d.month || !d.year) return null;
+      const map = { 7: "rajab", 8: "shaban", 9: "ramadan" };
+      return { day:Number(d.day), month:Number(d.month), year:Number(d.year), monthKey:map[Number(d.month)] || null };
     }
     const hijriMonthNames = { 7: "رجب", 8: "شعبان", 9: "رمضان" };
 
+    async function refreshOfficialHijriDate() {
+      try {
+        const response = await fetch("./hijri-date.json?refresh=" + Date.now(), { cache: "no-store" });
+        if (!response.ok) throw new Error("تعذر تحميل ملف التاريخ");
+        const data = await response.json();
+        const day = Number(data.day), month = Number(data.month), year = Number(data.year);
+        if (!Number.isInteger(day) || day < 1 || day > 30 ||
+            ![1,2,3,4,5,6,7,8,9,10,11,12].includes(month) ||
+            !Number.isInteger(year) || year < 1 ||
+            data.source !== "https://alshirazi.org/?langs=AR") {
+          throw new Error("بيانات التاريخ غير مكتملة أو غير موثوقة");
+        }
+        officialHijriDate = { day, month, year };
+        if (!homeView.hidden) renderToday();
+      } catch (error) {
+        console.warn("تعذر تحديث التاريخ الهجري الرسمي، سيبقى آخر تاريخ معروض إن وجد:", error);
+      }
+    }
     function getTodayActs() {
       const today=getHijriToday();if(!today||!today.monthKey)return {today,acts:[]};
       const acts=[];
@@ -1063,8 +1069,6 @@
       const result = getTodayActs();
       const today = result.today;
       let acts = result.acts;
-      const customItems = typeof SITE_SETTINGS !== "undefined" && Array.isArray(SITE_SETTINGS.todayItems) ? SITE_SETTINGS.todayItems.filter(Boolean) : [];
-      if (customItems.length) acts = customItems.map((title, i) => ({title, key:"custom-today-"+i, file:null}));
       if (!today || !today.monthKey || acts.length === 0) {
         todayCard.hidden = true;
         return;
@@ -1467,6 +1471,9 @@
     }
     renderRoute(routeFromCurrentHash());
     restoreNavigationState();
+    refreshOfficialHijriDate();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshOfficialHijriDate(); });
+    window.addEventListener("focus", refreshOfficialHijriDate);
     if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("SW:",err)));
   </script>
 </body>
