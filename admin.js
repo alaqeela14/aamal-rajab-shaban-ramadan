@@ -367,9 +367,9 @@ function openSectionEditor(monthKey, sectionIdx) {
     }
   };
 
-  $("#modalSave").onclick = () => {
+  function saveSectionForm() {
     const title = $("#f_title").value.trim();
-    if (!title) return alert("أدخل عنوان القسم");
+    if (!title) { alert("أدخل عنوان القسم"); return false; }
     const newSec = { title };
     const file = $("#f_file").value.trim();
     if (file) newSec.file = file;
@@ -389,6 +389,13 @@ function openSectionEditor(monthKey, sectionIdx) {
     $("#editModal").hidden = true;
     renderVisual();
     renderDashboard();
+    return true;
+  }
+
+  $("#modalSave").onclick = saveSectionForm;
+  $("#modalPublish").onclick = () => {
+    if (!saveSectionForm()) return;
+    $("#publishBtn").click();
   };
 
   $("#modalCancel").onclick = () => $("#editModal").hidden = true;
