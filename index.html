@@ -771,45 +771,82 @@
       .header-content .note { margin-top: 2px; }
     }
   
-    /* الترويسة: إبراز العنوان وتقليل الارتفاع وفصل السطرين التعريفيين */
+    /* ضبط نهائي للترويسة: منع التداخل، تصغير البسملة، وإبراز العنوان */
     .main-header {
-      padding-top: 3px !important;
-      padding-bottom: 12px !important;
+      padding: 2px 12px 8px !important;
     }
     .main-header > .bismillah {
-      font-size: 16px !important;
-      line-height: 1.15;
-      margin: 0 0 2px !important;
-      padding-top: 0 !important;
-    }
-    .header-top { min-height: 32px !important; }
-    .header-content h1 {
-      font-size: 24px !important;
-      line-height: 1.2;
+      font-size: 12px !important;
+      font-weight: 500 !important;
+      line-height: 1.15 !important;
       margin: 0 0 1px !important;
+      padding: 0 !important;
+    }
+    .header-top {
+      position: relative !important;
+      display: block !important;
+      min-height: 36px !important;
+      height: 36px !important;
+      margin: 0 !important;
+    }
+    .menu-wrap {
+      position: absolute !important;
+      left: 12px !important;
+      right: auto !important;
+      top: 1px !important;
+      bottom: auto !important;
+      z-index: 31 !important;
+    }
+    .menu-wrap .icon-btn {
+      width: 34px !important;
+      height: 34px !important;
+    }
+    .header-actions {
+      position: absolute !important;
+      right: 12px !important;
+      left: auto !important;
+      top: 1px !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 5px !important;
+    }
+    .header-content {
+      box-sizing: border-box !important;
+      padding-left: 44px !important;
+      padding-right: 44px !important;
+      min-width: 0 !important;
+    }
+    .header-content h1 {
+      font-size: 25px !important;
+      font-weight: 800 !important;
+      line-height: 1.15 !important;
+      margin: 0 0 2px !important;
     }
     .header-content .subtitle {
-      margin: 0 0 1px !important;
-      line-height: 1.2;
+      font-size: 12px !important;
+      line-height: 1.15 !important;
+      margin: 0 0 2px !important;
     }
     .header-content .book-source {
       margin: 0 0 7px !important;
-      line-height: 1.2;
+      line-height: 1.2 !important;
     }
     .header-content .note {
+      font-size: 10px !important;
+      line-height: 1.25 !important;
       margin: 0 !important;
-      line-height: 1.2;
+      overflow-wrap: anywhere;
     }
     @media (max-width: 480px) {
-      .main-header {
-        padding-top: 2px !important;
-        padding-bottom: 10px !important;
+      .main-header { padding: 2px 8px 7px !important; }
+      .main-header > .bismillah { font-size: 12px !important; }
+      .header-top { min-height: 34px !important; height: 34px !important; }
+      .menu-wrap { left: 8px !important; top: 0 !important; }
+      .header-actions { right: 8px !important; top: 0 !important; }
+      .header-content {
+        padding-left: 42px !important;
+        padding-right: 42px !important;
       }
-      .main-header > .bismillah {
-        font-size: 16px !important;
-        margin: 0 0 2px !important;
-      }
-      .header-top { min-height: 30px !important; }
       .header-content h1 { font-size: 24px !important; }
       .header-content .book-source { margin-bottom: 7px !important; }
     }
