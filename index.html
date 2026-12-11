@@ -1284,15 +1284,31 @@
     // إظهار اسم الشهر في المشغل واسم التنزيل، مع إبقائه محذوفاً من عناوين القائمة المختصرة.
     function getMonthPhrase(monthKey) {
       const monthTitle = DATA[monthKey]?.title || "";
-      const monthName = monthTitle.replace(/^شهر\\s+/, "").replace(/\\s+المبارك$/, "").trim();
+      const monthName = monthTitle.replace(/^شهر\s+/, "").replace(/\s+المبارك$/, "").trim();
       return monthName ? "من شهر " + monthName : "";
     }
     function getShortTitle(item) {
-      const title = String(item?.title || "");
+      const title = String(item?.title || "").trim();
       const monthTitle = DATA[item?.month || currentMonth]?.title || "";
-      const monthName = monthTitle.replace(/^شهر\\s+/, "").replace(/\\s+المبارك$/, "").trim();
-      if (!monthName) return title.trim();
-      const escaped = monthName.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\    function buildDownloadBtn(item) {");
+      const monthName = monthTitle.replace(/^شهر\s+/, "").replace(/\s+المبارك$/, "").trim();
+      if (!monthName) return title;
+      const suffixes = [" من شهر " + monthName, " من " + monthName];
+      for (const suffix of suffixes) {
+        if (title.endsWith(suffix)) return title.slice(0, -suffix.length).trim();
+      }
+      return title;
+    }
+    function getPlaybackTitle(item) {
+      return [getShortTitle(item), getMonthPhrase(item?.month || currentMonth)].filter(Boolean).join(" ");
+    }
+    function getDownloadFilename(item) {
+      const original = String(item?.file || "").split(/[?#]/)[0].split("/").pop() || "audio.mp3";
+      const extension = /\.[a-z0-9]{2,5}$/i.test(original) ? original.slice(original.lastIndexOf(".")) : ".mp3";
+      const base = [getShortTitle(item), getMonthPhrase(item?.month || currentMonth)].filter(Boolean).join(" ");
+      return (base || "مقطع صوتي").replace(/[\\/:*?"<>|]/g, "-") + extension;
+    }
+
+    function buildDownloadBtn(item) {");
       return title.replace(new RegExp("\\\\s+من\\\\s+(?:شهر\\\\s+)?" + escaped + "$"), "").trim();
     }
     function getPlaybackTitle(item) {
