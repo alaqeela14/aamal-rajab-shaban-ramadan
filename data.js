@@ -34,24 +34,6 @@ const DATA = {
         "hijriMonth": "rajab",
         "hijriDays": [
           1
-        ],
-        "items": [
-          {
-            "title": "التسجيل الصوتي لأعمال العشرة الأولى",
-            "file": "rajab/04-ashara-ula.mp3",
-            "hijriDays": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6,
-              7,
-              8,
-              9,
-              10
-            ]
-          }
         ]
       },
       {
