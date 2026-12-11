@@ -250,6 +250,13 @@
       transition: transform 0.3s, color 0.3s;
     }
     .month-card:hover .month-arrow { transform: translateX(-5px); color: var(--accent); }
+    .month-card-locked { border-style: dashed; }
+    .month-lock-indicator { color: var(--accent); font-size: 17px; margin-right: 4px; }
+    .month-locked-notice { margin: 28px 0; padding: 30px 22px; text-align: center; background: var(--bg-card); border: 1px solid var(--border); border-right: 4px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .month-locked-notice > i { color: var(--accent); font-size: 30px; margin-bottom: 12px; }
+    .month-locked-notice h3 { color: var(--primary); font-size: 19px; margin-bottom: 8px; }
+    [data-theme="dark"] .month-locked-notice h3 { color: var(--text-main); }
+    .month-locked-notice p { color: var(--text-muted); font-size: 14px; }
 
     /* ===== أعمال اليوم ===== */
     .today-card {
@@ -828,8 +835,9 @@
         card.dataset.month = key;
         const iconWrap = document.createElement("div");
         iconWrap.className = "month-icon-wrapper bg-" + (["rajab","shaban","ramadan"].includes(key) ? key : "custom");
+        const locked = month.locked === true;
         const icon = document.createElement("i");
-        icon.className = "fa-solid " + (icons[key] || "fa-calendar-days");
+        icon.className = "fa-solid " + (locked ? "fa-lock" : (icons[key] || "fa-calendar-days"));
         iconWrap.appendChild(icon);
         const info = document.createElement("div");
         info.className = "month-info";
@@ -838,10 +846,11 @@
         name.textContent = month.title || key;
         const desc = document.createElement("span");
         desc.className = "month-desc";
-        desc.textContent = descriptions[key] || "الأعمال والأدعية الخاصة بهذا الشهر";
+        desc.textContent = locked ? "هذا الشهر قيد التجهيز" : (descriptions[key] || "الأعمال والأدعية الخاصة بهذا الشهر");
         info.append(name,desc);
         const arrow = document.createElement("i");
-        arrow.className = "fa-solid fa-chevron-left month-arrow";
+        arrow.className = "fa-solid " + (locked ? "fa-lock month-lock-indicator" : "fa-chevron-left month-arrow");
+        if (locked) card.classList.add("month-card-locked");
         card.append(iconWrap,info,arrow);
         card.addEventListener("click",() => showMonth(key));
         grid.appendChild(card);
@@ -946,7 +955,20 @@
       const internal=state.view!=="home";
       $("#menuToggle").innerHTML='<i class="fa-solid fa-bars"></i>';
       $("#menuToggle").setAttribute("aria-label","القائمة");
-      if(state.view==="month"&&DATA[state.month]){monthView.hidden=false;currentMonth=state.month;monthTitle.textContent=DATA[state.month].title;searchEl.value="";renderMonth(state.month);}
+      if(state.view==="month"&&DATA[state.month]){
+        monthView.hidden=false;
+        currentMonth=state.month;
+        monthTitle.textContent=DATA[state.month].title;
+        searchEl.value="";
+        const searchWrapper = $("#monthView .search-wrapper");
+        if (DATA[state.month].locked === true) {
+          searchWrapper.hidden = true;
+          contentEl.innerHTML = '<div class="month-locked-notice"><i class="fa-solid fa-lock"></i><h3>هذا الشهر قيد التجهيز</h3><p>نعمل على إعداد وإضافة الأعمال والمحتويات الخاصة بهذا الشهر، وسيكون متاحاً قريباً بإذن الله تعالى.</p></div>';
+        } else {
+          searchWrapper.hidden = false;
+          renderMonth(state.month);
+        }
+      }
       else if(state.view==="favorites"){favoritesView.hidden=false;renderFavorites();}
       else{homeView.hidden=false;currentMonth=null;searchEl.value="";renderToday();}
       closeDrawer();
@@ -992,6 +1014,7 @@
       const root=$("#globalResults");root.innerHTML="";const q=query.trim();if(!q)return;
       const matches=[];
       Object.keys(DATA).forEach(monthKey=>{
+        if (DATA[monthKey].locked === true) return;
         const monthMatches=(DATA[monthKey].title||"").includes(q);
         DATA[monthKey].sections.forEach((sec,si)=>{
           if(sec.items&&sec.items.length)sec.items.forEach((it,ii)=>{if(monthMatches||(it.title||"").includes(q)||(sec.title||"").includes(q))matches.push({...it,month:monthKey,parent:sec.title,key:`${monthKey}-${si}-${ii}`});});
@@ -1049,6 +1072,7 @@
       const today=getHijriToday();if(!today||!today.monthKey)return {today,acts:[]};
       const acts=[];
       Object.keys(DATA).forEach(monthKey=>{
+        if (DATA[monthKey].locked === true) return;
         function walk(nodes,parent,path){
           (nodes||[]).forEach((item,i)=>{
             const key=path+"-"+i,full=parent?parent+" — "+item.title:item.title;
