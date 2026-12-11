@@ -1308,19 +1308,6 @@
       return (base || "مقطع صوتي").replace(/[\\/:*?"<>|]/g, "-") + extension;
     }
 
-    function buildDownloadBtn(item) {");
-      return title.replace(new RegExp("\\\\s+من\\\\s+(?:شهر\\\\s+)?" + escaped + "$"), "").trim();
-    }
-    function getPlaybackTitle(item) {
-      return [getShortTitle(item), getMonthPhrase(item?.month || currentMonth)].filter(Boolean).join(" ");
-    }
-    function getDownloadFilename(item) {
-      const original = String(item?.file || "").split(/[?#]/)[0].split("/").pop() || "audio.mp3";
-      const extension = /\\.[a-z0-9]{2,5}$/i.test(original) ? original.slice(original.lastIndexOf(".")) : ".mp3";
-      const base = [getShortTitle(item), getMonthPhrase(item?.month || currentMonth)].filter(Boolean).join(" ");
-      return (base || "مقطع صوتي").replace(/[\\\\/:*?"<>|]/g, "-") + extension;
-    }
-
     function buildDownloadBtn(item) {
       const btn = document.createElement("button");
       btn.className = "dl-btn";
