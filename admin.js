@@ -136,7 +136,7 @@ function renderDashboard(){
     sections.forEach(function(sec){workCount+=sec.items?sec.items.length:(sec.file?1:0);});
   });
   $("#dashboardStats").innerHTML=
-    '<div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-calendar-days"></i></div><div><strong>'+months.length+'</strong><span>الأشهر المتاحة</span></div></div>'+
+    '<div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-calendar-days"></i></div><div><strong>'+months.length+'</strong><span>إجمالي الأشهر</span></div></div>'+
     '<div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div><div><strong>'+sectionCount+'</strong><span>إجمالي الأقسام</span></div></div>'+
     '<div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-music"></i></div><div><strong>'+workCount+'</strong><span>الأعمال والملفات</span></div></div>';
   var names={rajab:"شهر رجب",shaban:"شهر شعبان",ramadan:"شهر رمضان"};
