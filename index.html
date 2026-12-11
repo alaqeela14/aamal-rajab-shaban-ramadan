@@ -948,7 +948,12 @@
       else{homeView.hidden=false;currentMonth=null;searchEl.value="";renderToday();}
       closeDrawer();
     }
-    function navigate(route){history.pushState(route,"",route.view==="month"?"#month-"+route.month:"#"+route.view);renderRoute(route);}
+    function navigate(route){
+      saveNavigationState();
+      history.pushState(route,"",route.view==="month"?"#month-"+route.month:"#"+route.view);
+      renderRoute(route);
+      saveNavigationState();
+    }
     function showHome(){navigate({view:"home"});}
     function showMonth(monthKey){navigate({view:"month",month:monthKey});}
     function showFavorites(){navigate({view:"favorites"});}
@@ -1269,7 +1274,10 @@
           const title=document.createElement("span");title.className="section-title";title.textContent=node.title||"قسم جديد";header.appendChild(title);
           if(hasChildren){
             const toggle=document.createElement("span");toggle.className="section-toggle";toggle.innerHTML='<i class="fa-solid fa-chevron-down"></i>';header.appendChild(toggle);
-            header.addEventListener("click",()=>el.classList.toggle("open"));
+            header.addEventListener("click",()=>{
+              el.classList.toggle("open");
+              scheduleNavigationStateSave();
+            });
           }else{
             const item=currentPlaylist.find(p=>p.key===key);
             if(item)header.append(makeFavBtn(item),buildDownloadBtn(item),makePlayBtn(item));
@@ -1370,8 +1378,78 @@
       }
     });
 
+    // حفظ واستعادة موضع التصفح وحالة الأقسام والبحث داخل جميع صفحات الموقع.
+    const NAV_STATE_KEY = "aamal_navigation_state_v2";
+    let navigationSaveTimer = null;
+    function collectOpenSections(container, prefix) {
+      const opened = [];
+      Array.from(container.children).forEach((section, index) => {
+        if (!section.classList.contains("section")) return;
+        const path = prefix.concat(index);
+        if (section.classList.contains("open")) opened.push(path);
+        const body = section.querySelector(":scope > .section-body");
+        if (body) opened.push(...collectOpenSections(body, path));
+      });
+      return opened;
+    }
+    function restoreOpenSections(container, paths, prefix) {
+      Array.from(container.children).forEach((section, index) => {
+        if (!section.classList.contains("section")) return;
+        const path = prefix.concat(index);
+        if (paths.some(saved => saved.length === path.length && saved.every((n,i) => n === path[i]))) section.classList.add("open");
+        const body = section.querySelector(":scope > .section-body");
+        if (body) restoreOpenSections(body, paths, path);
+      });
+    }
+    function saveNavigationState() {
+      try {
+        const state = {
+          hash: location.hash,
+          scrollY: window.scrollY,
+          monthSearch: searchEl.value,
+          globalSearch: $("#globalSearch").value,
+          globalResultsVisible: !!$("#globalResults").children.length,
+          openSections: monthView.hidden ? [] : collectOpenSections(contentEl, []),
+          todayExpanded: $("#todayToggle").getAttribute("aria-expanded") === "true"
+        };
+        sessionStorage.setItem(NAV_STATE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+    function scheduleNavigationStateSave() {
+      if (navigationSaveTimer) clearTimeout(navigationSaveTimer);
+      navigationSaveTimer = setTimeout(saveNavigationState, 120);
+    }
+    function restoreNavigationState() {
+      let state;
+      try { state = JSON.parse(sessionStorage.getItem(NAV_STATE_KEY) || "null"); } catch {}
+      if (!state || state.hash !== location.hash) return;
+      if (!monthView.hidden) {
+        restoreOpenSections(contentEl, Array.isArray(state.openSections) ? state.openSections : [], []);
+        if (state.monthSearch) {
+          searchEl.value = state.monthSearch;
+          renderSearch(state.monthSearch);
+        }
+      }
+      if (!favoritesView.hidden) renderFavorites();
+      if (!homeView.hidden) {
+        $("#globalSearch").value = state.globalSearch || "";
+        $("#globalSearchClear").hidden = !state.globalSearch;
+        if (state.globalResultsVisible && state.globalSearch) renderGlobalSearch(state.globalSearch);
+        if (state.todayExpanded && !todayCard.hidden) {
+          $("#todayToggle").setAttribute("aria-expanded","true");
+          todayContent.hidden = false;
+        }
+      }
+      requestAnimationFrame(() => window.scrollTo(0, Math.max(0, Number(state.scrollY) || 0)));
+    }
+    contentEl.addEventListener("click", scheduleNavigationStateSave);
+    searchEl.addEventListener("input", scheduleNavigationStateSave);
+    $("#globalSearch").addEventListener("input", scheduleNavigationStateSave);
+    $("#todayToggle").addEventListener("click", scheduleNavigationStateSave);
+    window.addEventListener("scroll", scheduleNavigationStateSave, {passive:true});
+    window.addEventListener("pagehide", saveNavigationState);
+
     // التشغيل الأولي
-    history.replaceState({view:"home"},"",location.pathname+location.search);
     loadSavedData();
     renderMonthCards();
     initTheme();
@@ -1388,6 +1466,7 @@
       return { view: "home" };
     }
     renderRoute(routeFromCurrentHash());
+    restoreNavigationState();
     if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("SW:",err)));
   </script>
 </body>
