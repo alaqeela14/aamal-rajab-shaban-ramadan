@@ -16,7 +16,8 @@ const DATA = {
         "hijriDays": "all"
       },
       {
-        "title": "الأعمال المشتركة (أدعية تُقرأ كل يوم)",
+        "title": "الأعمال المشتركة",
+        "subtitle": "أدعية تُقرأ كل يوم",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/218.mp3",
         "hijriMonth": "all",
         "hijriDays": "all"
@@ -290,7 +291,8 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/251.mp3"
       },
       {
-        "title": "أعمال ليلة ٢٧ من رجب (ليلة المبعث)",
+        "title": "أعمال ليلة ٢٧ من رجب",
+        "subtitle": "ليلة المبعث",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/252.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
@@ -298,7 +300,8 @@ const DATA = {
         ]
       },
       {
-        "title": "أعمال يوم ٢٧ من رجب (يوم المبعث)",
+        "title": "أعمال يوم ٢٧ من رجب",
+        "subtitle": "يوم المبعث",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/253.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
