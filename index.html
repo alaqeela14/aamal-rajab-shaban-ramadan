@@ -386,16 +386,16 @@
 
     /* ===== الأزرار ===== */
     .play-btn {
-      width: 40px; height: 40px;
+      width: 32px; height: 32px;
       border-radius: 50%;
       border: none;
       background: var(--primary);
       color: #fff;
-      font-size: 16px;
+      font-size: 13px;
       cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       transition: all 0.2s;
-      box-shadow: 0 4px 10px rgba(26, 67, 49, 0.2);
+      box-shadow: 0 3px 7px rgba(26, 67, 49, 0.16);
       flex-shrink: 0;
     }
     [data-theme="dark"] .play-btn { background: var(--accent); color: #000; }
@@ -409,25 +409,26 @@
       100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
     }
 
-    .dl-btn, .fav-btn {
-      width: 34px; height: 34px;
+    .dl-btn, .fav-btn, .copy-link-btn {
+      width: 28px; height: 28px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: transparent;
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: 12px;
       cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       transition: all 0.2s;
       flex-shrink: 0;
     }
     .dl-btn:hover { background: var(--text-main); color: var(--bg-card); }
+    .copy-link-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
     .fav-btn:hover { background: #FFE4E1; color: var(--heart); border-color: #FFE4E1; }
     .fav-btn.active { color: var(--heart); border-color: var(--heart); background: #FFF0F0; }
     [data-theme="dark"] .fav-btn.active { background: rgba(231, 76, 60, 0.2); }
 
-    .sub-item .play-btn { width: 34px; height: 34px; font-size: 13px; }
-    .sub-item .dl-btn, .sub-item .fav-btn { width: 30px; height: 30px; font-size: 12px; }
+    .sub-item .play-btn { width: 30px; height: 30px; font-size: 12px; }
+    .sub-item .dl-btn, .sub-item .fav-btn, .sub-item .copy-link-btn { width: 26px; height: 26px; font-size: 11px; }
 
     /* ===== المفضلة الفارغة ===== */
     .empty-fav { text-align: center; padding: 60px 20px; color: var(--text-muted); }
@@ -997,7 +998,7 @@
       });
       currentPlaylist=matches;
       if(!matches.length){root.innerHTML='<div class="section"><div class="section-header no-items"><span class="section-title">لا توجد نتائج في محتويات الموقع</span></div></div>';return;}
-      matches.forEach(item=>{const row=document.createElement("div");row.className="section";const h=document.createElement("div");h.className="section-header no-items";const t=document.createElement("span");t.className="section-title";t.textContent=item.title;const m=document.createElement("small");m.className="global-result-month";m.textContent=DATA[item.month].title+(item.parent?" — "+item.parent:"");t.appendChild(m);h.appendChild(t);h.appendChild(makeFavBtn(item));if(item.file){h.appendChild(buildDownloadBtn(item));h.appendChild(makePlayBtn(item));}row.appendChild(h);root.appendChild(row);});markPlaying();markFavorites();
+      matches.forEach(item=>{const row=document.createElement("div");row.className="section";const h=document.createElement("div");h.className="section-header no-items";const t=document.createElement("span");t.className="section-title";t.textContent=item.title;const m=document.createElement("small");m.className="global-result-month";m.textContent=DATA[item.month].title+(item.parent?" — "+item.parent:"");t.appendChild(m);h.appendChild(t);h.appendChild(makeFavBtn(item));if(item.file){h.appendChild(buildDownloadBtn(item));h.appendChild(buildCopyLinkBtn(item));h.appendChild(makePlayBtn(item));}row.appendChild(h);root.appendChild(row);});markPlaying();markFavorites();
     }
     $("#globalSearchBtn").addEventListener("click",()=>renderGlobalSearch($("#globalSearch").value));
     $("#globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter")renderGlobalSearch(e.target.value);});
@@ -1194,6 +1195,48 @@
       return btn;
     }
 
+    function buildCopyLinkBtn(item) {
+      const btn = document.createElement("button");
+      btn.className = "copy-link-btn";
+      btn.type = "button";
+      btn.title = "نسخ رابط المقطع الصوتي";
+      btn.setAttribute("aria-label", "نسخ رابط المقطع الصوتي");
+      btn.innerHTML = '<i class="fa-solid fa-link"></i>';
+      btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (!item.file) return;
+        const url = resolveAudioUrl(item.file);
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(url);
+          } else {
+            const field = document.createElement("textarea");
+            field.value = url;
+            field.setAttribute("readonly", "");
+            field.style.position = "fixed";
+            field.style.opacity = "0";
+            document.body.appendChild(field);
+            field.select();
+            const copied = document.execCommand("copy");
+            field.remove();
+            if (!copied) throw new Error("تعذر النسخ");
+          }
+          btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+          btn.title = "تم نسخ الرابط";
+          btn.setAttribute("aria-label", "تم نسخ الرابط");
+          setTimeout(() => {
+            btn.innerHTML = '<i class="fa-solid fa-link"></i>';
+            btn.title = "نسخ رابط المقطع الصوتي";
+            btn.setAttribute("aria-label", "نسخ رابط المقطع الصوتي");
+          }, 1600);
+        } catch (error) {
+          console.warn("تعذر نسخ رابط المقطع:", error);
+          btn.title = "تعذر النسخ؛ حاول مرة أخرى";
+        }
+      });
+      return btn;
+    }
+
     // تكوين رابط الصوت: الروابط الكاملة تبقى كما هي، والمسارات المحلية تُربط بمجلد audio.
     function resolveAudioUrl(file) {
       const value = String(file || "").trim();
@@ -1284,7 +1327,7 @@
             });
           }else{
             const item=currentPlaylist.find(p=>p.key===key);
-            if(item)header.append(makeFavBtn(item),buildDownloadBtn(item),makePlayBtn(item));
+            if(item)header.append(makeFavBtn(item),buildDownloadBtn(item),buildCopyLinkBtn(item),makePlayBtn(item));
           }
           el.appendChild(header);
           if(hasChildren){const body=document.createElement("div");body.className="section-body";draw(node.items,body,key,depth+1);el.appendChild(body);}
@@ -1308,7 +1351,7 @@
               const item={...node,parent:parent||null,fullParent:full,key,month:currentMonth};currentPlaylist.push(item);
               const row=document.createElement("div"),h=document.createElement("div"),t=document.createElement("span");
               row.className="section";h.className="section-header no-items";t.className="section-title";t.textContent=full;
-              h.append(t,makeFavBtn(item),buildDownloadBtn(item),makePlayBtn(item));row.appendChild(h);contentEl.appendChild(row);found++;
+              h.append(t,makeFavBtn(item),buildDownloadBtn(item),buildCopyLinkBtn(item),makePlayBtn(item));row.appendChild(h);contentEl.appendChild(row);found++;
             }else{
               const row=document.createElement("div"),h=document.createElement("div"),t=document.createElement("span");
               row.className="section";h.className="section-header no-items";t.className="section-title";t.textContent=full;h.appendChild(t);row.appendChild(h);contentEl.appendChild(row);found++;
