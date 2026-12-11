@@ -1,0 +1,35 @@
+name: Update official Hijri date
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: official-hijri-date
+  cancel-in-progress: false
+
+jobs:
+  update-date:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Read date from alshirazi.org
+        run: python3 tools/fetch_official_hijri_date.py
+      - name: Save updated date
+        run: |
+          if git diff --quiet -- hijri-date.json; then
+            echo "Official date has not changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hijri-date.json
+          git commit -m "Update official Hijri date"
+          git push
