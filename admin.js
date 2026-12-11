@@ -368,6 +368,7 @@ function renderTodaySettings(){
   $("#settingHijriDay").value=d.day||"";
   $("#settingHijriMonth").value=d.month||"";
   $("#settingHijriYear").value=d.year||"";
+  $("#settingHijriOffset").value=Number(siteSettings.hijriDateOffsetDays)||0;
   $("#settingTodayTitle").value=siteSettings.todayTitle||"أعمال اليوم";
   $("#settingTodayItems").value=(siteSettings.todayItems||[]).join("\n");
 }
