@@ -66,6 +66,7 @@ const DATA = {
       },
       {
         "title": "عمل اليوم الثالث",
+        "file": "https://drive.google.com/uc?export=download&id=16HiPfvIdzzg7j5fPI1NH2RFaPTfdobtH",
         "hijriMonth": "rajab",
         "hijriDays": [
           3
@@ -194,6 +195,7 @@ const DATA = {
       },
       {
         "title": "عمل الليلتين السادسة عشرة والسابعة عشرة من رجب",
+        "file": "https://drive.google.com/uc?export=download&id=1Kk7tl5PcBKn5Xz2cz4j-Tf4DcWNIaFhQ",
         "hijriMonth": "rajab",
         "hijriDays": [
           15
