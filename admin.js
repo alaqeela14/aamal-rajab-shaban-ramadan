@@ -378,7 +378,11 @@ $("#saveTodaySettings").addEventListener("click",()=>{
   const year=$("#settingHijriYear").value.trim();
   if((day||month||year) && !(day&&month&&year)) return setStatus("أدخل اليوم والشهر والسنة معاً، أو اتركها فارغة للتاريخ التلقائي.","err");
   if(day && (Number(day)<1||Number(day)>30)) return setStatus("اليوم الهجري يجب أن يكون بين 1 و30.","err");
+  const offsetRaw=$("#settingHijriOffset").value.trim();
+  const offset=offsetRaw===""?0:Number(offsetRaw);
+  if(!Number.isInteger(offset)||offset < -30||offset > 30) return setStatus("قيمة التقديم أو التأخير يجب أن تكون عدداً صحيحاً بين -30 و30.","err");
   siteSettings.hijriDate=day?{day:Number(day),month:Number(month),year:Number(year)}:null;
+  siteSettings.hijriDateOffsetDays=offset;
   siteSettings.todayTitle=$("#settingTodayTitle").value.trim()||"أعمال اليوم";
   siteSettings.todayItems=$("#settingTodayItems").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   localStorage.setItem(LS_SITE_SETTINGS,JSON.stringify(siteSettings));
