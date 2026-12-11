@@ -24,7 +24,9 @@ const DATA = {
       {
         "title": "أعمال ليلة الرغائب",
         "hijriMonth": "rajab",
-        "hijriDays": "all",
+        "hijriDays": [
+          1
+        ],
         "file": "rajab/03-laylat-al-raghaib.mp3"
       },
       {
