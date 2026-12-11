@@ -122,27 +122,10 @@ const DATA = {
       },
       {
         "title": "عمل الليلة الحادية عشرة من رجب",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/233.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
           10
-        ],
-        "items": [
-          {
-            "title": "التسجيل الصوتي لأعمال الليالي من الحادية عشرة إلى العشرين",
-            "file": "rajab/05-laylat-11.mp3",
-            "hijriDays": [
-              11,
-              12,
-              13,
-              14,
-              15,
-              16,
-              17,
-              18,
-              19,
-              20
-            ]
-          }
         ]
       },
       {
