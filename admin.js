@@ -385,7 +385,7 @@ $("#saveTodaySettings").addEventListener("click",()=>{
   setStatus("تم حفظ إعدادات التاريخ وأعمال اليوم محلياً. انشر التعديلات لتظهر للزوار.","ok");
 });
 $("#clearTodaySettings").addEventListener("click",()=>{
-  siteSettings={hijriDate:null,todayTitle:"أعمال اليوم",todayItems:[]};
+  siteSettings={hijriDate:null,hijriDateOffsetDays:0,todayTitle:"أعمال اليوم",todayItems:[]};
   localStorage.removeItem(LS_SITE_SETTINGS);
   renderTodaySettings();
   setStatus("تمت إعادة التاريخ والأعمال إلى الوضع التلقائي. انشر التعديلات لتطبيقها على الموقع.","ok");
