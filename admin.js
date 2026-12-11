@@ -320,18 +320,53 @@ function openSectionEditor(monthKey, sectionIdx) {
 
   let subItems = sec.items ? JSON.parse(JSON.stringify(sec.items)) : [];
   function renderSubItems(){
-    const root=$("#subItemsList");root.innerHTML="";
+    const root=$("#subItemsList");
+    root.innerHTML="";
     function draw(nodes,container,depth){
       nodes.forEach((it,i)=>{
-        const card=document.createElement("div");card.style.cssText="display:flex;flex-direction:column;gap:7px;margin:8px 0;padding:10px;border:1px solid var(--border);border-radius:10px;margin-right:"+(depth*14)+"px;background:var(--card)";
-        const row=document.createElement("div");row.style.cssText="display:flex;gap:6px;align-items:center;flex-wrap:wrap";
-        const title=document.createElement("input");title.type="text";title.placeholder="عنوان القسم أو المقطع";title.value=it.title||"";title.style.flex="2 1 150px";title.addEventListener("input",()=>it.title=title.value);
-        const file=document.createElement("input");file.type="text";file.placeholder="مسار الصوت (اختياري للقسم)";file.value=it.file||"";file.style.flex="2 1 150px";file.addEventListener("input",()=>{if(file.value.trim())it.file=file.value.trim();else delete it.file;});
-        const addGroup=document.createElement("button");addGroup.type="button";addGroup.className="admin-btn";addGroup.textContent="+ قسم فرعي";addGroup.onclick=()=>{it.items=it.items||[];it.items.push({title:"",items:[]});renderSubItems();};
-        const addTrack=document.createElement("button");addTrack.type="button";addTrack.className="admin-btn";addTrack.textContent="+ مقطع صوتي";addTrack.onclick=()=>{it.items=it.items||[];it.items.push({title:"",file:""});renderSubItems();};
-        const del=document.createElement("button");del.type="button";del.className="admin-icon-btn danger";del.innerHTML='<i class="fa-solid fa-trash"></i>';del.onclick=()=>{nodes.splice(i,1);renderSubItems();};
-        row.append(title,file,addGroup,addTrack,del);card.appendChild(row);
-        if(it.items&&it.items.length){const nested=document.createElement("div");nested.style.cssText="border-right:2px solid var(--accent);padding-right:8px";draw(it.items,nested,depth+1);card.appendChild(nested);}
+        const isGroup=Array.isArray(it.items);
+        const card=document.createElement("div");
+        card.style.cssText="display:flex;flex-direction:column;gap:8px;margin:9px 0;padding:11px;border:1px solid var(--border);border-radius:10px;margin-right:"+(depth*14)+"px;background:var(--card)";
+        const kind=document.createElement("strong");
+        kind.textContent=isGroup?"قسم فرعي":"مقطع صوتي";
+        kind.style.cssText="font-size:12px;color:var(--accent)";
+        const row=document.createElement("div");
+        row.style.cssText="display:flex;gap:6px;align-items:center;flex-wrap:wrap";
+        const title=document.createElement("input");
+        title.type="text";title.placeholder="اكتب عنوان القسم الفرعي أو المقطع";title.value=it.title||"";
+        title.setAttribute("aria-label","عنوان العنصر الفرعي");title.style.flex="2 1 180px";
+        title.addEventListener("input",()=>it.title=title.value);
+        const file=document.createElement("input");
+        file.type="text";file.placeholder=isGroup?"مسار صوت اختياري لهذا القسم":"مسار الملف الصوتي";
+        file.value=it.file||"";file.setAttribute("aria-label","مسار الملف الصوتي");file.style.flex="2 1 180px";
+        file.addEventListener("input",()=>{if(file.value.trim())it.file=file.value.trim();else delete it.file;});
+        const addGroup=document.createElement("button");
+        addGroup.type="button";addGroup.className="admin-btn";addGroup.textContent="+ قسم داخل هذا القسم";
+        addGroup.onclick=()=>{it.items=it.items||[];it.items.push({title:"",items:[]});renderSubItems();};
+        const addTrack=document.createElement("button");
+        addTrack.type="button";addTrack.className="admin-btn";addTrack.textContent="+ مقطع داخل هذا القسم";
+        addTrack.onclick=()=>{it.items=it.items||[];it.items.push({title:"",file:""});renderSubItems();};
+        const up=document.createElement("button");
+        up.type="button";up.className="admin-icon-btn";up.title="نقل للأعلى";up.innerHTML='<i class="fa-solid fa-arrow-up"></i>';
+        up.disabled=i===0;up.onclick=()=>{[nodes[i-1],nodes[i]]=[nodes[i],nodes[i-1]];renderSubItems();};
+        const down=document.createElement("button");
+        down.type="button";down.className="admin-icon-btn";down.title="نقل للأسفل";down.innerHTML='<i class="fa-solid fa-arrow-down"></i>';
+        down.disabled=i===nodes.length-1;down.onclick=()=>{[nodes[i+1],nodes[i]]=[nodes[i],nodes[i+1]];renderSubItems();};
+        const del=document.createElement("button");
+        del.type="button";del.className="admin-icon-btn danger";del.title="حذف";del.innerHTML='<i class="fa-solid fa-trash"></i>';
+        del.onclick=()=>{if(confirm("حذف هذا العنصر وكل ما يتبعه من أقسام ومقاطع؟")){nodes.splice(i,1);renderSubItems();}};
+        row.append(title,file,up,down,del);
+        card.append(kind,row);
+        if(isGroup){
+          const actions=document.createElement("div");
+          actions.style.cssText="display:flex;gap:6px;flex-wrap:wrap";
+          actions.append(addGroup,addTrack);card.appendChild(actions);
+          if(it.items.length){
+            const nested=document.createElement("div");
+            nested.style.cssText="border-right:2px solid var(--accent);padding-right:9px";
+            draw(it.items,nested,depth+1);card.appendChild(nested);
+          }
+        }
         container.appendChild(card);
       });
     }
@@ -339,7 +374,7 @@ function openSectionEditor(monthKey, sectionIdx) {
   }
   renderSubItems();
   $("#addSubItemBtn").onclick=()=>{subItems.push({title:"",file:""});renderSubItems();};
-  $("#addSubSectionBtn").onclick=()=>{subItems.push({title:"قسم فرعي جديد",items:[]});renderSubItems();};
+  $("#addSubSectionBtn").onclick=()=>{subItems.push({title:"",items:[]});renderSubItems();};
   $("#f_hasItems").onchange=e=>$("#itemsSection").style.display=e.target.checked?"block":"none";
 
 
@@ -440,7 +475,20 @@ function openSectionEditor(monthKey, sectionIdx) {
     if (hd) newSec.hijriDays = hd === 'all' ? 'all' : hd.split(',').map(Number);
 
     if ($("#f_hasItems").checked) {
-      const clean = subItems.filter(it => it.title.trim());
+      function cleanTree(nodes){
+        return nodes.filter(it => (it.title || "").trim()).map(it => {
+          const node = {...it, title:it.title.trim()};
+          if (node.file) node.file = String(node.file).trim();
+          if (Array.isArray(it.items)) {
+            node.items = cleanTree(it.items);
+            if (!node.items.length) delete node.items;
+          } else {
+            delete node.items;
+          }
+          return node;
+        });
+      }
+      const clean = cleanTree(subItems);
       if (clean.length) newSec.items = clean;
     }
 
