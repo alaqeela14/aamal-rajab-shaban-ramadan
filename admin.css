@@ -56,3 +56,12 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min
 #settingTodayTitle,#settingTodayItems,#settingHijriDay,#settingHijriYear,#settingHijriMonth{width:100%;margin:7px 0 14px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text)}
 #settingTodayItems{min-height:150px;resize:vertical}
 @media(max-width:600px){.today-settings-grid{grid-template-columns:1fr}}
+
+/* التحكم بحالة إتاحة الشهر */
+.admin-month-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.month-lock-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font-size:12px;font-weight:700;white-space:nowrap}
+.month-lock-toggle.is-locked{color:var(--danger);border-color:#e8c9c5;background:#fff8f7}
+.month-lock-toggle.is-open{color:var(--green2);border-color:#cbded0;background:#f4faf5}
+[data-theme=dark] .month-lock-toggle.is-locked{background:#332321}
+[data-theme=dark] .month-lock-toggle.is-open{background:#1d3025}
+@media(max-width:420px){.admin-month-header{align-items:flex-start;flex-direction:column}.month-lock-toggle{align-self:flex-start}}
