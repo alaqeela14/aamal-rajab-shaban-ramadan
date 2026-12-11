@@ -1127,7 +1127,7 @@
 
     // رسم المفضلة
     function renderFavorites() {
-      const favs = loadFavorites();
+      const favs = loadFavorites().filter(fav => !fav.month || !DATA[fav.month] || DATA[fav.month].locked !== true);
       favoritesContent.innerHTML = "";
       currentPlaylist = [];
 
