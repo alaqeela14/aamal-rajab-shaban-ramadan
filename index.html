@@ -770,6 +770,49 @@
       .header-content .book-source { margin-bottom: 5px; }
       .header-content .note { margin-top: 2px; }
     }
+  
+    /* الترويسة: إبراز العنوان وتقليل الارتفاع وفصل السطرين التعريفيين */
+    .main-header {
+      padding-top: 3px !important;
+      padding-bottom: 12px !important;
+    }
+    .main-header > .bismillah {
+      font-size: 16px !important;
+      line-height: 1.15;
+      margin: 0 0 2px !important;
+      padding-top: 0 !important;
+    }
+    .header-top { min-height: 32px !important; }
+    .header-content h1 {
+      font-size: 24px !important;
+      line-height: 1.2;
+      margin: 0 0 1px !important;
+    }
+    .header-content .subtitle {
+      margin: 0 0 1px !important;
+      line-height: 1.2;
+    }
+    .header-content .book-source {
+      margin: 0 0 7px !important;
+      line-height: 1.2;
+    }
+    .header-content .note {
+      margin: 0 !important;
+      line-height: 1.2;
+    }
+    @media (max-width: 480px) {
+      .main-header {
+        padding-top: 2px !important;
+        padding-bottom: 10px !important;
+      }
+      .main-header > .bismillah {
+        font-size: 16px !important;
+        margin: 0 0 2px !important;
+      }
+      .header-top { min-height: 30px !important; }
+      .header-content h1 { font-size: 24px !important; }
+      .header-content .book-source { margin-bottom: 7px !important; }
+    }
   </style>
 </head>
 <body>
