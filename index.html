@@ -740,32 +740,7 @@
         <div class="line"></div>
       </div>
 
-      <div class="months-grid" id="monthsGrid"></div>          <div class="month-info">
-            <span class="month-name">أعمال شهر رجب</span>
-          </div>
-          <i class="fa-solid fa-chevron-left month-arrow"></i>
-        </button>
-
-        <button class="month-card" data-month="shaban">
-          <div class="month-icon-wrapper bg-shaban">
-            <i class="fa-solid fa-cloud-moon"></i>
-          </div>
-          <div class="month-info">
-            <span class="month-name">أعمال شهر شعبان</span>
-          </div>
-          <i class="fa-solid fa-chevron-left month-arrow"></i>
-        </button>
-
-        <button class="month-card" data-month="ramadan">
-          <div class="month-icon-wrapper bg-ramadan">
-            <i class="fa-solid fa-star-and-crescent"></i>
-          </div>
-          <div class="month-info">
-            <span class="month-name">أعمال شهر رمضان</span>
-          </div>
-          <i class="fa-solid fa-chevron-left month-arrow"></i>
-        </button>
-      </div>
+      <div class="months-grid" id="monthsGrid"></div>
     </div>
 
     <!-- ==================== صفحة الشهر ==================== -->
@@ -1386,10 +1361,13 @@
       currentIndex=currentPlaylist.findIndex(p=>p.key===currentKey);
       function draw(nodes,container,path,depth){
         (nodes||[]).forEach((node,i)=>{
+          const hasChildren=node.items&&node.items.length>0;
+          // لا نعرض عناوين فارغة؛ تظهر الملفات الصوتية المرفوعة فقط،
+          // مع الإبقاء على عنوان المجلد عند احتوائه على ملفات فرعية.
+          if(!node.file&&!hasChildren)return;
           const key=path+"-"+i,el=document.createElement("div");
           el.className="section"+(depth?" nested-section":"");
           if(depth)el.style.marginRight=Math.min(depth*12,36)+"px";
-          const hasChildren=node.items&&node.items.length>0;
           const header=document.createElement("div");header.className="section-header"+(hasChildren?"":" no-items");
           const title=document.createElement("span");title.className="section-title";title.textContent=node.title||"قسم جديد";header.appendChild(title);
           if(hasChildren){
