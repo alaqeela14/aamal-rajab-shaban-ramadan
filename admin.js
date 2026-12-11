@@ -55,6 +55,7 @@ function mergePublishedAndLocal(published, local) {
 
     const publishedSections = Array.isArray(merged[monthKey].sections) ? merged[monthKey].sections : [];
     const localSections = Array.isArray(localMonth.sections) ? localMonth.sections : [];
+    if (Object.prototype.hasOwnProperty.call(localMonth, "locked")) merged[monthKey].locked = localMonth.locked === true;
     const usedLocal = new Set();
 
     merged[monthKey].sections = publishedSections.map((publishedSection) => {
@@ -140,7 +141,8 @@ function renderDashboard(){
     '<div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-music"></i></div><div><strong>'+workCount+'</strong><span>الأعمال والملفات</span></div></div>';
   var names={rajab:"شهر رجب",shaban:"شهر شعبان",ramadan:"شهر رمضان"};
   $("#dashboardMonths").innerHTML=months.map(function(key){
-    return '<article class="month-card"><h3>'+(names[key]||workingData[key].title||key)+'</h3><p>'+(workingData[key].sections||[]).length+' قسماً في هذا الشهر</p><button type="button" data-open-month="'+key+'">عرض الأقسام وإدارتها ←</button></article>';
+    var locked = workingData[key].locked === true;
+    return '<article class="month-card"><h3>'+(names[key]||workingData[key].title||key)+'</h3><p>'+(workingData[key].sections||[]).length+' قسماً في هذا الشهر · '+(locked?'مقفل':'مفتوح')+'</p><button type="button" data-open-month="'+key+'">عرض الأقسام وإدارتها ←</button></article>';
   }).join("");
   document.querySelectorAll("[data-open-month]").forEach(function(btn){
     btn.addEventListener("click",function(){
@@ -160,7 +162,7 @@ $("#addMonthBtn").addEventListener("click", () => {
   let key = "month-" + cleanTitle.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   if (key === "month-") key = "month-" + Date.now();
   if (workingData[key]) key += "-" + Date.now();
-  workingData[key] = {title:cleanTitle,sections:[]};
+  workingData[key] = {title:cleanTitle,sections:[],locked:true};
   renderVisual();
   renderDashboard();
   setStatus("تم إنشاء الشهر. أضف أقسامه ثم احفظ التعديلات وانشرها.", "ok");
@@ -176,7 +178,26 @@ function renderVisual() {
     const month = workingData[monthKey];
     const block = document.createElement("div");
     block.className = "admin-month-block";
-    block.innerHTML = `<div class="admin-month-header">${monthNames[monthKey] || month.title}</div>`;
+    const header = document.createElement("div");
+    header.className = "admin-month-header";
+    const headerTitle = document.createElement("span");
+    headerTitle.textContent = monthNames[monthKey] || month.title;
+    const lockBtn = document.createElement("button");
+    lockBtn.type = "button";
+    lockBtn.className = "month-lock-toggle " + (month.locked ? "is-locked" : "is-open");
+    lockBtn.innerHTML = month.locked
+      ? '<i class="fa-solid fa-lock"></i> الشهر مقفل'
+      : '<i class="fa-solid fa-lock-open"></i> الشهر مفتوح';
+    lockBtn.setAttribute("aria-pressed", String(month.locked === true));
+    lockBtn.addEventListener("click", () => {
+      month.locked = !month.locked;
+      localStorage.setItem(LS_DATA, JSON.stringify(workingData));
+      renderVisual();
+      renderDashboard();
+      setStatus(month.locked ? "تم قفل الشهر محلياً. اضغط «نشر التعديلات» ليظهر القفل للزوار." : "تم فتح الشهر محلياً. اضغط «نشر التعديلات» ليظهر التغيير للزوار.", "ok");
+    });
+    header.append(headerTitle, lockBtn);
+    block.appendChild(header);
 
     month.sections.forEach((sec, si) => {
       const row = document.createElement("div");
