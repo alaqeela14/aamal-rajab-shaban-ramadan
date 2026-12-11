@@ -1248,7 +1248,7 @@
         const title = document.createElement("span");
         title.className = "section-title";
         const monthName = DATA[fav.month]?.title || "";
-        title.innerHTML = fav.title + ` <small>— ${monthName}${fav.parent ? " • " + fav.parent : ""}</small>`;
+        title.innerHTML = getShortTitle(fav) + ` <small>— ${monthName}${fav.parent ? " • " + fav.parent : ""}</small>`;
         header.appendChild(title);
         
         if (itemEl.file) header.appendChild(buildDownloadBtn(itemEl));
@@ -1265,7 +1265,7 @@
       const list=[];
       function walk(nodes,path,parent){
         (nodes||[]).forEach((node,i)=>{
-          const key=path+"-"+i,label=parent?parent+" — "+node.title:node.title;
+          const key=path+"-"+i,displayTitle=getShortTitle({...node,month:monthKey}),label=parent?parent+" — "+displayTitle:displayTitle;
           if(node.file)list.push({...node,parent:parent||null,fullParent:label,key,month:monthKey});
           if(node.items&&node.items.length)walk(node.items,key,label);
         });
@@ -1279,6 +1279,30 @@
         btn.classList.toggle("playing", isCur);
         btn.innerHTML = isCur && !audioEl.paused ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
       });
+    }
+
+    // إظهار اسم الشهر في المشغل واسم التنزيل، مع إبقائه محذوفاً من عناوين القائمة المختصرة.
+    function getMonthPhrase(monthKey) {
+      const monthTitle = DATA[monthKey]?.title || "";
+      const monthName = monthTitle.replace(/^شهر\\s+/, "").replace(/\\s+المبارك$/, "").trim();
+      return monthName ? "من شهر " + monthName : "";
+    }
+    function getShortTitle(item) {
+      const title = String(item?.title || "");
+      const monthTitle = DATA[item?.month || currentMonth]?.title || "";
+      const monthName = monthTitle.replace(/^شهر\\s+/, "").replace(/\\s+المبارك$/, "").trim();
+      if (!monthName) return title.trim();
+      const escaped = monthName.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\    function buildDownloadBtn(item) {");
+      return title.replace(new RegExp("\\\\s+من\\\\s+(?:شهر\\\\s+)?" + escaped + "$"), "").trim();
+    }
+    function getPlaybackTitle(item) {
+      return [getShortTitle(item), getMonthPhrase(item?.month || currentMonth)].filter(Boolean).join(" ");
+    }
+    function getDownloadFilename(item) {
+      const original = String(item?.file || "").split(/[?#]/)[0].split("/").pop() || "audio.mp3";
+      const extension = /\\.[a-z0-9]{2,5}$/i.test(original) ? original.slice(original.lastIndexOf(".")) : ".mp3";
+      const base = [getShortTitle(item), getMonthPhrase(item?.month || currentMonth)].filter(Boolean).join(" ");
+      return (base || "مقطع صوتي").replace(/[\\\\/:*?"<>|]/g, "-") + extension;
     }
 
     function buildDownloadBtn(item) {
@@ -1296,7 +1320,7 @@
         }
         const a = document.createElement("a");
         a.href = audioUrl;
-        a.download = item.file.split("/").pop();
+        a.download = getDownloadFilename(item);
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -1364,7 +1388,7 @@
       audioEl.src = resolveAudioUrl(item.file);
       playerEl.hidden = false;
       document.body.classList.add("player-active");
-      playerTitle.textContent = item.title;
+      playerTitle.textContent = getPlaybackTitle(item);
       playerSub.textContent = item.parent || "";
 
       const savedTime = getPosition(item.key);
@@ -1434,7 +1458,7 @@
           if(depth)el.style.marginRight=Math.min(depth*12,36)+"px";
           const header=document.createElement("div");header.className="section-header"+(hasChildren?"":" no-items");
           const title=document.createElement("span");title.className="section-title"+(node.subtitle?" has-subtitle":"");
-          const mainTitle=document.createElement("span");mainTitle.className="section-main-title";mainTitle.textContent=node.title||"قسم جديد";title.appendChild(mainTitle);
+          const mainTitle=document.createElement("span");mainTitle.className="section-main-title";mainTitle.textContent=getShortTitle({...node,month:monthKey})||"قسم جديد";title.appendChild(mainTitle);
           if(node.subtitle){const subtitle=document.createElement("span");subtitle.className="section-subtitle";subtitle.textContent=node.subtitle;title.appendChild(subtitle);}
           header.appendChild(title);
           if(hasChildren){
@@ -1463,7 +1487,7 @@
       contentEl.innerHTML="";currentPlaylist=[];let found=0;
       function walk(nodes,parent,path){
         (nodes||[]).forEach((node,i)=>{
-          const key=path+"-"+i,full=parent?parent+" — "+node.title:node.title;
+          const key=path+"-"+i,displayTitle=getShortTitle({...node,month:currentMonth}),full=parent?parent+" — "+displayTitle:displayTitle;
           if(node.title&&node.title.includes(q)){
             if(node.file){
               const item={...node,parent:parent||null,fullParent:full,key,month:currentMonth};currentPlaylist.push(item);
@@ -1516,7 +1540,7 @@
       if (!currentFile) return;
       const a = document.createElement("a");
       a.href = resolveAudioUrl(currentFile);
-      a.download = currentFile.split("/").pop();
+      a.download = getDownloadFilename(currentPlayingItem || {file:currentFile,month:currentMonth,title:playerTitle.textContent});
       document.body.appendChild(a);
       a.click();
       a.remove();
