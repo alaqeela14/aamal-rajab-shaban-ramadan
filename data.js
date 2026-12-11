@@ -245,25 +245,9 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/245.mp3"
       },
       {
-        "title": "عمل ليلة الحادية والعشرين من رجب",
-        "hijriMonth": "rajab",
-        "hijriDays": [
-          20
-        ],
-        "items": [
-          {
-            "title": "التسجيل الصوتي لأعمال الليالي من الحادية والعشرين إلى السادسة والعشرين",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/246.mp3",
-            "hijriDays": [
-              21,
-              22,
-              23,
-              24,
-              25,
-              26
-            ]
-          }
-        ]
+        "title": "عمل اليلة الحادية والعشرين من رجب",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/246.mp3",
+        "hijriMonth": "rajab"
       },
       {
         "title": "عمل ليلة الثانية والعشرين من رجب",
@@ -345,53 +329,6 @@ const DATA = {
           30
         ],
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/256.mp3"
-      },
-      {
-        "title": "أعمال العشرة الأولى",
-        "file": "rajab/04-ashara-ula.mp3",
-        "hijriMonth": "rajab",
-        "hijriDays": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10
-        ]
-      },
-      {
-        "title": "أعمال ليلة ١١ من رجب فما بعد",
-        "file": "rajab/05-laylat-11.mp3",
-        "hijriMonth": "rajab",
-        "hijriDays": [
-          11,
-          12,
-          13,
-          14,
-          15,
-          16,
-          17,
-          18,
-          19,
-          20
-        ]
-      },
-      {
-        "title": "أعمال ليلة ٢١ من رجب فما بعد",
-        "file": "rajab/08-laylat-21.mp3",
-        "hijriMonth": "rajab",
-        "hijriDays": [
-          21,
-          22,
-          23,
-          24,
-          25,
-          26
-        ]
       }
     ],
     "locked": false
