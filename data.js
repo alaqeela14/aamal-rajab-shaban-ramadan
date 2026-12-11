@@ -145,8 +145,8 @@ const DATA = {
         ]
       },
       {
-        "title": "عمل اليوم الثالث عشر من رجب",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/237.mp3",
+        "title": "أعمال ليالي البيض",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/236.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
           13,
@@ -155,8 +155,8 @@ const DATA = {
         ]
       },
       {
-        "title": "أعمال ليالي البيض",
-        "file": "rajab/06-layali-al-bid.mp3",
+        "title": "عمل اليوم الثالث عشر من رجب",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/237.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
           13,
