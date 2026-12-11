@@ -1168,7 +1168,7 @@
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         if (!item.file) return;
-        const audioUrl = new URL(AUDIO_BASE + item.file, location.href).href;
+        const audioUrl = resolveAudioUrl(item.file);
         if ("caches" in window) {
           fetch(audioUrl).then(response => {
             if(response.ok) return caches.open("aamal-audio-v1").then(cache => cache.put(audioUrl, response.clone()));
@@ -1184,12 +1184,20 @@
       return btn;
     }
 
+    // تكوين رابط الصوت: الروابط الكاملة تبقى كما هي، والمسارات المحلية تُربط بمجلد audio.
+    function resolveAudioUrl(file) {
+      const value = String(file || "").trim();
+      if (/^https?:\/\//i.test(value)) return value;
+      const relativePath = value.replace(/^\/+/, "");
+      return new URL(relativePath.startsWith("audio/") ? relativePath : AUDIO_BASE + relativePath, location.href).href;
+    }
+
     // التشغيل
     function playItem(item) {
       if (!item.file) return;
       currentKey = item.key;
       currentFile = item.file;
-      audioEl.src = AUDIO_BASE + item.file;
+      audioEl.src = resolveAudioUrl(item.file);
       playerEl.hidden = false;
       playerTitle.textContent = item.title;
       playerSub.textContent = item.parent || "";
@@ -1215,8 +1223,10 @@
 
       audioEl.playbackRate = parseFloat(speedSelect.value);
       audioEl.play().catch((err) => {
-        console.warn("تعذّر التشغيل:", err);
+        console.warn("تعذّر التشغيل:", err, "رابط الملف:", audioEl.currentSrc || audioEl.src);
+        const reason = err && err.name === "NotAllowedError" ? "اضغط زر التشغيل مرة أخرى." : "تحقق من وجود الملف واتصال الإنترنت وصيغة الصوت.";
         playerTitle.textContent = "⚠ تعذّر تشغيل الملف";
+        playerSub.textContent = reason;
       });
 
       try { localStorage.setItem(LS.lastPlayed, JSON.stringify({ key: item.key, month: item.month || currentMonth })); } catch {}
@@ -1324,7 +1334,7 @@
     downloadBtn.addEventListener("click", () => {
       if (!currentFile) return;
       const a = document.createElement("a");
-      a.href = AUDIO_BASE + currentFile;
+      a.href = resolveAudioUrl(currentFile);
       a.download = currentFile.split("/").pop();
       document.body.appendChild(a);
       a.click();
