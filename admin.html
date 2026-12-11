@@ -41,25 +41,13 @@
         </section>
         <section id="tab-visual" class="admin-panel"><div class="page-intro"><span>إدارة المحتوى</span><h2>الأشهر والأقسام والأعمال</h2><p>اعرض الأقسام وعدّلها أو أضف أقساماً جديدة أو احذفها ورتّبها.</p></div><div class="visual-toolbar"><button id="addMonthBtn" class="admin-btn primary"><i class="fa-solid fa-calendar-plus"></i> إنشاء شهر جديد</button><span>يمكنك إضافة شهر مستقل ثم إنشاء أقسامه.</span></div><div id="visualEditor"></div></section>
         <section id="tab-today" class="admin-panel">
-          <div class="page-intro"><span>إعدادات الصفحة الرئيسية</span><h2>التاريخ وأعمال اليوم</h2><p>يمكنك ضبط التاريخ الهجري المعروض وتخصيص قائمة أعمال اليوم. اترك التاريخ فارغاً للاعتماد على التاريخ التلقائي، واترك قائمة الأعمال فارغة لعرض الأعمال المطابقة للتاريخ تلقائياً.</p></div>
+          <div class="page-intro"><span>إعدادات الصفحة الرئيسية</span><h2>التاريخ وأعمال اليوم</h2><p>تُدار هذه البيانات تلقائياً دون إدخال يدوي.</p></div>
           <div class="settings-card">
-            <div class="card-heading"><h3>تعديل التاريخ الهجري</h3><p>للتعديل اليدوي أدخل اليوم والشهر والسنة الهجرية.</p></div>
-            <div class="today-settings-grid">
-              <label>اليوم <input id="settingHijriDay" type="number" min="1" max="30" placeholder="تلقائي"></label>
-              <label>الشهر <select id="settingHijriMonth"><option value="">تلقائي</option><option value="7">رجب</option><option value="8">شعبان</option><option value="9">رمضان</option></select></label>
-              <label>السنة الهجرية <input id="settingHijriYear" type="number" min="1" placeholder="تلقائي"></label>
-            </div>
-            <div class="form-group" style="margin-top:16px">
-              <label for="settingHijriOffset">تقديم أو تأخير التاريخ التلقائي (بالأيام)</label>
-              <input id="settingHijriOffset" type="number" min="-30" max="30" step="1" value="0" placeholder="0">
-              <p class="hint">اكتب 1 لتقديم التاريخ يوماً، و2 لتقديمه يومين. واكتب -1 لتأخيره يوماً، و-2 لتأخيره يومين. اكتب 0 للعودة إلى التاريخ التلقائي دون تعديل. يُطبّق هذا الخيار عندما تكون خانات التاريخ اليدوي فارغة.</p>
-            </div>
+            <div class="card-heading"><h3>التاريخ الهجري الرسمي</h3><p>يُستخرج التاريخ من الصفحة الرئيسية لموقع السيد صادق الحسيني الشيرازي: alshirazi.org، ويُحدَّث آلياً كل ست ساعات. لا يعتمد الموقع على تقويم أم القرى أو تقويم الهاتف.</p></div>
+            <p class="hint">إذا تعذر الاتصال بالمصدر، يحتفظ الموقع بآخر تاريخ صحيح تم جلبه.</p>
           </div>
           <div class="settings-card">
-            <div class="card-heading"><h3>تعديل أعمال اليوم</h3><p>اكتب كل عمل في سطر مستقل. إذا تركت القائمة فارغة فستُستخرج الأعمال تلقائياً من بيانات الأقسام.</p></div>
-            <label for="settingTodayTitle">عنوان البطاقة</label><input id="settingTodayTitle" type="text" placeholder="أعمال اليوم">
-            <label for="settingTodayItems">الأعمال (كل عمل في سطر)</label><textarea id="settingTodayItems" rows="7" placeholder="اكتب الأعمال التي تريد عرضها، كل عمل في سطر مستقل"></textarea>
-            <div class="action-grid"><button id="saveTodaySettings" class="admin-btn primary"><i class="fa-solid fa-floppy-disk"></i> حفظ إعدادات اليوم</button><button id="clearTodaySettings" class="admin-btn">إعادة إلى الوضع التلقائي</button></div>
+            <div class="card-heading"><h3>أعمال اليوم الصوتية</h3><p>تُستخرج تلقائياً من المقاطع الصوتية المسجلة في أقسام رجب وشعبان ورمضان، وفق اليوم والشهر الهجريين المعتمدين. لا حاجة لكتابة الأعمال يدوياً.</p></div>
           </div>
         </section>
         <section id="tab-publish" class="admin-panel">
