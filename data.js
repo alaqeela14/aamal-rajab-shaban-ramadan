@@ -11,31 +11,32 @@ const DATA = {
     "sections": [
       {
         "title": "فضل شهر رجب وصومه",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/Fadl_Shahr_Rajab_Wa_Sawmihi.mp3",
         "hijriMonth": "rajab",
-        "hijriDays": "all"
+        "hijriDays": "all",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/Fadl_Shahr_Rajab_Wa_Sawmihi.mp3"
       },
       {
         "title": "الأعمال المشتركة لشهر رجب",
-        "file": "rajab/02-aamal-mushtaraka.mp3",
         "hijriMonth": "rajab",
-        "hijriDays": "all"
+        "hijriDays": "all",
+        "file": "rajab/02-aamal-mushtaraka.mp3"
       },
       {
         "title": "أعمال ليلة الرغائب",
-        "file": "rajab/03-laylat-al-raghaib.mp3",
+        "hijriMonth": "rajab",
+        "hijriDays": "all",
+        "file": "rajab/03-laylat-al-raghaib.mp3"
+      },
+      {
+        "title": "أعمال الليلة الأولى",
         "hijriMonth": "rajab",
         "hijriDays": [
           1
-        ]
-      },
-      {
-        "title": "أعمال العشرة الأولى",
+        ],
         "items": [
           {
             "title": "التسجيل الصوتي لأعمال العشرة الأولى",
             "file": "rajab/04-ashara-ula.mp3",
-            "hijriMonth": "rajab",
             "hijriDays": [
               1,
               2,
@@ -48,81 +49,103 @@ const DATA = {
               9,
               10
             ]
-          },
-          {
-            "title": "أعمال الليلة الأولى",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "أعمال اليوم الأول",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "دعاء اليوم الأول",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل الليلة الثانية",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل الليلة الثالثة",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل اليوم الثالث",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل الليلة الرابعة",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل الليلة الخامسة",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل الليلة السادسة",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل الليلة السابعة",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل الليلة الثامنة",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل الليلة التاسعة",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل الليلة العاشرة",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
           }
         ]
       },
       {
-        "title": "أعمال العشرة الثانية",
+        "title": "أعمال اليوم الأول",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          1
+        ]
+      },
+      {
+        "title": "دعاء اليوم الأول",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          1
+        ]
+      },
+      {
+        "title": "عمل الليلة الثانية",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          1
+        ]
+      },
+      {
+        "title": "عمل الليلة الثالثة",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          2
+        ]
+      },
+      {
+        "title": "عمل اليوم الثالث",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          3
+        ]
+      },
+      {
+        "title": "عمل الليلة الرابعة",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          3
+        ]
+      },
+      {
+        "title": "عمل الليلة الخامسة",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          4
+        ]
+      },
+      {
+        "title": "عمل الليلة السادسة",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          5
+        ]
+      },
+      {
+        "title": "عمل الليلة السابعة",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          6
+        ]
+      },
+      {
+        "title": "عمل الليلة الثامنة",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          7
+        ]
+      },
+      {
+        "title": "عمل الليلة التاسعة",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          8
+        ]
+      },
+      {
+        "title": "عمل الليلة العاشرة",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          9
+        ]
+      },
+      {
+        "title": "عمل الليلة الحادية عشرة من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          10
+        ],
         "items": [
           {
             "title": "التسجيل الصوتي لأعمال الليالي من الحادية عشرة إلى العشرين",
             "file": "rajab/05-laylat-11.mp3",
-            "hijriMonth": "rajab",
             "hijriDays": [
               11,
               12,
@@ -135,99 +158,108 @@ const DATA = {
               19,
               20
             ]
-          },
-          {
-            "title": "عمل الليلة الحادية عشرة من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل الليلة الثانية عشرة من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل الليلة الثالثة عشرة من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل الليلة الرابعة عشرة من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "أعمال الليلة الخامسة عشرة من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل الليلة السادسة عشرة والسابعة عشرة من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل ليلة الثامنة عشرة من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل ليلة التاسعة عشرة من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل ليلة العشرين من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
           }
         ]
       },
       {
-        "title": "أعمال ليالي وأيام البيض",
-        "items": [
-          {
-            "title": "أعمال ليالي البيض",
-            "file": "rajab/06-layali-al-bid.mp3",
-            "hijriMonth": "rajab",
-            "hijriDays": [
-              13,
-              14,
-              15
-            ]
-          },
-          {
-            "title": "عمل اليوم الثالث عشر من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل اليوم الرابع عشر من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "أعمال اليوم الخامس عشر من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل أم داود",
-            "file": "rajab/07-amal-um-dawud.mp3",
-            "hijriMonth": "rajab",
-            "hijriDays": [
-              15
-            ]
-          }
+        "title": "عمل الليلة الثانية عشرة من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          11
         ]
       },
       {
-        "title": "أعمال العشرة الثالثة",
+        "title": "عمل الليلة الثالثة عشرة من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          12
+        ]
+      },
+      {
+        "title": "عمل ليالي البيض",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          13
+        ],
+        "file": "rajab/06-layali-al-bid.mp3"
+      },
+      {
+        "title": "عمل اليوم الثالث عشر من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "title": "عمل الليلة الرابعة عشرة من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          13
+        ]
+      },
+      {
+        "title": "أعمال الليلة الخامسة عشرة من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          14
+        ]
+      },
+      {
+        "title": "أعمال اليوم الخامس عشر من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          15
+        ]
+      },
+      {
+        "title": "عمل أم داود",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          15
+        ],
+        "file": "rajab/07-amal-um-dawud.mp3"
+      },
+      {
+        "title": "عمل الليلتين السادسة عشرة والسابعة عشرة من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          15
+        ]
+      },
+      {
+        "title": "عمل ليلة الثامنة عشرة من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          16,
+          17
+        ]
+      },
+      {
+        "title": "عمل ليلة التاسعة عشرة من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          18
+        ]
+      },
+      {
+        "title": "عمل ليلة العشرين من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          19
+        ]
+      },
+      {
+        "title": "عمل ليلة الحادية والعشرين من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          20
+        ],
         "items": [
           {
             "title": "التسجيل الصوتي لأعمال الليالي من الحادية والعشرين إلى السادسة والعشرين",
             "file": "rajab/08-laylat-21.mp3",
-            "hijriMonth": "rajab",
             "hijriDays": [
               21,
               22,
@@ -236,73 +268,80 @@ const DATA = {
               25,
               26
             ]
-          },
-          {
-            "title": "عمل ليلة الحادية والعشرين من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل ليلة الثانية والعشرين من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل ليلة الثالثة والعشرين من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل ليلة الرابعة والعشرين من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل ليلة الخامسة والعشرين من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل ليلة السادسة والعشرين من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "أعمال ليلة السابعة والعشرين من رجب",
-            "file": "rajab/09-laylat-27.mp3",
-            "hijriMonth": "rajab",
-            "hijriDays": [
-              27
-            ]
-          },
-          {
-            "title": "أعمال يوم السابع والعشرين من رجب",
-            "file": "rajab/10-yawm-27.mp3",
-            "hijriMonth": "rajab",
-            "hijriDays": [
-              27
-            ]
-          },
-          {
-            "title": "عمل ليلة الثامنة والعشرين من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل ليلة التاسعة والعشرين من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "عمل ليلة الثلاثين من رجب",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
-          },
-          {
-            "title": "أعمال اليوم الأخير",
-            "hijriMonth": "rajab",
-            "hijriDays": "all"
           }
+        ]
+      },
+      {
+        "title": "عمل ليلة الثانية والعشرين من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          21
+        ]
+      },
+      {
+        "title": "عمل ليلة الثالثة والعشرين من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          22
+        ]
+      },
+      {
+        "title": "عمل ليلة الرابعة والعشرين من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          23
+        ]
+      },
+      {
+        "title": "عمل ليلة الخامسة والعشرين من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          24
+        ]
+      },
+      {
+        "title": "عمل ليلة السادسة والعشرين من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          25
+        ]
+      },
+      {
+        "title": "أعمال ليلة السابعة والعشرين من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          26
+        ],
+        "file": "rajab/09-laylat-27.mp3"
+      },
+      {
+        "title": "أعمال يوم السابع والعشرين من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          27
+        ],
+        "file": "rajab/10-yawm-27.mp3"
+      },
+      {
+        "title": "عمل ليلتي الثامنة والعشرين والتاسعة والعشرين من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          27
+        ]
+      },
+      {
+        "title": "عمل ليلة الثلاثين من رجب",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          28,
+          29
+        ]
+      },
+      {
+        "title": "أعمال اليوم الأخير",
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          30
         ]
       }
     ]
