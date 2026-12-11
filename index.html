@@ -716,6 +716,29 @@
       .section-header .copy-link-btn { width: 32px; height: 32px; min-width: 32px; flex-basis: 32px; }
     }
 
+    /* عناوين رئيسية مع نص فرعي دون زيادة ارتفاع البطاقات */
+    .section-title.has-subtitle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0;
+      line-height: 1.15;
+    }
+    .section-main-title { display: block; line-height: 1.2; }
+    .section-subtitle {
+      display: block;
+      margin-top: 1px;
+      color: #82958A;
+      font-size: 10.5px;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+    [data-theme="dark"] .section-subtitle { color: #A7B9AE; }
+    @media (max-width: 480px) {
+      .section-title.has-subtitle { line-height: 1.1; }
+      .section-subtitle { font-size: 10px; margin-top: 1px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1410,7 +1433,10 @@
           el.className="section"+(depth?" nested-section":"");
           if(depth)el.style.marginRight=Math.min(depth*12,36)+"px";
           const header=document.createElement("div");header.className="section-header"+(hasChildren?"":" no-items");
-          const title=document.createElement("span");title.className="section-title";title.textContent=node.title||"قسم جديد";header.appendChild(title);
+          const title=document.createElement("span");title.className="section-title"+(node.subtitle?" has-subtitle":"");
+          const mainTitle=document.createElement("span");mainTitle.className="section-main-title";mainTitle.textContent=node.title||"قسم جديد";title.appendChild(mainTitle);
+          if(node.subtitle){const subtitle=document.createElement("span");subtitle.className="section-subtitle";subtitle.textContent=node.subtitle;title.appendChild(subtitle);}
+          header.appendChild(title);
           if(hasChildren){
             const toggle=document.createElement("span");toggle.className="section-toggle";toggle.innerHTML='<i class="fa-solid fa-chevron-down"></i>';header.appendChild(toggle);
             header.addEventListener("click",()=>{
