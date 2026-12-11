@@ -954,7 +954,7 @@
     document.querySelectorAll(".month-card").forEach(card=>card.addEventListener("click",()=>showMonth(card.dataset.month)));
     favHeaderBtn.addEventListener("click",showFavorites);
     window.addEventListener("popstate",event=>{
-      const route=event.state||{view:"home"};
+      const route=event.state||routeFromCurrentHash();
       renderRoute(route);
       if(route.view==="month" && Number.isInteger(route.expanded)) {
         const section=contentEl.children[route.expanded];
@@ -1376,7 +1376,17 @@
     initTheme();
     initSpeed();
     updateFavCount();
-    renderRoute({view:"home"});
+    // Restore the current page after refresh from the URL hash.
+    function routeFromCurrentHash() {
+      const hash = location.hash.replace(/^#/, "");
+      if (hash.startsWith("month-")) {
+        const month = hash.slice(6);
+        if (DATA[month]) return { view: "month", month };
+      }
+      if (hash === "favorites") return { view: "favorites" };
+      return { view: "home" };
+    }
+    renderRoute(routeFromCurrentHash());
     if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("SW:",err)));
   </script>
 </body>
