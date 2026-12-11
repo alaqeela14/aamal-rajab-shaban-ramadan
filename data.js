@@ -221,7 +221,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/242.mp3"
       },
       {
-        "title": "عمل ليلة الثامنة عشرة من رجب",
+        "title": "عمل الليلة الثامنة عشرة من رجب",
         "hijriMonth": "rajab",
         "hijriDays": [
           16,
@@ -230,7 +230,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/243.mp3"
       },
       {
-        "title": "عمل ليلة التاسعة عشرة من رجب",
+        "title": "عمل الليلة التاسعة عشرة من رجب",
         "hijriMonth": "rajab",
         "hijriDays": [
           18
@@ -238,7 +238,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/244.mp3"
       },
       {
-        "title": "عمل ليلة العشرين من رجب",
+        "title": "عمل الليلة العشرين من رجب",
         "hijriMonth": "rajab",
         "hijriDays": [
           19
@@ -246,12 +246,12 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/245.mp3"
       },
       {
-        "title": "عمل اليلة الحادية والعشرين من رجب",
+        "title": "عمل الليلة الحادية والعشرين من رجب",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/246.mp3",
         "hijriMonth": "rajab"
       },
       {
-        "title": "عمل ليلة الثانية والعشرين من رجب",
+        "title": "عمل الليلة الثانية والعشرين من رجب",
         "hijriMonth": "rajab",
         "hijriDays": [
           21
@@ -259,7 +259,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/247.mp3"
       },
       {
-        "title": "عمل ليلة الثالثة والعشرين من رجب",
+        "title": "عمل الليلة الثالثة والعشرين من رجب",
         "hijriMonth": "rajab",
         "hijriDays": [
           22
@@ -267,7 +267,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/248.mp3"
       },
       {
-        "title": "عمل ليلة الرابعة والعشرين من رجب",
+        "title": "عمل الليلة الرابعة والعشرين من رجب",
         "hijriMonth": "rajab",
         "hijriDays": [
           23
@@ -275,7 +275,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/249.mp3"
       },
       {
-        "title": "عمل ليلة الخامسة والعشرين من رجب",
+        "title": "عمل الليلة الخامسة والعشرين من رجب",
         "hijriMonth": "rajab",
         "hijriDays": [
           24
@@ -283,7 +283,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/250.mp3"
       },
       {
-        "title": "عمل ليلة السادسة والعشرين من رجب",
+        "title": "عمل الليلة السادسة والعشرين من رجب",
         "hijriMonth": "rajab",
         "hijriDays": [
           25
@@ -291,7 +291,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/251.mp3"
       },
       {
-        "title": "أعمال ليلة ٢٧ من رجب",
+        "title": "أعمال الليلة السابعة والعشرين من رجب",
         "subtitle": "ليلة المبعث",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/252.mp3",
         "hijriMonth": "rajab",
@@ -300,7 +300,7 @@ const DATA = {
         ]
       },
       {
-        "title": "أعمال يوم ٢٧ من رجب",
+        "title": "أعمال اليوم السابع والعشرين من رجب",
         "subtitle": "يوم المبعث",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/253.mp3",
         "hijriMonth": "rajab",
@@ -317,7 +317,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/254.mp3"
       },
       {
-        "title": "عمل ليلة الثلاثين من رجب",
+        "title": "عمل الليلة الثلاثين من رجب",
         "hijriMonth": "rajab",
         "hijriDays": [
           28,
@@ -375,7 +375,7 @@ const DATA = {
         ]
       },
       {
-        "title": "أعمال الليلة ٤ إلى ١٠ من شعبان",
+        "title": "أعمال الليلة الرابعة إلى الليلة العاشرة من شعبان",
         "file": "shaban/06-laylat-4-10.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
@@ -389,7 +389,7 @@ const DATA = {
         ]
       },
       {
-        "title": "أعمال ليلة ١١ إلى ليلة ١٤",
+        "title": "أعمال الليلة الحادية عشرة إلى الليلة الرابعة عشرة",
         "file": "shaban/07-laylat-11-14.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
@@ -416,7 +416,7 @@ const DATA = {
         ]
       },
       {
-        "title": "أعمال ليلة ١٦ إلى ليلة ٢٠",
+        "title": "أعمال الليلة السادسة عشرة إلى الليلة العشرين",
         "file": "shaban/10-laylat-16-20.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
@@ -428,7 +428,7 @@ const DATA = {
         ]
       },
       {
-        "title": "أعمال ليلة ٢١ إلى ٢٨ من شعبان",
+        "title": "أعمال الليلة الحادية والعشرين إلى الليلة الثامنة والعشرين من شعبان",
         "file": "shaban/11-laylat-21-28.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
