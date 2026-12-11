@@ -262,29 +262,37 @@ function renderVisual() {
       block.appendChild(row);
     });
 
-    const addBtn = document.createElement("button");
-    addBtn.className = "admin-add-btn"; addBtn.textContent = "+ إضافة قسم جديد";
-    addBtn.onclick = () => openSectionEditor(monthKey, -1);
-    block.appendChild(addBtn);
+    const addActions = document.createElement("div");
+    addActions.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:12px";
+    const addFileBtn = document.createElement("button");
+    addFileBtn.type = "button"; addFileBtn.className = "admin-add-btn";
+    addFileBtn.textContent = "+ إضافة ملف صوتي";
+    addFileBtn.onclick = () => openSectionEditor(monthKey, -1, "file");
+    const addFolderBtn = document.createElement("button");
+    addFolderBtn.type = "button"; addFolderBtn.className = "admin-add-btn";
+    addFolderBtn.textContent = "+ إضافة قسم فرعي";
+    addFolderBtn.onclick = () => openSectionEditor(monthKey, -1, "folder");
+    addActions.append(addFileBtn, addFolderBtn);
+    block.appendChild(addActions);
     root.appendChild(block);
   });
 }
 
 // ==================== محرر القسم ====================
-function openSectionEditor(monthKey, sectionIdx) {
+function openSectionEditor(monthKey, sectionIdx, requestedKind) {
   const isNew = sectionIdx === -1;
-  const sec = isNew ? { title: "", file: "" } : JSON.parse(JSON.stringify(workingData[monthKey].sections[sectionIdx]));
+  const sec = isNew ? (requestedKind === "file" ? { title: "", file: "" } : { title: "", items: [] }) : JSON.parse(JSON.stringify(workingData[monthKey].sections[sectionIdx]));
+  const entryKind = requestedKind || (Array.isArray(sec.items) || !sec.file ? "folder" : "file");
   
-  $("#modalTitle").textContent = isNew ? "إضافة قسم" : "تعديل قسم";
-  $("#modalBody").innerHTML = `
-    <div class="form-group"><label>عنوان القسم</label><input type="text" id="f_title" value="${sec.title || ''}"></div>
+  $("#modalTitle").textContent = (isNew ? "إضافة " : "تعديل ") + (entryKind === "file" ? "ملف صوتي" : "قسم فرعي");
+  const fileEditorHtml = entryKind === "file" ? `
     <div class="form-group">
-      <label>مسار الملف الصوتي (أو اسم الملف المرفوع)</label>
-      <div style="display:flex; gap:10px">
-        <input type="text" id="f_file" value="${sec.file || ''}" placeholder="مثال: rajab/01.mp3" style="flex:1">
-        <button type="button" id="uploadAudioBtn" class="admin-btn primary" style="padding: 0 15px"><i class="fa-solid fa-upload"></i> رفع</button>
+      <label>الملف الصوتي</label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input type="text" id="f_file" value="${sec.file || ''}" placeholder="مسار الملف الصوتي، مثال: rajab/01.mp3" style="flex:1;min-width:180px">
+        <button type="button" id="uploadAudioBtn" class="admin-btn primary" style="padding:0 15px"><i class="fa-solid fa-upload"></i> رفع من الهاتف</button>
       </div>
-      <div class="hint">اختر ملفاً صوتياً من هاتفك لرفعه إلى مجلد الصوتيات في الموقع. يلزم رمز GitHub بصلاحية Contents: Read and write.</div>
+      <div class="hint">هذا العنصر ملف صوتي وليس مجلداً.</div>
       <input type="file" id="audioFileInput" accept="audio/*" hidden>
       <div id="audioUploadProgress" hidden style="margin-top:10px;padding:10px;border-radius:10px;background:var(--surface,#f3f5f3)">
         <div id="audioUploadMessage" style="font-size:13px;margin-bottom:7px">جارٍ تجهيز الملف...</div>
@@ -293,7 +301,19 @@ function openSectionEditor(monthKey, sectionIdx) {
         </div>
         <div id="audioUploadPercent" style="font-size:12px;text-align:left;margin-top:5px">0%</div>
       </div>
-    </div>
+    </div>` : `
+    <div class="form-group">
+      <label>محتويات القسم الفرعي</label>
+      <p class="hint">القسم الفرعي مجلد لتنظيم المحتوى، ولا تظهر بجانبه أزرار التشغيل أو التحميل. أضف بداخله ملفات صوتية أو أقساماً فرعية.</p>
+      <div id="subItemsList"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button type="button" id="addSubSectionBtn" class="admin-btn">+ إضافة قسم فرعي</button>
+        <button type="button" id="addSubItemBtn" class="admin-btn">+ إضافة ملف صوتي</button>
+      </div>
+    </div>`;
+  $("#modalBody").innerHTML = `
+    <div class="form-group"><label>${entryKind === "file" ? "عنوان الملف" : "عنوان القسم الفرعي"}</label><input type="text" id="f_title" value="${sec.title || ''}"></div>
+    ${fileEditorHtml}
     <div class="form-group">
       <label>الشهر الهجري للتذكير</label>
       <select id="f_hijriMonth">
@@ -321,31 +341,30 @@ function openSectionEditor(monthKey, sectionIdx) {
   let subItems = sec.items ? JSON.parse(JSON.stringify(sec.items)) : [];
   function renderSubItems(){
     const root=$("#subItemsList");
+    if(!root) return;
     root.innerHTML="";
     function draw(nodes,container,depth){
       nodes.forEach((it,i)=>{
-        const isGroup=Array.isArray(it.items);
+        const isFolder=Array.isArray(it.items);
         const card=document.createElement("div");
         card.style.cssText="display:flex;flex-direction:column;gap:8px;margin:9px 0;padding:11px;border:1px solid var(--border);border-radius:10px;margin-right:"+(depth*14)+"px;background:var(--card)";
         const kind=document.createElement("strong");
-        kind.textContent=isGroup?"قسم فرعي":"مقطع صوتي";
+        kind.textContent=isFolder?"قسم فرعي (مجلد)":"ملف صوتي";
         kind.style.cssText="font-size:12px;color:var(--accent)";
         const row=document.createElement("div");
         row.style.cssText="display:flex;gap:6px;align-items:center;flex-wrap:wrap";
         const title=document.createElement("input");
-        title.type="text";title.placeholder="اكتب عنوان القسم الفرعي أو المقطع";title.value=it.title||"";
-        title.setAttribute("aria-label","عنوان العنصر الفرعي");title.style.flex="2 1 180px";
+        title.type="text";title.placeholder=isFolder?"عنوان القسم الفرعي":"عنوان الملف الصوتي";title.value=it.title||"";
+        title.setAttribute("aria-label",title.placeholder);title.style.flex="2 1 180px";
         title.addEventListener("input",()=>it.title=title.value);
-        const file=document.createElement("input");
-        file.type="text";file.placeholder=isGroup?"مسار صوت اختياري لهذا القسم":"مسار الملف الصوتي";
-        file.value=it.file||"";file.setAttribute("aria-label","مسار الملف الصوتي");file.style.flex="2 1 180px";
-        file.addEventListener("input",()=>{if(file.value.trim())it.file=file.value.trim();else delete it.file;});
-        const addGroup=document.createElement("button");
-        addGroup.type="button";addGroup.className="admin-btn";addGroup.textContent="+ قسم داخل هذا القسم";
-        addGroup.onclick=()=>{it.items=it.items||[];it.items.push({title:"",items:[]});renderSubItems();};
-        const addTrack=document.createElement("button");
-        addTrack.type="button";addTrack.className="admin-btn";addTrack.textContent="+ مقطع داخل هذا القسم";
-        addTrack.onclick=()=>{it.items=it.items||[];it.items.push({title:"",file:""});renderSubItems();};
+        row.appendChild(title);
+        if(!isFolder){
+          const file=document.createElement("input");
+          file.type="text";file.placeholder="مسار الملف الصوتي";file.value=it.file||"";
+          file.setAttribute("aria-label","مسار الملف الصوتي");file.style.flex="2 1 180px";
+          file.addEventListener("input",()=>{if(file.value.trim())it.file=file.value.trim();else delete it.file;});
+          row.appendChild(file);
+        }
         const up=document.createElement("button");
         up.type="button";up.className="admin-icon-btn";up.title="نقل للأعلى";up.innerHTML='<i class="fa-solid fa-arrow-up"></i>';
         up.disabled=i===0;up.onclick=()=>{[nodes[i-1],nodes[i]]=[nodes[i],nodes[i-1]];renderSubItems();};
@@ -354,13 +373,18 @@ function openSectionEditor(monthKey, sectionIdx) {
         down.disabled=i===nodes.length-1;down.onclick=()=>{[nodes[i+1],nodes[i]]=[nodes[i],nodes[i+1]];renderSubItems();};
         const del=document.createElement("button");
         del.type="button";del.className="admin-icon-btn danger";del.title="حذف";del.innerHTML='<i class="fa-solid fa-trash"></i>';
-        del.onclick=()=>{if(confirm("حذف هذا العنصر وكل ما يتبعه من أقسام ومقاطع؟")){nodes.splice(i,1);renderSubItems();}};
-        row.append(title,file,up,down,del);
-        card.append(kind,row);
-        if(isGroup){
+        del.onclick=()=>{if(confirm("حذف هذا العنصر وكل ما بداخله؟")){nodes.splice(i,1);renderSubItems();}};
+        row.append(up,down,del);card.append(kind,row);
+        if(isFolder){
           const actions=document.createElement("div");
           actions.style.cssText="display:flex;gap:6px;flex-wrap:wrap";
-          actions.append(addGroup,addTrack);card.appendChild(actions);
+          const addFolder=document.createElement("button");
+          addFolder.type="button";addFolder.className="admin-btn";addFolder.textContent="+ إضافة قسم فرعي";
+          addFolder.onclick=()=>{it.items.push({title:"",items:[]});renderSubItems();};
+          const addFile=document.createElement("button");
+          addFile.type="button";addFile.className="admin-btn";addFile.textContent="+ إضافة ملف صوتي";
+          addFile.onclick=()=>{it.items.push({title:"",file:""});renderSubItems();};
+          actions.append(addFolder,addFile);card.appendChild(actions);
           if(it.items.length){
             const nested=document.createElement("div");
             nested.style.cssText="border-right:2px solid var(--accent);padding-right:9px";
@@ -372,11 +396,11 @@ function openSectionEditor(monthKey, sectionIdx) {
     }
     draw(subItems,root,0);
   }
-  renderSubItems();
-  $("#addSubItemBtn").onclick=()=>{subItems.push({title:"",file:""});renderSubItems();};
-  $("#addSubSectionBtn").onclick=()=>{subItems.push({title:"",items:[]});renderSubItems();};
-  $("#f_hasItems").onchange=e=>$("#itemsSection").style.display=e.target.checked?"block":"none";
-
+  if(entryKind==="folder"){
+    renderSubItems();
+    $("#addSubItemBtn").onclick=()=>{subItems.push({title:"",file:""});renderSubItems();};
+    $("#addSubSectionBtn").onclick=()=>{subItems.push({title:"",items:[]});renderSubItems();};
+  }
 
   // رفع الملف الصوتي مع إظهار حالة الرفع ونسبته
   $("#uploadAudioBtn").onclick = () => $("#audioFileInput").click();
@@ -467,29 +491,24 @@ function openSectionEditor(monthKey, sectionIdx) {
     const title = $("#f_title").value.trim();
     if (!title) { alert("أدخل عنوان القسم"); return false; }
     const newSec = { title };
-    const file = $("#f_file").value.trim();
+    const file = entryKind === "file" ? $("#f_file").value.trim() : "";
+    if (entryKind === "file" && !file) { alert("أدخل مسار الملف الصوتي أو ارفعه من الهاتف."); return false; }
     if (file) newSec.file = file;
     const hm = $("#f_hijriMonth").value;
     if (hm) newSec.hijriMonth = hm;
     const hd = $("#f_hijriDays").value.trim();
     if (hd) newSec.hijriDays = hd === 'all' ? 'all' : hd.split(',').map(Number);
 
-    if ($("#f_hasItems").checked) {
+    if (entryKind === "folder") {
       function cleanTree(nodes){
         return nodes.filter(it => (it.title || "").trim()).map(it => {
-          const node = {...it, title:it.title.trim()};
-          if (node.file) node.file = String(node.file).trim();
-          if (Array.isArray(it.items)) {
-            node.items = cleanTree(it.items);
-            if (!node.items.length) delete node.items;
-          } else {
-            delete node.items;
-          }
+          const node = {title:it.title.trim()};
+          if (Array.isArray(it.items)) node.items = cleanTree(it.items);
+          else if (it.file) node.file = String(it.file).trim();
           return node;
         });
       }
-      const clean = cleanTree(subItems);
-      if (clean.length) newSec.items = clean;
+      newSec.items = cleanTree(subItems);
     }
 
     if (isNew) workingData[monthKey].sections.push(newSec);
