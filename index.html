@@ -501,7 +501,8 @@
 
     .player audio { width: 100%; height: 36px; border-radius: 10px; margin-bottom: 8px; }
 
-    .player-controls { display: flex; justify-content: center; align-items: center; gap: 16px; }
+    .player-controls { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; }
+    #playerFavBtn.active { color: #ff7777; }
     .p-btn {
       background: transparent; border: none; color: #fff;
       font-size: 20px; cursor: pointer; transition: color 0.2s;
@@ -737,6 +738,7 @@
     </div>
     <audio id="audio" controls preload="metadata"></audio>
     <div class="player-controls">
+      <button type="button" id="playerFavBtn" class="p-btn" aria-label="إضافة إلى المفضلة" title="إضافة إلى المفضلة"><i class="fa-regular fa-heart"></i></button>
       <button id="prevBtn" class="p-btn"><i class="fa-solid fa-backward-step"></i></button>
       <button id="nextBtn" class="p-btn"><i class="fa-solid fa-forward-step"></i></button>
       <div class="speed-control">
@@ -780,6 +782,7 @@
     const prevBtn = $("#prevBtn");
     const nextBtn = $("#nextBtn");
     const downloadBtn = $("#downloadBtn");
+    const playerFavBtn = $("#playerFavBtn");
     const playerClose = $("#playerClose");
     const speedSelect = $("#speedSelect");
     const themeToggle = $("#themeToggle");
@@ -800,6 +803,7 @@
     let currentIndex = -1;
     let currentKey = null;
     let currentFile = null;
+    let currentPlayingItem = null;
 
     // دمج البيانات من لوحة التحكم (إن وجدت)
     function loadSavedData() {
@@ -896,11 +900,11 @@
       favCount.textContent = n;
     }
     function markFavorites() {
-      document.querySelectorAll(".fav-btn").forEach((btn) => {
-        const active = isFavorite(btn.dataset.favKey);
-        btn.classList.toggle("active", active);
-        btn.innerHTML = active ? '<i class="fa-solid fa-heart"></i>' : '<i class="fa-regular fa-heart"></i>';
-      });
+      const active = !!currentPlayingItem && isFavorite(currentPlayingItem.key);
+      playerFavBtn.classList.toggle("active", active);
+      playerFavBtn.innerHTML = active ? '<i class="fa-solid fa-heart"></i>' : '<i class="fa-regular fa-heart"></i>';
+      playerFavBtn.title = active ? "إزالة من المفضلة" : "إضافة إلى المفضلة";
+      playerFavBtn.setAttribute("aria-label", playerFavBtn.title);
     }
 
     // الوضع الليلي
@@ -998,7 +1002,7 @@
       });
       currentPlaylist=matches;
       if(!matches.length){root.innerHTML='<div class="section"><div class="section-header no-items"><span class="section-title">لا توجد نتائج في محتويات الموقع</span></div></div>';return;}
-      matches.forEach(item=>{const row=document.createElement("div");row.className="section";const h=document.createElement("div");h.className="section-header no-items";const t=document.createElement("span");t.className="section-title";t.textContent=item.title;const m=document.createElement("small");m.className="global-result-month";m.textContent=DATA[item.month].title+(item.parent?" — "+item.parent:"");t.appendChild(m);h.appendChild(t);h.appendChild(makeFavBtn(item));if(item.file){h.appendChild(buildDownloadBtn(item));h.appendChild(buildCopyLinkBtn(item));h.appendChild(makePlayBtn(item));}row.appendChild(h);root.appendChild(row);});markPlaying();markFavorites();
+      matches.forEach(item=>{const row=document.createElement("div");row.className="section";const h=document.createElement("div");h.className="section-header no-items";const t=document.createElement("span");t.className="section-title";t.textContent=item.title;const m=document.createElement("small");m.className="global-result-month";m.textContent=DATA[item.month].title+(item.parent?" — "+item.parent:"");t.appendChild(m);h.appendChild(t);if(item.file){h.appendChild(buildDownloadBtn(item));h.appendChild(buildCopyLinkBtn(item));h.appendChild(makePlayBtn(item));}row.appendChild(h);root.appendChild(row);});markPlaying();markFavorites();
     }
     $("#globalSearchBtn").addEventListener("click",()=>renderGlobalSearch($("#globalSearch").value));
     $("#globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter")renderGlobalSearch(e.target.value);});
@@ -1092,7 +1096,7 @@
         title.innerHTML = item.title + (item.parent ? ` <small>— ${item.parent}</small>` : "");
         row.appendChild(title);
         if (item.file) {
-          row.appendChild(makeFavBtn(itemEl));
+          
           row.appendChild(makePlayBtn(itemEl));
         }
         todayContent.appendChild(row);
@@ -1110,7 +1114,7 @@
           <div class="empty-fav">
             <i class="fa-regular fa-heart"></i>
             <p>لا توجد مقاطع في المفضلة بعد.</p>
-            <p style="font-size:13px">اضغط على القلب بجانب أي دعاء لإضافته.</p>
+            <p style="font-size:13px">شغّل المقطع ثم اضغط على رمز القلب في المشغل لإضافته.</p>
           </div>`;
         return;
       }
@@ -1127,7 +1131,7 @@
         const monthName = DATA[fav.month]?.title || "";
         title.innerHTML = fav.title + ` <small>— ${monthName}${fav.parent ? " • " + fav.parent : ""}</small>`;
         header.appendChild(title);
-        header.appendChild(makeFavBtn(itemEl));
+        
         if (itemEl.file) header.appendChild(buildDownloadBtn(itemEl));
         header.appendChild(makePlayBtn(itemEl));
         row.appendChild(header);
@@ -1156,20 +1160,6 @@
         btn.classList.toggle("playing", isCur);
         btn.innerHTML = isCur && !audioEl.paused ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
       });
-    }
-
-    function makeFavBtn(item) {
-      const btn = document.createElement("button");
-      btn.className = "fav-btn";
-      btn.dataset.favKey = item.key;
-      const active = isFavorite(item.key);
-      btn.innerHTML = active ? '<i class="fa-solid fa-heart"></i>' : '<i class="fa-regular fa-heart"></i>';
-      if (active) btn.classList.add("active");
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        toggleFavorite(item);
-      });
-      return btn;
     }
 
     function buildDownloadBtn(item) {
@@ -1250,6 +1240,8 @@
       if (!item.file) return;
       currentKey = item.key;
       currentFile = item.file;
+      currentPlayingItem = item;
+      markFavorites();
       audioEl.src = resolveAudioUrl(item.file);
       playerEl.hidden = false;
       playerTitle.textContent = item.title;
@@ -1327,7 +1319,7 @@
             });
           }else{
             const item=currentPlaylist.find(p=>p.key===key);
-            if(item)header.append(makeFavBtn(item),buildDownloadBtn(item),buildCopyLinkBtn(item),makePlayBtn(item));
+            if(item)header.append(buildDownloadBtn(item),buildCopyLinkBtn(item),makePlayBtn(item));
           }
           el.appendChild(header);
           if(hasChildren){const body=document.createElement("div");body.className="section-body";draw(node.items,body,key,depth+1);el.appendChild(body);}
@@ -1351,7 +1343,7 @@
               const item={...node,parent:parent||null,fullParent:full,key,month:currentMonth};currentPlaylist.push(item);
               const row=document.createElement("div"),h=document.createElement("div"),t=document.createElement("span");
               row.className="section";h.className="section-header no-items";t.className="section-title";t.textContent=full;
-              h.append(t,makeFavBtn(item),buildDownloadBtn(item),buildCopyLinkBtn(item),makePlayBtn(item));row.appendChild(h);contentEl.appendChild(row);found++;
+              h.append(t,buildDownloadBtn(item),buildCopyLinkBtn(item),makePlayBtn(item));row.appendChild(h);contentEl.appendChild(row);found++;
             }else{
               const row=document.createElement("div"),h=document.createElement("div"),t=document.createElement("span");
               row.className="section";h.className="section-header no-items";t.className="section-title";t.textContent=full;h.appendChild(t);row.appendChild(h);contentEl.appendChild(row);found++;
@@ -1374,6 +1366,8 @@
       playerEl.hidden = true;
       currentKey = null;
       currentFile = null;
+      currentPlayingItem = null;
+      markFavorites();
       markPlaying();
     });
     playerClose.addEventListener("click", () => {
@@ -1384,6 +1378,9 @@
       currentKey = null;
       currentFile = null;
       markPlaying();
+    });
+    playerFavBtn.addEventListener("click", () => {
+      if (currentPlayingItem) toggleFavorite(currentPlayingItem);
     });
     prevBtn.addEventListener("click", playPrev);
     nextBtn.addEventListener("click", playNext);
