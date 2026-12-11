@@ -409,7 +409,7 @@
       100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
     }
 
-    .dl-btn, .fav-btn, .copy-link-btn {
+    .dl-btn, .copy-link-btn {
       width: 28px; height: 28px;
       border-radius: 50%;
       border: 1px solid var(--border);
@@ -423,12 +423,9 @@
     }
     .dl-btn:hover { background: var(--text-main); color: var(--bg-card); }
     .copy-link-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .fav-btn:hover { background: #FFE4E1; color: var(--heart); border-color: #FFE4E1; }
-    .fav-btn.active { color: var(--heart); border-color: var(--heart); background: #FFF0F0; }
-    [data-theme="dark"] .fav-btn.active { background: rgba(231, 76, 60, 0.2); }
-
+        
     .sub-item .play-btn { width: 30px; height: 30px; font-size: 12px; }
-    .sub-item .dl-btn, .sub-item .fav-btn, .sub-item .copy-link-btn { width: 26px; height: 26px; font-size: 11px; }
+    .sub-item .dl-btn, .sub-item .copy-link-btn { width: 26px; height: 26px; font-size: 11px; }
 
     /* ===== المفضلة الفارغة ===== */
     .empty-fav { text-align: center; padding: 60px 20px; color: var(--text-muted); }
@@ -572,9 +569,9 @@
     .today-content { margin-top:8px; padding:8px 12px; border:1px solid var(--border); border-radius:12px; background:var(--bg-card); }
     .today-content[hidden] { display:none; }
     .play-btn { width:32px; height:32px; font-size:13px; }
-    .dl-btn,.fav-btn { width:28px; height:28px; font-size:12px; }
+    .dl-btn { width:28px; height:28px; font-size:12px; }
     .sub-item .play-btn { width:28px; height:28px; font-size:11px; }
-    .sub-item .dl-btn,.sub-item .fav-btn { width:25px; height:25px; font-size:10px; }
+    .sub-item .dl-btn { width:25px; height:25px; font-size:10px; }
 
 
     /* تحسينات الترويسة والبحث وتجربة الاستخدام */
@@ -594,11 +591,10 @@
     .home-search input { text-align:right; direction:rtl; padding:9px 10px; }
     .home-search .search-clear { flex:0 0 30px; width:30px; height:34px; padding:0; display:flex; align-items:center; justify-content:center; background:var(--bg-sub); color:var(--text-muted); border:1px solid var(--border); border-radius:9px; }
     .home-search .search-clear[hidden] { display:none; }
-    .home-search button:active,.icon-btn:active,.play-btn:active,.dl-btn:active,.fav-btn:active { transform:scale(.94); filter:brightness(.92); }
-    .play-btn,.dl-btn,.fav-btn,.icon-btn,.home-search button { transition:transform .16s ease,background .16s ease,color .16s ease,filter .16s ease,box-shadow .16s ease; }
-    .play-btn:hover,.dl-btn:hover,.fav-btn:hover { box-shadow:0 2px 8px rgba(0,0,0,.14); }
+    .home-search button:active,.icon-btn:active,.play-btn:active,.dl-btn:active { transform:scale(.94); filter:brightness(.92); }
+    .play-btn,.dl-btn,.icon-btn,.home-search button { transition:transform .16s ease,background .16s ease,color .16s ease,filter .16s ease,box-shadow .16s ease; }
+    .play-btn:hover,.dl-btn:hover { box-shadow:0 2px 8px rgba(0,0,0,.14); }
     .dl-btn:active { background:var(--primary); color:#fff; }
-    .fav-btn:active { background:#ffe4e1; color:var(--heart); }
     .header-content,.home-search,.section-heading { min-width:0; }
     @media(max-width:480px) {
       .main-header { padding-left:12px; padding-right:12px; }
