@@ -51,14 +51,18 @@
     }
 
     body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       font-family: 'Tajawal', sans-serif;
       font-size: calc(16px * var(--font-scale, 1));
       background-color: var(--bg);
       color: var(--text-main);
       line-height: 1.6;
-      padding-bottom: 180px;
+      padding-bottom: 0;
       transition: background 0.3s, color 0.3s;
     }
+    body.player-active { padding-bottom: 180px; }
 
     /* ===== الهيدر ===== */
     .main-header {
@@ -148,6 +152,8 @@
 
     /* ===== المحتوى ===== */
     main {
+      flex: 1 0 auto;
+      width: 100%;
       max-width: 800px;
       margin: -20px auto 0;
       padding: 0 20px;
@@ -443,11 +449,22 @@
 
     /* ===== التذييل ===== */
     .main-footer {
+      flex-shrink: 0;
+      width: 100%;
+      margin-top: 28px;
+      padding: 16px 20px;
+      border-top: 1px solid #e2e6e3;
+      background: #f3f5f3;
+      color: #68756d;
       text-align: center;
-      padding: 40px 20px 20px;
-      color: var(--text-muted);
       font-size: 13px;
     }
+    [data-theme="dark"] .main-footer {
+      border-top-color: var(--border);
+      background: #151d19;
+      color: var(--text-muted);
+    }
+    .main-footer p { margin: 0; }
     .main-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
     .main-footer a:hover { text-decoration: underline; }
 
@@ -730,8 +747,14 @@
       <div id="favoritesContent" class="content"></div>
     </div>
 
-    <footer class="main-footer"><p>جميع الحقوق محفوظة لدى مؤسسة العقيلة الثقافية الخيرية</p></footer>
   </main>
+
+  <footer class="main-footer">
+    <p>© <span id="footerYear"></span> جميع الحقوق محفوظة لدى مؤسسة العقيلة الثقافية الخيرية</p>
+  </footer>
+  <script>
+    document.getElementById("footerYear").textContent = new Date().getFullYear();
+  </script>
 
   <!-- المشغل الصوتي -->
   <div class="player" id="player" hidden>
@@ -1266,6 +1289,7 @@
       markFavorites();
       audioEl.src = resolveAudioUrl(item.file);
       playerEl.hidden = false;
+      document.body.classList.add("player-active");
       playerTitle.textContent = item.title;
       playerSub.textContent = item.parent || "";
 
@@ -1386,6 +1410,7 @@
       audioEl.removeAttribute("src");
       audioEl.load();
       playerEl.hidden = true;
+      document.body.classList.remove("player-active");
       currentKey = null;
       currentFile = null;
       currentPlayingItem = null;
@@ -1397,6 +1422,7 @@
       audioEl.removeAttribute("src");
       audioEl.load();
       playerEl.hidden = true;
+      document.body.classList.remove("player-active");
       currentKey = null;
       currentFile = null;
       markPlaying();
