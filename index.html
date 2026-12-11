@@ -750,6 +750,26 @@
   
     /* إخفاء ميزة أعمال اليوم مؤقتاً بناءً على طلب المستخدم */
     #todayCard { display: none !important; }
+  
+    /* ضبط الترويسة: خط أهدأ ومسافات أكثر توازناً دون زيادة الارتفاع */
+    .main-header > .bismillah {
+      font-size: 15px;
+      margin-bottom: 4px;
+      line-height: 1.2;
+    }
+    .header-content .book-source { margin-bottom: 5px; }
+    .header-content .note { margin-top: 2px; }
+    @media (max-width: 480px) {
+      .main-header { padding-top: 6px; }
+      .main-header > .bismillah {
+        font-size: 14px;
+        margin: 1px 0 4px;
+        padding-top: 0;
+      }
+      .header-top { min-height: 38px; }
+      .header-content .book-source { margin-bottom: 5px; }
+      .header-content .note { margin-top: 2px; }
+    }
   </style>
 </head>
 <body>
