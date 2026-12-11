@@ -12,18 +12,13 @@ OUTPUT = Path("hijri-date.json")
 DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 
 MONTHS = {
-    "محرم": 1,
-    "صفر": 2,
+    "محرم": 1, "صفر": 2,
     "ربيع الأول": 3, "ربيع الاول": 3,
     "ربيع الثاني": 4, "ربيع الآخر": 4, "ربيع الاخر": 4,
     "جمادى الأولى": 5, "جمادى الاولى": 5,
     "جمادى الثانية": 6, "جمادى الآخرة": 6, "جمادى الاخرة": 6,
-    "رجب": 7,
-    "شعبان": 8,
-    "رمضان": 9,
-    "شوال": 10,
-    "ذو القعدة": 11,
-    "ذو الحجة": 12,
+    "رجب": 7, "شعبان": 8, "رمضان": 9, "شوال": 10,
+    "ذو القعدة": 11, "ذو الحجة": 12,
 }
 
 class DateSpanParser(HTMLParser):
@@ -34,14 +29,15 @@ class DateSpanParser(HTMLParser):
         self.values = []
 
     def handle_starttag(self, tag, attrs):
+        if tag.lower() != "span":
+            return
         attrs = dict(attrs)
-        if tag.lower() == "span":
-            classes = (attrs.get("class") or "").split()
-            if self.span_depth == 0 and "date-part-cente" in classes:
-                self.span_depth = 1
-                self.current = []
-            elif self.span_depth:
-                self.span_depth += 1
+        classes = (attrs.get("class") or "").split()
+        if self.span_depth == 0 and "date-part-cente" in classes:
+            self.span_depth = 1
+            self.current = []
+        elif self.span_depth:
+            self.span_depth += 1
 
     def handle_endtag(self, tag):
         if tag.lower() == "span" and self.span_depth:
@@ -58,7 +54,7 @@ class DateSpanParser(HTMLParser):
 
 def parse_date(text):
     text = text.translate(DIGITS)
-    match = re.search(r"(\\d{1,2})\\s+(.+?)\\s+(\\d{4})", text)
+    match = re.search(r"(\d{1,2})\s+(.+?)\s+(\d{4})", text)
     if not match:
         return None
     day = int(match.group(1))
@@ -93,7 +89,7 @@ def main():
     if not parsed:
         raise RuntimeError("Could not find a valid date in span.date-part-cente; preserving the previous date file.")
 
-    OUTPUT.write_text(json.dumps(parsed, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(parsed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Official Hijri date saved: {parsed['displayText']}")
 
 if __name__ == "__main__":
