@@ -363,38 +363,10 @@ function openSectionEditor(monthKey, sectionIdx) {
   $("#editModal").hidden = false;
 }
 
-// ==================== إعدادات التاريخ وأعمال اليوم ====================
+// ==================== التاريخ الرسمي وأعمال اليوم التلقائية ====================
 function renderTodaySettings(){
-  const d=siteSettings.hijriDate||{};
-  $("#settingHijriDay").value=d.day||"";
-  $("#settingHijriMonth").value=d.month||"";
-  $("#settingHijriYear").value=d.year||"";
-  $("#settingHijriOffset").value=Number(siteSettings.hijriDateOffsetDays)||0;
-  $("#settingTodayTitle").value=siteSettings.todayTitle||"أعمال اليوم";
-  $("#settingTodayItems").value=(siteSettings.todayItems||[]).join("\n");
+  // هذه البيانات أصبحت تُجلب تلقائياً من موقع السيد، ولا تُعدّل يدوياً من لوحة التحكم.
 }
-$("#saveTodaySettings").addEventListener("click",()=>{
-  const day=$("#settingHijriDay").value.trim();
-  const month=$("#settingHijriMonth").value;
-  const year=$("#settingHijriYear").value.trim();
-  if((day||month||year) && !(day&&month&&year)) return setStatus("أدخل اليوم والشهر والسنة معاً، أو اتركها فارغة للتاريخ التلقائي.","err");
-  if(day && (Number(day)<1||Number(day)>30)) return setStatus("اليوم الهجري يجب أن يكون بين 1 و30.","err");
-  const offsetRaw=$("#settingHijriOffset").value.trim();
-  const offset=offsetRaw===""?0:Number(offsetRaw);
-  if(!Number.isInteger(offset)||offset < -30||offset > 30) return setStatus("قيمة التقديم أو التأخير يجب أن تكون عدداً صحيحاً بين -30 و30.","err");
-  siteSettings.hijriDate=day?{day:Number(day),month:Number(month),year:Number(year)}:null;
-  siteSettings.hijriDateOffsetDays=offset;
-  siteSettings.todayTitle=$("#settingTodayTitle").value.trim()||"أعمال اليوم";
-  siteSettings.todayItems=$("#settingTodayItems").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  localStorage.setItem(LS_SITE_SETTINGS,JSON.stringify(siteSettings));
-  setStatus("تم حفظ إعدادات التاريخ وأعمال اليوم محلياً. انشر التعديلات لتظهر للزوار.","ok");
-});
-$("#clearTodaySettings").addEventListener("click",()=>{
-  siteSettings={hijriDate:null,hijriDateOffsetDays:0,todayTitle:"أعمال اليوم",todayItems:[]};
-  localStorage.removeItem(LS_SITE_SETTINGS);
-  renderTodaySettings();
-  setStatus("تمت إعادة التاريخ والأعمال إلى الوضع التلقائي. انشر التعديلات لتطبيقها على الموقع.","ok");
-});
 
 // ==================== أدوات التصدير والحفظ ====================
 $("#saveBtn").onclick = persist;
