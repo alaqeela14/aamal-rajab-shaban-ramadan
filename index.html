@@ -1016,8 +1016,11 @@
           const map = { 7: "rajab", 8: "shaban", 9: "ramadan" };
           return { day:Number(d.day), month:Number(d.month), year:Number(d.year), monthKey:map[Number(d.month)] || null };
         }
+        const offsetDays = Number(typeof SITE_SETTINGS !== "undefined" && SITE_SETTINGS.hijriDateOffsetDays) || 0;
+        const adjustedDate = new Date();
+        adjustedDate.setDate(adjustedDate.getDate() + offsetDays);
         const fmt = new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" });
-        const parts = fmt.formatToParts(new Date());
+        const parts = fmt.formatToParts(adjustedDate);
         const day = parseInt(parts.find((p) => p.type === "day").value);
         const month = parseInt(parts.find((p) => p.type === "month").value);
         const year = parseInt(parts.find((p) => p.type === "year").value);
