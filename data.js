@@ -11,7 +11,7 @@ const DATA = {
     "sections": [
       {
         "title": "فضـل شهر رجب وصومه",
-        "file": "rajab/01-fadl-sawm-rajab.mp3",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/Fadl_Shahr_Rajab_Wa_Sawmihi.mp3",
         "hijriMonth": "rajab",
         "hijriDays": "all"
       },
