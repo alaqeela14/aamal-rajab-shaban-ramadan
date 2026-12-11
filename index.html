@@ -1026,7 +1026,7 @@
 
     async function refreshOfficialHijriDate() {
       try {
-        const response = await fetch("./hijri-date.json?refresh=" + Date.now(), { cache: "no-store" });
+        const response = await fetch("./hijri-date.json", { cache: "no-store" });
         if (!response.ok) throw new Error("تعذر تحميل ملف التاريخ");
         const data = await response.json();
         const day = Number(data.day), month = Number(data.month), year = Number(data.year);
