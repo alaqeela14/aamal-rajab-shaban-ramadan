@@ -43,11 +43,51 @@ $("#themeToggle").addEventListener("click", () => {
 });
 
 // ==================== تحميل البيانات ====================
+function mergePublishedAndLocal(published, local) {
+  const merged = JSON.parse(JSON.stringify(published));
+  Object.keys(local || {}).forEach((monthKey) => {
+    const localMonth = local[monthKey];
+    if (!localMonth || typeof localMonth !== "object") return;
+    if (!merged[monthKey]) {
+      merged[monthKey] = JSON.parse(JSON.stringify(localMonth));
+      return;
+    }
+
+    const publishedSections = Array.isArray(merged[monthKey].sections) ? merged[monthKey].sections : [];
+    const localSections = Array.isArray(localMonth.sections) ? localMonth.sections : [];
+    const usedLocal = new Set();
+
+    merged[monthKey].sections = publishedSections.map((publishedSection) => {
+      const matchIndex = localSections.findIndex((localSection, index) => {
+        if (usedLocal.has(index) || !localSection) return false;
+        return (publishedSection.title && localSection.title === publishedSection.title) ||
+          (publishedSection.file && localSection.file === publishedSection.file);
+      });
+      if (matchIndex < 0) return publishedSection;
+      usedLocal.add(matchIndex);
+      return localSections[matchIndex];
+    });
+
+    localSections.forEach((localSection, index) => {
+      if (!usedLocal.has(index) && localSection) merged[monthKey].sections.push(localSection);
+    });
+  });
+  return merged;
+}
+
 function loadWorkingData() {
-  workingData = JSON.parse(JSON.stringify(DATA));
+  const publishedData = JSON.parse(JSON.stringify(DATA));
+  workingData = publishedData;
   const saved = localStorage.getItem(LS_DATA);
   if (saved) {
-    try { workingData = JSON.parse(saved); } catch (e) {}
+    try {
+      const localData = JSON.parse(saved);
+      if (localData && typeof localData === "object" && !Array.isArray(localData)) {
+        workingData = mergePublishedAndLocal(publishedData, localData);
+      }
+    } catch (e) {
+      // تجاهل النسخة المحلية التالفة والاعتماد على بيانات الموقع المنشورة.
+    }
   }
 }
 
