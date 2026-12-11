@@ -1,4 +1,4 @@
-const SHELL_CACHE = "aamal-shell-v4";
+const SHELL_CACHE = "aamal-shell-v5";
 const AUDIO_CACHE = "aamal-audio-v1";
 const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg", "./data.js"];
 
@@ -26,6 +26,24 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Refresh the official Hijri date from the network, keeping the last good copy for offline use.
+  if (url.pathname.endsWith("/hijri-date.json")) {
+    event.respondWith((async () => {
+      const cache = await caches.open(SHELL_CACHE);
+      try {
+        const response = await fetch(request, { cache: "no-store" });
+        if (response && response.ok) {
+          await cache.put("./hijri-date.json", response.clone());
+          return response;
+        }
+        throw new Error("Official date request failed");
+      } catch (error) {
+        return (await cache.match("./hijri-date.json")) || Response.error();
+      }
+    })());
+    return;
+  }
 
   // Keep audio that the user plays or downloads, so it remains available offline.
   if (url.pathname.includes("/audio/")) {
