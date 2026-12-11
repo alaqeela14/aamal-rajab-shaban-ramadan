@@ -66,7 +66,6 @@ const DATA = {
       },
       {
         "title": "عمل اليوم الثالث",
-        "file": "https://drive.google.com/uc?export=download&id=16HiPfvIdzzg7j5fPI1NH2RFaPTfdobtH",
         "hijriMonth": "rajab",
         "hijriDays": [
           3
@@ -131,6 +130,7 @@ const DATA = {
       },
       {
         "title": "عمل الليلة الثانية عشرة من رجب",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/234.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
           11
@@ -195,7 +195,6 @@ const DATA = {
       },
       {
         "title": "عمل الليلتين السادسة عشرة والسابعة عشرة من رجب",
-        "file": "https://drive.google.com/uc?export=download&id=1Kk7tl5PcBKn5Xz2cz4j-Tf4DcWNIaFhQ",
         "hijriMonth": "rajab",
         "hijriDays": [
           15
