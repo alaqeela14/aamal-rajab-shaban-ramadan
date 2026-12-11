@@ -192,6 +192,13 @@ function openSectionEditor(monthKey, sectionIdx) {
       </div>
       <div class="hint">اختر ملفاً صوتياً من هاتفك لرفعه إلى مجلد الصوتيات في الموقع. يلزم رمز GitHub بصلاحية Contents: Read and write.</div>
       <input type="file" id="audioFileInput" accept="audio/*" hidden>
+      <div id="audioUploadProgress" hidden style="margin-top:10px;padding:10px;border-radius:10px;background:var(--surface,#f3f5f3)">
+        <div id="audioUploadMessage" style="font-size:13px;margin-bottom:7px">جارٍ تجهيز الملف...</div>
+        <div style="height:8px;background:var(--border,#ddd);border-radius:20px;overflow:hidden">
+          <div id="audioUploadBar" style="height:100%;width:0%;background:var(--accent,#176b45);transition:width .15s"></div>
+        </div>
+        <div id="audioUploadPercent" style="font-size:12px;text-align:left;margin-top:5px">0%</div>
+      </div>
     </div>
     <div class="form-group">
       <label>الشهر الهجري للتذكير</label>
@@ -242,7 +249,7 @@ function openSectionEditor(monthKey, sectionIdx) {
   $("#f_hasItems").onchange=e=>$("#itemsSection").style.display=e.target.checked?"block":"none";
 
 
-  // رفع الملف الصوتي من الهاتف مباشرة إلى مستودع الموقع
+  // رفع الملف الصوتي مع إظهار حالة الرفع ونسبته
   $("#uploadAudioBtn").onclick = () => $("#audioFileInput").click();
   $("#audioFileInput").onchange = async (e) => {
     const file = e.target.files[0];
@@ -263,26 +270,62 @@ function openSectionEditor(monthKey, sectionIdx) {
     const safeName = file.name.normalize("NFKD").replace(/[^\w.-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "") || ("audio-" + Date.now() + ".mp3");
     const repoPath = "audio/" + monthKey + "/" + safeName;
     const uploadButton = $("#uploadAudioBtn");
+    const progress = $("#audioUploadProgress");
+    const message = $("#audioUploadMessage");
+    const bar = $("#audioUploadBar");
+    const percent = $("#audioUploadPercent");
+    const showProgress = (label, value) => {
+      progress.hidden = false;
+      message.textContent = label;
+      if (value !== null) {
+        const n = Math.max(0, Math.min(100, Math.round(value)));
+        bar.style.width = n + "%";
+        percent.textContent = n + "%";
+      } else {
+        bar.style.width = "35%";
+        percent.textContent = "جارٍ التجهيز";
+      }
+    };
     uploadButton.disabled = true;
     uploadButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جارٍ الرفع...';
+    showProgress("جارٍ تجهيز الملف الصوتي...", null);
     try {
       const headers = {"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"};
       const url = "https://api.github.com/repos/alaqeela14/aamal-rajab-shaban-ramadan/contents/" + repoPath.split("/").map(encodeURIComponent).join("/");
+      showProgress("جارٍ التحقق من مسار الملف في GitHub...", null);
       const get = await fetch(url + "?ref=main", {headers});
       let sha = null;
       if (get.ok) { const existing = await get.json(); sha = existing.sha; }
       else if (get.status !== 404) { const err = await get.json(); throw new Error(err.message || "تعذر التحقق من الملف في GitHub."); }
+      showProgress("جارٍ تجهيز بيانات الملف للإرسال...", null);
       const bytes = new Uint8Array(await file.arrayBuffer());
       let binary = "";
       for (let i=0;i<bytes.length;i+=0x8000) binary += String.fromCharCode(...bytes.subarray(i,i+0x8000));
       const payload = {message:"إضافة ملف صوتي من لوحة التحكم: "+safeName,content:btoa(binary),branch:"main"};
       if (sha) payload.sha = sha;
-      const put = await fetch(url,{method:"PUT",headers,body:JSON.stringify(payload)});
-      const result = await put.json();
-      if (!put.ok) throw new Error(result.message || "رفض GitHub رفع الملف.");
+      showProgress("جارٍ رفع الملف إلى GitHub...", 0);
+      await new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("PUT", url);
+        Object.entries(headers).forEach(([key,value]) => xhr.setRequestHeader(key,value));
+        xhr.upload.onprogress = (event) => {
+          if (event.lengthComputable) showProgress("جارٍ رفع الملف إلى GitHub...", event.loaded / event.total * 100);
+        };
+        xhr.onload = () => {
+          let result = {};
+          try { result = JSON.parse(xhr.responseText || "{}"); } catch (_) {}
+          if (xhr.status >= 200 && xhr.status < 300) resolve(result);
+          else reject(new Error(result.message || "رفض GitHub رفع الملف."));
+        };
+        xhr.onerror = () => reject(new Error("انقطع الاتصال أثناء رفع الملف."));
+        xhr.onabort = () => reject(new Error("تم إلغاء رفع الملف."));
+        xhr.send(JSON.stringify({...payload,content:payload.content}));
+      });
       $("#f_file").value = monthKey + "/" + safeName;
-      setStatus("تم رفع الملف الصوتي إلى الموقع بنجاح. احفظ بيانات القسم ثم انشرها.", "ok");
+      showProgress("اكتمل رفع الملف بنجاح. احفظ بيانات القسم ثم انشرها.", 100);
+      setStatus("تم رفع الملف الصوتي بنجاح. احفظ بيانات القسم ثم انشرها.", "ok");
     } catch(err) {
+      showProgress("فشل رفع الملف: " + err.message, 0);
       setStatus("تعذر رفع الملف: " + err.message, "err");
     } finally {
       uploadButton.disabled = false;
