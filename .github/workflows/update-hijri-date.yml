@@ -24,7 +24,7 @@ jobs:
         run: python3 tools/fetch_official_hijri_date.py
       - name: Save updated date
         run: |
-          if git diff --quiet -- hijri-date.json; then
+          if [ -z "$(git status --porcelain -- hijri-date.json)" ]; then
             echo "Official date has not changed."
             exit 0
           fi
