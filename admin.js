@@ -206,7 +206,7 @@ function renderVisual() {
       const info = document.createElement("div");
       info.style.flex = "1";
       info.innerHTML = `<span class="admin-section-title">${sec.title}</span>
-        <span class="admin-section-meta">${sec.file ? '📄 ' + sec.file.split('/').pop() : ''} ${sec.items ? '🎵 ' + sec.items.length + ' مقطع' : ''}</span>`;
+        <span class="admin-section-meta">${Array.isArray(sec.items) ? 'مجلد · ' + sec.items.length + ' عناصر' : (sec.file ? 'ملف صوتي' : 'مجلد')}</span>`;
       row.appendChild(info);
 
       // أزرار التحكم
@@ -402,7 +402,8 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
     $("#addSubSectionBtn").onclick=()=>{subItems.push({title:"",items:[]});renderSubItems();};
   }
 
-  // رفع الملف الصوتي مع إظهار حالة الرفع ونسبته
+  // رفع الملف الصوتي متاح عند تحرير عنصر من نوع ملف فقط
+  if(entryKind === "file"){
   $("#uploadAudioBtn").onclick = () => $("#audioFileInput").click();
   $("#audioFileInput").onchange = async (e) => {
     const file = e.target.files[0];
@@ -486,6 +487,7 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
       e.target.value = "";
     }
   };
+  }
 
   function saveSectionForm() {
     const title = $("#f_title").value.trim();
