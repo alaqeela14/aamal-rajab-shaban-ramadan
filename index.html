@@ -675,6 +675,47 @@
       gap: 7px;
     }
 
+  
+    /* قائمة صوتية مضغوطة مع الحفاظ على سهولة لمس الأزرار */
+    .content { gap: 7px; }
+    .section { border-radius: 10px; }
+    .section-header {
+      padding: 9px 12px;
+      gap: 7px;
+      min-height: 48px;
+    }
+    .section-title {
+      font-size: 14px;
+      line-height: 1.35;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+    .section-title small { font-size: 11px; }
+    .section-header .play-btn {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      flex: 0 0 34px;
+      font-size: 12px;
+    }
+    .section-header .dl-btn,
+    .section-header .copy-link-btn {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      flex: 0 0 32px;
+      font-size: 11px;
+    }
+    .section-header .section-toggle { font-size: 12px; }
+    @media (max-width: 480px) {
+      .content { gap: 6px; }
+      .section-header { padding: 8px 10px; gap: 6px; min-height: 46px; }
+      .section-title { font-size: 13.5px; line-height: 1.3; }
+      .section-header .play-btn { width: 34px; height: 34px; min-width: 34px; flex-basis: 34px; }
+      .section-header .dl-btn,
+      .section-header .copy-link-btn { width: 32px; height: 32px; min-width: 32px; flex-basis: 32px; }
+    }
+
   </style>
 </head>
 <body>
