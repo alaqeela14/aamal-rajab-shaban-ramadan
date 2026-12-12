@@ -81,3 +81,24 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min
 .reading-preview{min-height:100px}
 .reading-editor-actions{justify-content:flex-start}
 @media(max-width:640px){.reading-text-editor,.reading-preview{min-height:220px;padding:14px;font-size:18px}.reading-global-settings label{width:100%;justify-content:space-between}.reading-editor-toolbar{gap:6px}}
+
+
+/* محرر القراءة داخل بطاقة الملف الصوتي */
+.inline-reading-editor{width:100%;margin:12px 0 4px}
+.inline-reading-details{border:1px solid var(--accent,#176b45);border-radius:11px;background:var(--bg-sub,var(--surface,#f7f8f7));overflow:hidden}
+.inline-reading-details>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:800;color:var(--primary,var(--accent,#176b45));display:flex;align-items:center;gap:8px}
+.inline-reading-details>summary::-webkit-details-marker{display:none}
+.inline-reading-state{margin-right:auto;font-size:12px;font-weight:600;color:var(--text-muted,#777)}
+.inline-reading-body{padding:12px;border-top:1px solid var(--border)}
+.inline-reading-toolbar,.inline-reading-global,.inline-reading-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.inline-reading-toolbar label,.inline-reading-global label{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700}
+.inline-reading-toolbar button,.inline-reading-actions button{border:1px solid var(--border);border-radius:7px;padding:7px 10px;background:var(--card,#fff);color:var(--text);font:inherit}
+.inline-reading-toolbar input[type=number],.inline-reading-global input[type=number],.inline-reading-global select{max-width:115px;padding:7px;border:1px solid var(--border);border-radius:7px;background:var(--card,#fff);color:var(--text)}
+.inline-reading-global{padding:10px;border:1px solid var(--border);border-radius:9px}
+.inline-reading-global strong{width:100%;color:var(--primary,var(--accent,#176b45))}
+.inline-reading-editor-area,.inline-reading-preview{min-height:190px;padding:14px;border:1px solid var(--border);border-radius:9px;background:#fff;color:#263a32;line-height:1.8;font-family:Tajawal,serif;font-size:20px;outline:none;overflow-wrap:anywhere}
+.inline-reading-editor-area:empty:before{content:attr(data-placeholder);color:#888}
+.inline-reading-editor-area:focus{border-color:var(--accent);box-shadow:0 0 0 3px #c6a15a22}
+.inline-reading-preview-label{font-weight:800;margin:12px 0 6px}
+.inline-reading-preview{min-height:70px}
+@media(max-width:640px){.inline-reading-editor-area{min-height:160px}.inline-reading-toolbar,.inline-reading-global{gap:6px}.inline-reading-toolbar label,.inline-reading-global label{width:100%;justify-content:space-between}}
