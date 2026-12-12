@@ -109,7 +109,7 @@ function setStatus(msg, type) {
 }
 
 // ==================== التنقل بين أقسام لوحة التحكم ====================
-const pageTitles = {dashboard:"الرئيسية",visual:"إدارة الأشهر والأقسام",today:"التاريخ وأعمال اليوم",publish:"إعدادات النشر",json:"محرر البيانات",favorites:"المفضلة",help:"المساعدة"};
+const pageTitles = {dashboard:"الرئيسية",visual:"إدارة الأشهر والأقسام",reading:"إدارة القراءة",today:"التاريخ وأعمال اليوم",publish:"إعدادات النشر",json:"محرر البيانات",favorites:"المفضلة",help:"المساعدة"};
 function closeSidebar(){ $("#adminSidebar").classList.remove("open"); $("#sidebarBackdrop").classList.remove("show"); }
 function showAdminTab(name){
   if (pageTitles[name]) history.replaceState({adminTab:name}, "", "#admin-" + name);
@@ -119,6 +119,7 @@ function showAdminTab(name){
   if(name==="json") $("#jsonEditor").value=JSON.stringify(workingData,null,2);
   if(name==="favorites") renderAdminFavorites();
   if(name==="today") renderTodaySettings();
+  if(name==="reading") renderReadingManager();
   closeSidebar();
 }
 document.querySelectorAll(".admin-nav-link").forEach(function(item){item.addEventListener("click",function(){showAdminTab(item.dataset.tab);});});
@@ -488,6 +489,7 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
     const file = entryKind === "file" ? $("#f_file").value.trim() : "";
     if (entryKind === "file" && !file) { alert("أدخل مسار الملف الصوتي أو ارفعه من الهاتف."); return false; }
     if (file) newSec.file = file;
+    if (entryKind === "file" && sec.reading) newSec.reading = JSON.parse(JSON.stringify(sec.reading));
     const hm = $("#f_hijriMonth").value;
     if (hm) newSec.hijriMonth = hm;
     const hd = $("#f_hijriDays").value.trim();
@@ -498,7 +500,7 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
         return nodes.filter(it => (it.title || "").trim()).map(it => {
           const node = {title:it.title.trim()};
           if (Array.isArray(it.items) || !it.file) node.items = cleanTree(it.items || []);
-          else node.file = String(it.file).trim();
+          else { node.file = String(it.file).trim(); if (it.reading) node.reading = JSON.parse(JSON.stringify(it.reading)); }
           return node;
         });
       }
@@ -588,6 +590,193 @@ window.removeFav = (i) => {
   localStorage.setItem(LS_FAV, JSON.stringify(favs));
   renderAdminFavorites();
 };
+
+
+// ==================== إدارة النصوص والقراءة ====================
+let activeReadingEntry = null;
+function collectReadingEntries() {
+  const entries = [];
+  function walk(nodes, monthKey, path, parents) {
+    (nodes || []).forEach((node, index) => {
+      const nextPath = path.concat(index);
+      const titlePath = parents.concat(node.title || "عمل بدون عنوان");
+      if (node.file) entries.push({ id: monthKey + "|" + nextPath.join("."), monthKey, path: nextPath, node, label: titlePath.join(" / ") });
+      if (Array.isArray(node.items)) walk(node.items, monthKey, nextPath, titlePath);
+    });
+  }
+  Object.keys(workingData || {}).forEach(monthKey => walk(workingData[monthKey].sections || [], monthKey, [], [workingData[monthKey].title || monthKey]));
+  return entries;
+}
+function getReadingEntry(id) {
+  return collectReadingEntries().find(entry => entry.id === id) || null;
+}
+function readingStyleFor(entry) {
+  return Object.assign({fontSize:20,color:"#263a32",background:"#ffffff",fontFamily:"Tajawal",lineHeight:"1.8",textAlign:"right"}, entry && entry.node.reading && entry.node.reading.style || {});
+}
+function applyReadingPreview() {
+  const editor = $("#readingTextEditor");
+  const preview = $("#readingPreview");
+  if (!editor || !preview) return;
+  const style = {
+    fontSize: ($("#readingGlobalSize").value || 20) + "px",
+    color: $("#readingGlobalColor").value,
+    background: $("#readingGlobalBg").value,
+    fontFamily: $("#readingGlobalFont").value,
+    lineHeight: $("#readingGlobalLine").value,
+    textAlign: $("#readingGlobalAlign").value
+  };
+  [editor, preview].forEach(el => {
+    el.style.fontSize = style.fontSize;
+    el.style.color = style.color;
+    el.style.backgroundColor = style.background;
+    el.style.fontFamily = style.fontFamily;
+    el.style.lineHeight = style.lineHeight;
+    el.style.textAlign = style.textAlign;
+  });
+  preview.innerHTML = editor.innerHTML.trim() || "ستظهر معاينة النص هنا بعد إدخال النص.";
+}
+function loadReadingEntry(id) {
+  activeReadingEntry = getReadingEntry(id);
+  const editor = $("#readingTextEditor");
+  if (!activeReadingEntry) {
+    editor.innerHTML = "";
+    ["readingGlobalSize","readingGlobalColor","readingGlobalBg","readingGlobalFont","readingGlobalLine","readingGlobalAlign"].forEach((id) => { const el=$("#"+id); if(el) el.disabled=true; });
+    applyReadingPreview();
+    return;
+  }
+  const style = readingStyleFor(activeReadingEntry);
+  editor.innerHTML = activeReadingEntry.node.reading && activeReadingEntry.node.reading.html || "";
+  $("#readingGlobalSize").value = parseInt(style.fontSize,10) || 20;
+  $("#readingGlobalColor").value = style.color || "#263a32";
+  $("#readingGlobalBg").value = style.background || "#ffffff";
+  $("#readingGlobalFont").value = style.fontFamily || "Tajawal";
+  $("#readingGlobalLine").value = style.lineHeight || "1.8";
+  $("#readingGlobalAlign").value = style.textAlign || "right";
+  ["readingGlobalSize","readingGlobalColor","readingGlobalBg","readingGlobalFont","readingGlobalLine","readingGlobalAlign"].forEach(id => $("#"+id).disabled=false);
+  applyReadingPreview();
+}
+function renderReadingManager() {
+  const select = $("#readingAudioSelect");
+  if (!select) return;
+  const previous = select.value;
+  const entries = collectReadingEntries();
+  select.innerHTML = '<option value="">اختر تسجيلاً صوتياً</option>' + entries.map(entry => '<option value="' + entry.id.replace(/"/g,"&quot;") + '">' + entry.label.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;") + (entry.node.reading && entry.node.reading.html ? " — له نص" : " — بلا نص") + '</option>').join("");
+  if (entries.some(entry => entry.id === previous)) select.value = previous;
+  if (select.value) loadReadingEntry(select.value);
+  else {
+    activeReadingEntry = null;
+    $("#readingTextEditor").innerHTML = "";
+    applyReadingPreview();
+  }
+}
+function sanitizeReadingHtml(html) {
+  const doc = new DOMParser().parseFromString("<div>" + html + "</div>", "text/html");
+  const allowed = new Set(["DIV","P","BR","STRONG","B","EM","I","U","SPAN","BLOCKQUOTE","H2","H3","UL","OL","LI"]);
+  const styleAllowed = new Set(["color","font-size","font-weight","font-style","text-decoration","text-align","background-color","font-family"]);
+  function clean(node) {
+    Array.from(node.childNodes).forEach(child => {
+      if (child.nodeType === 1) {
+        if (!allowed.has(child.tagName)) {
+          const fragment = doc.createDocumentFragment();
+          while (child.firstChild) fragment.appendChild(child.firstChild);
+          child.replaceWith(fragment);
+          return;
+        }
+        Array.from(child.attributes).forEach(attr => {
+          if (attr.name !== "style") child.removeAttribute(attr.name);
+        });
+        if (child.hasAttribute("style")) {
+          const safe = [];
+          child.style && Array.from(child.style).forEach(prop => {
+            if (styleAllowed.has(prop)) safe.push(prop + ":" + child.style.getPropertyValue(prop));
+          });
+          if (safe.length) child.setAttribute("style", safe.join(";"));
+          else child.removeAttribute("style");
+        }
+        clean(child);
+      } else if (child.nodeType !== 3) child.remove();
+    });
+  }
+  clean(doc.body);
+  return doc.body.firstElementChild ? doc.body.firstElementChild.innerHTML : "";
+}
+function saveActiveReading() {
+  if (!activeReadingEntry) { setStatus("اختر تسجيلاً صوتياً أولاً.", "err"); return false; }
+  const fresh = getReadingEntry(activeReadingEntry.id);
+  if (!fresh) { setStatus("تعذر العثور على التسجيل.", "err"); return false; }
+  const html = sanitizeReadingHtml($("#readingTextEditor").innerHTML);
+  if (!html.replace(/<[^>]*>/g,"").trim()) {
+    delete fresh.node.reading;
+  } else {
+    fresh.node.reading = {
+      html,
+      style: {
+        fontSize: ($("#readingGlobalSize").value || 20) + "px",
+        color: $("#readingGlobalColor").value,
+        background: $("#readingGlobalBg").value,
+        fontFamily: $("#readingGlobalFont").value,
+        lineHeight: $("#readingGlobalLine").value,
+        textAlign: $("#readingGlobalAlign").value
+      }
+    };
+  }
+  activeReadingEntry = fresh;
+  localStorage.setItem(LS_DATA, JSON.stringify(workingData));
+  renderDashboard();
+  renderReadingManager();
+  $("#readingAudioSelect").value = fresh.id;
+  loadReadingEntry(fresh.id);
+  setStatus("تم حفظ نص القراءة محلياً. استخدم «حفظ ونشر» لإظهاره للزوار.", "ok");
+  return true;
+}
+$("#readingAudioSelect").addEventListener("change", e => loadReadingEntry(e.target.value));
+["readingGlobalSize","readingGlobalColor","readingGlobalBg","readingGlobalFont","readingGlobalLine","readingGlobalAlign"].forEach(id => {
+  $("#"+id).addEventListener("input", applyReadingPreview);
+  $("#"+id).addEventListener("change", applyReadingPreview);
+});
+$("#readingTextEditor").addEventListener("input", applyReadingPreview);
+document.querySelectorAll("[data-reading-command]").forEach(button => {
+  button.addEventListener("click", () => {
+    $("#readingTextEditor").focus();
+    document.execCommand(button.dataset.readingCommand, false, null);
+    applyReadingPreview();
+  });
+});
+function wrapReadingSelection(styles) {
+  const editor = $("#readingTextEditor");
+  editor.focus();
+  const selection = window.getSelection();
+  if (!selection || selection.rangeCount === 0 || selection.isCollapsed) {
+    setStatus("حدد كلمة أو جملة أولاً لتطبيق التنسيق.", "err");
+    return;
+  }
+  const span = document.createElement("span");
+  Object.keys(styles).forEach(key => span.style[key] = styles[key]);
+  try { selection.getRangeAt(0).surroundContents(span); }
+  catch (e) {
+    const range = selection.getRangeAt(0);
+    span.appendChild(range.extractContents());
+    range.insertNode(span);
+  }
+  selection.removeAllRanges();
+  applyReadingPreview();
+}
+$("#applyReadingSize").addEventListener("click", () => wrapReadingSelection({fontSize:Math.max(10,Math.min(48,Number($("#readingSelectionSize").value)||20))+"px"}));
+$("#applyReadingColor").addEventListener("click", () => wrapReadingSelection({color:$("#readingSelectionColor").value}));
+$("#saveReadingText").addEventListener("click", saveActiveReading);
+$("#publishReadingText").addEventListener("click", () => { if (saveActiveReading()) $("#publishBtn").click(); });
+$("#resetReadingStyle").addEventListener("click", () => {
+  if (!activeReadingEntry) return;
+  $("#readingGlobalSize").value=20; $("#readingGlobalColor").value="#263a32"; $("#readingGlobalBg").value="#ffffff";
+  $("#readingGlobalFont").value="Tajawal"; $("#readingGlobalLine").value="1.8"; $("#readingGlobalAlign").value="right";
+  $("#readingTextEditor").innerHTML = $("#readingTextEditor").innerHTML.replace(/ style="[^"]*"/g,"");
+  applyReadingPreview();
+});
+$("#clearReadingText").addEventListener("click", () => {
+  if (!activeReadingEntry || !confirm("هل تريد مسح النص المكتوب لهذا التسجيل؟")) return;
+  $("#readingTextEditor").innerHTML="";
+  applyReadingPreview();
+});
 
 // التهيئة
 initTheme();
