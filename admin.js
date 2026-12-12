@@ -109,7 +109,7 @@ function setStatus(msg, type) {
 }
 
 // ==================== التنقل بين أقسام لوحة التحكم ====================
-const pageTitles = {dashboard:"الرئيسية",visual:"إدارة الأشهر والأقسام",reading:"إدارة القراءة",today:"التاريخ وأعمال اليوم",publish:"إعدادات النشر",json:"محرر البيانات",favorites:"المفضلة",help:"المساعدة"};
+const pageTitles = {dashboard:"الرئيسية",visual:"إدارة الأشهر والأقسام",today:"التاريخ وأعمال اليوم",publish:"إعدادات النشر",json:"محرر البيانات",favorites:"المفضلة",help:"المساعدة"};
 function closeSidebar(){ $("#adminSidebar").classList.remove("open"); $("#sidebarBackdrop").classList.remove("show"); }
 function showAdminTab(name){
   if (pageTitles[name]) history.replaceState({adminTab:name}, "", "#admin-" + name);
@@ -119,7 +119,6 @@ function showAdminTab(name){
   if(name==="json") $("#jsonEditor").value=JSON.stringify(workingData,null,2);
   if(name==="favorites") renderAdminFavorites();
   if(name==="today") renderTodaySettings();
-  if(name==="reading") renderReadingManager();
   closeSidebar();
 }
 document.querySelectorAll(".admin-nav-link").forEach(function(item){item.addEventListener("click",function(){showAdminTab(item.dataset.tab);});});
@@ -295,6 +294,7 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
       </div>
       <div class="hint">هذا العنصر ملف صوتي وليس مجلداً.</div>
       <input type="file" id="audioFileInput" accept="audio/*" hidden>
+      <div id="fileReadingEditorHost"></div>
       <div id="audioUploadProgress" hidden style="margin-top:10px;padding:10px;border-radius:10px;background:var(--surface,#f3f5f3)">
         <div id="audioUploadMessage" style="font-size:13px;margin-bottom:7px">جارٍ تجهيز الملف...</div>
         <div style="height:8px;background:var(--border,#ddd);border-radius:20px;overflow:hidden">
@@ -331,6 +331,10 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
     </div>
   `;
 
+  let fileReadingEditor = null;
+  if(entryKind==="file"){
+    fileReadingEditor=createInlineReadingEditor($("#fileReadingEditorHost"),sec.reading||null);
+  }
   let subItems = sec.items ? JSON.parse(JSON.stringify(sec.items)) : [];
   function renderSubItems(){
     const root=$("#subItemsList");
@@ -368,6 +372,10 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
         del.type="button";del.className="admin-icon-btn danger";del.title="حذف";del.innerHTML='<i class="fa-solid fa-trash"></i>';
         del.onclick=()=>{if(confirm("حذف هذا العنصر وكل ما بداخله؟")){nodes.splice(i,1);renderSubItems();}};
         row.append(up,down,del);card.append(kind,row);
+        if(!isFolder){
+          const readingHost=document.createElement("div");card.appendChild(readingHost);
+          const inlineReading=createInlineReadingEditor(readingHost,it.reading||null,value=>{if(value)it.reading=value;else delete it.reading;});
+        }
         if(isFolder){
           const actions=document.createElement("div");
           actions.style.cssText="display:flex;gap:6px;flex-wrap:wrap";
@@ -489,7 +497,7 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
     const file = entryKind === "file" ? $("#f_file").value.trim() : "";
     if (entryKind === "file" && !file) { alert("أدخل مسار الملف الصوتي أو ارفعه من الهاتف."); return false; }
     if (file) newSec.file = file;
-    if (entryKind === "file" && sec.reading) newSec.reading = JSON.parse(JSON.stringify(sec.reading));
+    if (entryKind === "file" && fileReadingEditor) { const reading=fileReadingEditor.getValue(); if(reading)newSec.reading=reading; }
     const hm = $("#f_hijriMonth").value;
     if (hm) newSec.hijriMonth = hm;
     const hd = $("#f_hijriDays").value.trim();
@@ -592,83 +600,7 @@ window.removeFav = (i) => {
 };
 
 
-// ==================== إدارة النصوص والقراءة ====================
-let activeReadingEntry = null;
-function collectReadingEntries() {
-  const entries = [];
-  function walk(nodes, monthKey, path, parents) {
-    (nodes || []).forEach((node, index) => {
-      const nextPath = path.concat(index);
-      const titlePath = parents.concat(node.title || "عمل بدون عنوان");
-      if (node.file) entries.push({ id: monthKey + "|" + nextPath.join("."), monthKey, path: nextPath, node, label: titlePath.join(" / ") });
-      if (Array.isArray(node.items)) walk(node.items, monthKey, nextPath, titlePath);
-    });
-  }
-  Object.keys(workingData || {}).forEach(monthKey => walk(workingData[monthKey].sections || [], monthKey, [], [workingData[monthKey].title || monthKey]));
-  return entries;
-}
-function getReadingEntry(id) {
-  return collectReadingEntries().find(entry => entry.id === id) || null;
-}
-function readingStyleFor(entry) {
-  return Object.assign({fontSize:20,color:"#263a32",background:"#ffffff",fontFamily:"Tajawal",lineHeight:"1.8",textAlign:"right"}, entry && entry.node.reading && entry.node.reading.style || {});
-}
-function applyReadingPreview() {
-  const editor = $("#readingTextEditor");
-  const preview = $("#readingPreview");
-  if (!editor || !preview) return;
-  const style = {
-    fontSize: ($("#readingGlobalSize").value || 20) + "px",
-    color: $("#readingGlobalColor").value,
-    background: $("#readingGlobalBg").value,
-    fontFamily: $("#readingGlobalFont").value,
-    lineHeight: $("#readingGlobalLine").value,
-    textAlign: $("#readingGlobalAlign").value
-  };
-  [editor, preview].forEach(el => {
-    el.style.fontSize = style.fontSize;
-    el.style.color = style.color;
-    el.style.backgroundColor = style.background;
-    el.style.fontFamily = style.fontFamily;
-    el.style.lineHeight = style.lineHeight;
-    el.style.textAlign = style.textAlign;
-  });
-  preview.innerHTML = editor.innerHTML.trim() || "ستظهر معاينة النص هنا بعد إدخال النص.";
-}
-function loadReadingEntry(id) {
-  activeReadingEntry = getReadingEntry(id);
-  const editor = $("#readingTextEditor");
-  if (!activeReadingEntry) {
-    editor.innerHTML = "";
-    ["readingGlobalSize","readingGlobalColor","readingGlobalBg","readingGlobalFont","readingGlobalLine","readingGlobalAlign"].forEach((id) => { const el=$("#"+id); if(el) el.disabled=true; });
-    applyReadingPreview();
-    return;
-  }
-  const style = readingStyleFor(activeReadingEntry);
-  editor.innerHTML = activeReadingEntry.node.reading && activeReadingEntry.node.reading.html || "";
-  $("#readingGlobalSize").value = parseInt(style.fontSize,10) || 20;
-  $("#readingGlobalColor").value = style.color || "#263a32";
-  $("#readingGlobalBg").value = style.background || "#ffffff";
-  $("#readingGlobalFont").value = style.fontFamily || "Tajawal";
-  $("#readingGlobalLine").value = style.lineHeight || "1.8";
-  $("#readingGlobalAlign").value = style.textAlign || "right";
-  ["readingGlobalSize","readingGlobalColor","readingGlobalBg","readingGlobalFont","readingGlobalLine","readingGlobalAlign"].forEach(id => $("#"+id).disabled=false);
-  applyReadingPreview();
-}
-function renderReadingManager() {
-  const select = $("#readingAudioSelect");
-  if (!select) return;
-  const previous = select.value;
-  const entries = collectReadingEntries();
-  select.innerHTML = '<option value="">اختر تسجيلاً صوتياً</option>' + entries.map(entry => '<option value="' + entry.id.replace(/"/g,"&quot;") + '">' + entry.label.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;") + (entry.node.reading && entry.node.reading.html ? " — له نص" : " — بلا نص") + '</option>').join("");
-  if (entries.some(entry => entry.id === previous)) select.value = previous;
-  if (select.value) loadReadingEntry(select.value);
-  else {
-    activeReadingEntry = null;
-    $("#readingTextEditor").innerHTML = "";
-    applyReadingPreview();
-  }
-}
+// ==================== أدوات محرر القراءة داخل كل ملف صوتي ====================
 function sanitizeReadingHtml(html) {
   const doc = new DOMParser().parseFromString("<div>" + html + "</div>", "text/html");
   const allowed = new Set(["DIV","P","BR","STRONG","B","EM","I","U","SPAN","BLOCKQUOTE","H2","H3","UL","OL","LI"]);
@@ -683,101 +615,94 @@ function sanitizeReadingHtml(html) {
           child.replaceWith(fragment);
           return;
         }
-        Array.from(child.attributes).forEach(attr => {
-          if (attr.name !== "style") child.removeAttribute(attr.name);
-        });
+        Array.from(child.attributes).forEach(attr => { if (attr.name !== "style") child.removeAttribute(attr.name); });
         if (child.hasAttribute("style")) {
-          const safe = [];
-          child.style && Array.from(child.style).forEach(prop => {
-            if (styleAllowed.has(prop)) safe.push(prop + ":" + child.style.getPropertyValue(prop));
-          });
-          if (safe.length) child.setAttribute("style", safe.join(";"));
-          else child.removeAttribute("style");
+          const safe=[];
+          Array.from(child.style).forEach(prop=>{if(styleAllowed.has(prop))safe.push(prop+":"+child.style.getPropertyValue(prop));});
+          if(safe.length)child.setAttribute("style",safe.join(";"));else child.removeAttribute("style");
         }
         clean(child);
-      } else if (child.nodeType !== 3) child.remove();
+      } else if(child.nodeType!==3) child.remove();
     });
   }
   clean(doc.body);
   return doc.body.firstElementChild ? doc.body.firstElementChild.innerHTML : "";
 }
-function saveActiveReading() {
-  if (!activeReadingEntry) { setStatus("اختر تسجيلاً صوتياً أولاً.", "err"); return false; }
-  const fresh = getReadingEntry(activeReadingEntry.id);
-  if (!fresh) { setStatus("تعذر العثور على التسجيل.", "err"); return false; }
-  const html = sanitizeReadingHtml($("#readingTextEditor").innerHTML);
-  if (!html.replace(/<[^>]*>/g,"").trim()) {
-    delete fresh.node.reading;
-  } else {
-    fresh.node.reading = {
-      html,
-      style: {
-        fontSize: ($("#readingGlobalSize").value || 20) + "px",
-        color: $("#readingGlobalColor").value,
-        background: $("#readingGlobalBg").value,
-        fontFamily: $("#readingGlobalFont").value,
-        lineHeight: $("#readingGlobalLine").value,
-        textAlign: $("#readingGlobalAlign").value
-      }
-    };
+function createInlineReadingEditor(host, initialReading, onChange) {
+  const saved = initialReading || {};
+  const style = Object.assign({fontSize:20,color:"#263a32",background:"#ffffff",fontFamily:"Tajawal",lineHeight:"1.8",textAlign:"right"},saved.style||{});
+  const wrap=document.createElement("div");wrap.className="inline-reading-editor";
+  wrap.innerHTML=`
+    <details class="inline-reading-details">
+      <summary><i class="fa-solid fa-book-open"></i> النص المكتوب وإعدادات القراءة <span class="inline-reading-state">${saved.html?"يوجد نص محفوظ":"لا يوجد نص بعد"}</span></summary>
+      <div class="inline-reading-body">
+        <div class="inline-reading-toolbar">
+          <button type="button" data-cmd="bold" title="عريض"><i class="fa-solid fa-bold"></i></button>
+          <button type="button" data-cmd="italic" title="مائل"><i class="fa-solid fa-italic"></i></button>
+          <button type="button" data-cmd="underline" title="تحته خط"><i class="fa-solid fa-underline"></i></button>
+          <label>حجم المحدد <input type="number" min="10" max="48" value="20" data-selection-size></label>
+          <button type="button" data-apply-size>تطبيق</button>
+          <label>لون المحدد <input type="color" value="#176b45" data-selection-color></label>
+          <button type="button" data-apply-color>تطبيق</button>
+        </div>
+        <div class="inline-reading-global">
+          <strong>تنسيق النص الكامل</strong>
+          <label>الحجم <input type="number" min="14" max="36" value="${parseInt(style.fontSize,10)||20}" data-global-size></label>
+          <label>اللون <input type="color" value="${style.color}" data-global-color></label>
+          <label>الخلفية <input type="color" value="${style.background}" data-global-bg></label>
+          <label>الخط <select data-global-font><option value="Tajawal">Tajawal</option><option value="serif">نسخي</option><option value="sans-serif">واضح</option></select></label>
+          <label>تباعد الأسطر <select data-global-line><option value="1.5">ضيق</option><option value="1.8">متوسط</option><option value="2.1">واسع</option><option value="2.4">واسع جداً</option></select></label>
+          <label>المحاذاة <select data-global-align><option value="right">يمين</option><option value="center">وسط</option><option value="justify">ضبط</option></select></label>
+        </div>
+        <div class="inline-reading-editor-area" contenteditable="true" dir="rtl" data-placeholder="أدخل النص المكتوب لهذا الملف الصوتي هنا..."></div>
+        <div class="inline-reading-preview-label">معاينة النص</div>
+        <div class="inline-reading-preview" dir="rtl">ستظهر المعاينة هنا.</div>
+        <div class="inline-reading-actions"><button type="button" data-reset-style>إعادة التنسيق الافتراضي</button><button type="button" data-clear-text>مسح النص</button></div>
+      </div>
+    </details>`;
+  host.appendChild(wrap);
+  const q=(sel)=>wrap.querySelector(sel), editor=q(".inline-reading-editor-area"), preview=q(".inline-reading-preview");
+  editor.innerHTML=saved.html||"";
+  q("[data-global-font]").value=style.fontFamily;
+  q("[data-global-line]").value=style.lineHeight;
+  q("[data-global-align]").value=style.textAlign;
+  function globalStyle(){
+    return {fontSize:(q("[data-global-size]").value||20)+"px",color:q("[data-global-color]").value,background:q("[data-global-bg]").value,fontFamily:q("[data-global-font]").value,lineHeight:q("[data-global-line]").value,textAlign:q("[data-global-align]").value};
   }
-  activeReadingEntry = fresh;
-  localStorage.setItem(LS_DATA, JSON.stringify(workingData));
-  renderDashboard();
-  renderReadingManager();
-  $("#readingAudioSelect").value = fresh.id;
-  loadReadingEntry(fresh.id);
-  setStatus("تم حفظ نص القراءة محلياً. استخدم «حفظ ونشر» لإظهاره للزوار.", "ok");
-  return true;
-}
-$("#readingAudioSelect").addEventListener("change", e => loadReadingEntry(e.target.value));
-["readingGlobalSize","readingGlobalColor","readingGlobalBg","readingGlobalFont","readingGlobalLine","readingGlobalAlign"].forEach(id => {
-  $("#"+id).addEventListener("input", applyReadingPreview);
-  $("#"+id).addEventListener("change", applyReadingPreview);
-});
-$("#readingTextEditor").addEventListener("input", applyReadingPreview);
-document.querySelectorAll("[data-reading-command]").forEach(button => {
-  button.addEventListener("click", () => {
-    $("#readingTextEditor").focus();
-    document.execCommand(button.dataset.readingCommand, false, null);
-    applyReadingPreview();
+  function update(){
+    const st=globalStyle();
+    [editor,preview].forEach(el=>{el.style.fontSize=st.fontSize;el.style.color=st.color;el.style.backgroundColor=st.background;el.style.fontFamily=st.fontFamily;el.style.lineHeight=st.lineHeight;el.style.textAlign=st.textAlign;});
+    preview.innerHTML=editor.innerHTML.trim()||"ستظهر المعاينة هنا.";
+    q(".inline-reading-state").textContent=editor.innerText.trim()?"تم إدخال نص":"لا يوجد نص بعد";
+    if(onChange)onChange(getValue());
+  }
+  function getValue(){
+    const html=sanitizeReadingHtml(editor.innerHTML);
+    return html.replace(/<[^>]*>/g,"").trim()?{html,style:globalStyle()}:null;
+  }
+  wrap.querySelectorAll("[data-cmd]").forEach(btn=>btn.addEventListener("click",()=>{editor.focus();document.execCommand(btn.dataset.cmd,false,null);update();}));
+  function selectedStyle(styles){
+    editor.focus();const sel=window.getSelection();
+    if(!sel||!sel.rangeCount||sel.isCollapsed){setStatus("حدد كلمة أو جملة أولاً لتطبيق التنسيق.","err");return;}
+    const span=document.createElement("span");Object.assign(span.style,styles);
+    const range=sel.getRangeAt(0);
+    try{range.surroundContents(span);}catch(e){span.appendChild(range.extractContents());range.insertNode(span);}
+    sel.removeAllRanges();update();
+  }
+  q("[data-apply-size]").addEventListener("click",()=>selectedStyle({fontSize:Math.max(10,Math.min(48,Number(q("[data-selection-size]").value)||20))+"px"}));
+  q("[data-apply-color]").addEventListener("click",()=>selectedStyle({color:q("[data-selection-color]").value}));
+  ["[data-global-size]","[data-global-color]","[data-global-bg]","[data-global-font]","[data-global-line]","[data-global-align]"].forEach(sel=>{q(sel).addEventListener("input",update);q(sel).addEventListener("change",update);});
+  editor.addEventListener("input",update);
+  q("[data-reset-style]").addEventListener("click",()=>{
+    q("[data-global-size]").value=20;q("[data-global-color]").value="#263a32";q("[data-global-bg]").value="#ffffff";
+    q("[data-global-font]").value="Tajawal";q("[data-global-line]").value="1.8";q("[data-global-align]").value="right";
+    editor.querySelectorAll("[style]").forEach(el=>el.removeAttribute("style"));update();
   });
-});
-function wrapReadingSelection(styles) {
-  const editor = $("#readingTextEditor");
-  editor.focus();
-  const selection = window.getSelection();
-  if (!selection || selection.rangeCount === 0 || selection.isCollapsed) {
-    setStatus("حدد كلمة أو جملة أولاً لتطبيق التنسيق.", "err");
-    return;
-  }
-  const span = document.createElement("span");
-  Object.keys(styles).forEach(key => span.style[key] = styles[key]);
-  try { selection.getRangeAt(0).surroundContents(span); }
-  catch (e) {
-    const range = selection.getRangeAt(0);
-    span.appendChild(range.extractContents());
-    range.insertNode(span);
-  }
-  selection.removeAllRanges();
-  applyReadingPreview();
+  q("[data-clear-text]").addEventListener("click",()=>{if(confirm("مسح النص المكتوب لهذا الملف؟")){editor.innerHTML="";update();}});
+  update();
+  return {getValue};
 }
-$("#applyReadingSize").addEventListener("click", () => wrapReadingSelection({fontSize:Math.max(10,Math.min(48,Number($("#readingSelectionSize").value)||20))+"px"}));
-$("#applyReadingColor").addEventListener("click", () => wrapReadingSelection({color:$("#readingSelectionColor").value}));
-$("#saveReadingText").addEventListener("click", saveActiveReading);
-$("#publishReadingText").addEventListener("click", () => { if (saveActiveReading()) $("#publishBtn").click(); });
-$("#resetReadingStyle").addEventListener("click", () => {
-  if (!activeReadingEntry) return;
-  $("#readingGlobalSize").value=20; $("#readingGlobalColor").value="#263a32"; $("#readingGlobalBg").value="#ffffff";
-  $("#readingGlobalFont").value="Tajawal"; $("#readingGlobalLine").value="1.8"; $("#readingGlobalAlign").value="right";
-  $("#readingTextEditor").innerHTML = $("#readingTextEditor").innerHTML.replace(/ style="[^"]*"/g,"");
-  applyReadingPreview();
-});
-$("#clearReadingText").addEventListener("click", () => {
-  if (!activeReadingEntry || !confirm("هل تريد مسح النص المكتوب لهذا التسجيل؟")) return;
-  $("#readingTextEditor").innerHTML="";
-  applyReadingPreview();
-});
+
 
 // التهيئة
 initTheme();
