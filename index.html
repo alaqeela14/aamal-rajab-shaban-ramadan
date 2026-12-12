@@ -881,9 +881,11 @@
       height: 30px !important;
       min-height: 30px !important;
     }
-    /* رفع اسم الموقع والسطرين التاليين بمقدار 5 بكسل */
+    /* رفع اسم الموقع والسطر الذي تحته 9 بكسل، والسطر الثالث 5 بكسل */
     .header-content h1,
-    .header-content .subtitle,
+    .header-content .subtitle {
+      transform: translateY(-9px) !important;
+    }
     .header-content .book-source {
       transform: translateY(-5px) !important;
     }
