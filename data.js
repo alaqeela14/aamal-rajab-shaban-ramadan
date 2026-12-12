@@ -456,7 +456,7 @@ const DATA = {
     "locked": true
   },
   "ramadan": {
-    "title": "شهر رمضان المبارك",
+    "title": "شهر رمضان",
     "sections": [
       {
         "title": "فضل شهر رمضان",
