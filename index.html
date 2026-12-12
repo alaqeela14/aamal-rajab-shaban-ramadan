@@ -533,6 +533,18 @@
     .p-btn:hover { color: var(--accent); }
     .p-btn:disabled { opacity: 0.3; }
 
+    .reading-player-btn{display:inline-flex;align-items:center;gap:7px;font-size:15px;padding:7px 12px;border:1px solid rgba(255,255,255,.25);border-radius:9px}
+    .reading-player-btn[hidden]{display:none}
+    .reading-modal{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.68);display:flex;align-items:center;justify-content:center;padding:14px}
+    .reading-modal[hidden]{display:none}
+    .reading-modal-card{width:min(760px,100%);max-height:88vh;overflow:auto;background:var(--bg-card);color:var(--text-main);border-radius:16px;padding:18px;box-shadow:0 18px 55px #0005}
+    .reading-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border)}
+    .reading-modal-head h2{font-size:19px}
+    .reading-modal-head button{border:0;background:var(--bg-sub);color:var(--text-main);border-radius:9px;width:38px;height:38px;font-size:18px}
+    .reading-content{padding:8px 4px;white-space:normal;overflow-wrap:anywhere}
+    .reading-content p{margin:0 0 1em}
+    .reading-content img,.reading-content iframe{display:none}
+    body.reading-open{overflow:hidden}
     .speed-control { display: flex; align-items: center; gap: 6px; color: #ccc; font-size: 14px; }
     .speed-control select {
       background: rgba(255,255,255,0.1); color: #fff;
@@ -1015,6 +1027,13 @@
         </select>
       </div>
       <button id="downloadBtn" class="p-btn"><i class="fa-solid fa-download"></i></button>
+      <button type="button" id="readingBtn" class="p-btn reading-player-btn" hidden><i class="fa-solid fa-book-open"></i><span>القراءة</span></button>
+    </div>
+  </div>
+  <div id="readingModal" class="reading-modal" hidden>
+    <div class="reading-modal-card" role="dialog" aria-modal="true" aria-labelledby="readingModalTitle">
+      <div class="reading-modal-head"><h2 id="readingModalTitle">القراءة</h2><button type="button" id="readingClose" aria-label="إغلاق القراءة"><i class="fa-solid fa-xmark"></i></button></div>
+      <article id="readingContent" class="reading-content" dir="rtl"></article>
     </div>
   </div>
 
@@ -1044,6 +1063,9 @@
     const prevBtn = $("#prevBtn");
     const nextBtn = $("#nextBtn");
     const downloadBtn = $("#downloadBtn");
+    const readingBtn = $("#readingBtn");
+    const readingModal = $("#readingModal");
+    const readingContent = $("#readingContent");
     const playerFavBtn = $("#playerFavBtn");
     const playerClose = $("#playerClose");
     const speedSelect = $("#speedSelect");
@@ -1556,6 +1578,21 @@
       document.body.classList.add("player-active");
       playerTitle.textContent = getPlaybackTitle(item);
       playerSub.textContent = item.parent || "";
+      const reading = item.reading && typeof item.reading.html === "string" ? item.reading : null;
+      readingBtn.hidden = !reading || !reading.html.trim();
+      readingBtn.dataset.available = readingBtn.hidden ? "false" : "true";
+      if (reading) {
+        const style = Object.assign({fontSize:"20px",color:"#263a32",background:"#ffffff",fontFamily:"Tajawal",lineHeight:"1.8",textAlign:"right"}, reading.style || {});
+        readingContent.innerHTML = sanitizePublishedReadingHtml(reading.html);
+        readingContent.style.fontSize = style.fontSize;
+        readingContent.style.color = style.color;
+        readingContent.style.backgroundColor = style.background;
+        readingContent.style.fontFamily = style.fontFamily;
+        readingContent.style.lineHeight = style.lineHeight;
+        readingContent.style.textAlign = style.textAlign;
+      } else {
+        readingContent.innerHTML = "";
+      }
 
       const savedTime = getPosition(item.key);
       if (savedTime > 5) {
@@ -1587,6 +1624,45 @@
       try { localStorage.setItem(LS.lastPlayed, JSON.stringify({ key: item.key, month: item.month || currentMonth })); } catch {}
       markPlaying();
     }
+
+
+    function sanitizePublishedReadingHtml(html) {
+      const doc = new DOMParser().parseFromString("<div>" + html + "</div>", "text/html");
+      const allowed = new Set(["DIV","P","BR","STRONG","B","EM","I","U","SPAN","BLOCKQUOTE","H2","H3","UL","OL","LI"]);
+      const styleAllowed = new Set(["color","font-size","font-weight","font-style","text-decoration","text-align","background-color","font-family"]);
+      function clean(node) {
+        Array.from(node.childNodes).forEach(child => {
+          if (child.nodeType === 1) {
+            if (!allowed.has(child.tagName)) {
+              const fragment = doc.createDocumentFragment();
+              while (child.firstChild) fragment.appendChild(child.firstChild);
+              child.replaceWith(fragment);
+              return;
+            }
+            Array.from(child.attributes).forEach(attr => { if (attr.name !== "style") child.removeAttribute(attr.name); });
+            if (child.hasAttribute("style")) {
+              const safe=[];
+              Array.from(child.style).forEach(prop=>{if(styleAllowed.has(prop))safe.push(prop+":"+child.style.getPropertyValue(prop));});
+              if(safe.length)child.setAttribute("style",safe.join(";"));else child.removeAttribute("style");
+            }
+            clean(child);
+          } else if(child.nodeType!==3) child.remove();
+        });
+      }
+      clean(doc.body);
+      return doc.body.firstElementChild ? doc.body.firstElementChild.innerHTML : "";
+    }
+    readingBtn.addEventListener("click", () => {
+      if (readingBtn.hidden || !currentPlayingItem || !currentPlayingItem.reading) return;
+      readingModal.hidden = false;
+      document.body.classList.add("reading-open");
+    });
+    function closeReadingModal() {
+      readingModal.hidden = true;
+      document.body.classList.remove("reading-open");
+    }
+    $("#readingClose").addEventListener("click", closeReadingModal);
+    readingModal.addEventListener("click", event => { if(event.target===readingModal) closeReadingModal(); });
 
     function playNext() { if (currentIndex < currentPlaylist.length - 1) playItem(currentPlaylist[currentIndex + 1]); }
     function playPrev() { if (currentIndex > 0) playItem(currentPlaylist[currentIndex - 1]); }
@@ -1775,6 +1851,8 @@
       currentKey = null;
       currentFile = null;
       currentPlayingItem = null;
+      readingBtn.hidden = true;
+      closeReadingModal();
       markFavorites();
       markPlaying();
     });
