@@ -909,6 +909,7 @@
   <aside id="sideDrawer" class="side-drawer" aria-hidden="true">
     <div class="drawer-head"><strong>أعمال الأشهر الثلاثة</strong><button id="drawerClose" class="drawer-close" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button></div>
     <button class="drawer-item" id="drawerHome"><i class="fa-solid fa-house"></i> الرئيسية</button>
+    <button class="drawer-item" id="drawerAllContent"><i class="fa-solid fa-list"></i> جميع المحتوى</button>
     <button class="drawer-item" id="drawerFavorites"><i class="fa-regular fa-heart"></i> المفضلة</button>
     <div class="drawer-divider"></div>
     <button class="drawer-item" id="drawerSettings"><i class="fa-solid fa-sliders"></i> الإعدادات</button>
@@ -1208,6 +1209,7 @@
           renderMonth(state.month);
         }
       }
+      else if(state.view==="all-content"){monthView.hidden=false;currentMonth=null;monthTitle.textContent="جميع المحتوى";searchEl.value="";$("#monthView .search-wrapper").hidden=true;renderAllContent();}
       else if(state.view==="favorites"){favoritesView.hidden=false;renderFavorites();}
       else{homeView.hidden=false;currentMonth=null;searchEl.value="";renderToday();}
       closeDrawer();
@@ -1221,6 +1223,7 @@
     function showHome(){navigate({view:"home"});}
     function showMonth(monthKey){navigate({view:"month",month:monthKey});}
     function showFavorites(){navigate({view:"favorites"});}
+    function showAllContent(){navigate({view:"all-content"});}
     document.querySelectorAll(".month-card").forEach(card=>card.addEventListener("click",()=>showMonth(card.dataset.month)));
     favHeaderBtn.addEventListener("click",showFavorites);
     window.addEventListener("popstate",event=>{
@@ -1237,6 +1240,7 @@
     $("#drawerClose").addEventListener("click",closeDrawer);
     $("#drawerOverlay").addEventListener("click",closeDrawer);
     $("#drawerHome").addEventListener("click",()=>{closeDrawer();showHome();});
+    $("#drawerAllContent").addEventListener("click",()=>{closeDrawer();showAllContent();});
     $("#drawerFavorites").addEventListener("click",()=>{closeDrawer();showFavorites();});
     $("#drawerSettings").addEventListener("click",()=>{$("#settingsPanel").hidden=!$("#settingsPanel").hidden;});
     $("#drawerTheme").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
@@ -1625,6 +1629,72 @@
       markPlaying();markFavorites();
     }
 
+    // عرض جميع محتويات الأشهر بالترتيب نفسه الظاهر في الصفحة الرئيسية.
+    function renderAllContent() {
+      contentEl.innerHTML = "";
+      currentPlaylist = [];
+      Object.keys(DATA).forEach(monthKey => {
+        if (DATA[monthKey].locked === true) return;
+        currentPlaylist.push(...flatPlayables(DATA[monthKey].sections || [], monthKey));
+      });
+      currentIndex = currentPlaylist.findIndex(item => item.key === currentKey);
+      const itemByKey = new Map(currentPlaylist.map(item => [item.key, item]));
+      Object.keys(DATA).forEach(monthKey => {
+        const month = DATA[monthKey];
+        if (month.locked === true) return;
+        const heading = document.createElement("h3");
+        heading.className = "section-heading all-content-month-title";
+        heading.textContent = month.title || monthKey;
+        contentEl.appendChild(heading);
+        function draw(nodes, container, path, depth) {
+          (nodes || []).forEach((node, i) => {
+            const key = path + "-" + i;
+            const hasChildren = node.items && node.items.length > 0;
+            if (!node.file && !hasChildren) return;
+            const el = document.createElement("div");
+            el.className = "section" + (depth ? " nested-section" : "");
+            if (depth) el.style.marginRight = Math.min(depth * 12, 36) + "px";
+            const header = document.createElement("div");
+            header.className = "section-header" + (hasChildren ? "" : " no-items");
+            const title = document.createElement("span");
+            title.className = "section-title" + (node.subtitle ? " has-subtitle" : "");
+            const mainTitle = document.createElement("span");
+            mainTitle.className = "section-main-title";
+            mainTitle.textContent = getShortTitle({...node, month: monthKey}) || "قسم جديد";
+            title.appendChild(mainTitle);
+            if (node.subtitle) {
+              const subtitle = document.createElement("span");
+              subtitle.className = "section-subtitle";
+              subtitle.textContent = node.subtitle;
+              title.appendChild(subtitle);
+            }
+            header.appendChild(title);
+            if (hasChildren) {
+              const toggle = document.createElement("span");
+              toggle.className = "section-toggle";
+              toggle.innerHTML = '<i class="fa-solid fa-chevron-down"></i>';
+              header.appendChild(toggle);
+              header.addEventListener("click", () => el.classList.toggle("open"));
+            } else {
+              const item = itemByKey.get(key);
+              if (item) header.append(buildDownloadBtn(item), buildCopyLinkBtn(item), makePlayBtn(item));
+            }
+            el.appendChild(header);
+            if (hasChildren) {
+              const body = document.createElement("div");
+              body.className = "section-body";
+              draw(node.items, body, key, depth + 1);
+              el.appendChild(body);
+            }
+            container.appendChild(el);
+          });
+        }
+        draw(month.sections, contentEl, monthKey, 0);
+      });
+      markPlaying();
+      markFavorites();
+    }
+
     // البحث
     function renderSearch(query) {
       if(!currentMonth)return;
@@ -1804,6 +1874,7 @@
         if (DATA[month]) return { view: "month", month };
       }
       if (hash === "favorites") return { view: "favorites" };
+      if (hash === "all-content") return { view: "all-content" };
       return { view: "home" };
     }
     renderRoute(routeFromCurrentHash());
