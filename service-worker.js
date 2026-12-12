@@ -1,4 +1,4 @@
-const SHELL_CACHE = "aamal-shell-v33";
+const SHELL_CACHE = "aamal-shell-v34";
 const AUDIO_CACHE = "aamal-audio-v1";
 const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg", "./data.js"];
 
