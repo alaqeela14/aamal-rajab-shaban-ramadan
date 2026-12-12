@@ -1644,6 +1644,13 @@
       Object.keys(DATA).forEach(monthKey => {
         const month = DATA[monthKey];
         if (month.locked === true) return;
+        function annotateTree(nodes) {
+          return (nodes || []).map((node, index) => ({
+            ...node,
+            __sourceIndex: index,
+            items: annotateTree(node.items || [])
+          }));
+        }
         function filterTree(nodes) {
           return (nodes || []).map(node => {
             const ownMatch = !q || ((node.title || "") + " " + (node.subtitle || "")).toLocaleLowerCase().includes(q);
@@ -1653,7 +1660,7 @@
             return { ...node, items: matchingItems };
           }).filter(Boolean);
         }
-        const visibleSections = filterTree(month.sections || []);
+        const visibleSections = filterTree(annotateTree(month.sections || []));
         if (!visibleSections.length) return;
         const heading = document.createElement("h3");
         heading.className = "section-heading all-content-month-title";
@@ -1661,7 +1668,7 @@
         contentEl.appendChild(heading);
         function draw(nodes, container, path, depth) {
           (nodes || []).forEach((node, i) => {
-            const key = path + "-" + i;
+            const key = path + "-" + (node.__sourceIndex ?? i);
             const hasChildren = node.items && node.items.length > 0;
             if (!node.file && !hasChildren) return;
             const el = document.createElement("div");
