@@ -1582,6 +1582,7 @@
       readingBtn.hidden = !reading || !reading.html.trim();
       readingBtn.dataset.available = readingBtn.hidden ? "false" : "true";
       if (reading) {
+        $("#readingModalTitle").textContent = getPlaybackTitle(item);
         const style = Object.assign({fontSize:"20px",color:"#263a32",background:"#ffffff",fontFamily:"Tajawal",lineHeight:"1.8",textAlign:"right"}, reading.style || {});
         readingContent.innerHTML = sanitizePublishedReadingHtml(reading.html);
         readingContent.style.fontSize = style.fontSize;
@@ -1592,6 +1593,7 @@
         readingContent.style.textAlign = style.textAlign;
       } else {
         readingContent.innerHTML = "";
+        closeReadingModal();
       }
 
       const savedTime = getPosition(item.key);
@@ -1634,6 +1636,7 @@
         Array.from(node.childNodes).forEach(child => {
           if (child.nodeType === 1) {
             if (!allowed.has(child.tagName)) {
+              clean(child);
               const fragment = doc.createDocumentFragment();
               while (child.firstChild) fragment.appendChild(child.firstChild);
               child.replaceWith(fragment);
