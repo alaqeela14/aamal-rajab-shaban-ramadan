@@ -842,6 +842,33 @@
       .home-search button#globalSearchBtn { padding: 0 8px !important; font-size: 11px !important; }
       .section-heading { font-size: 11px !important; margin: 11px 0 10px !important; }
     }
+
+    /* تثبيت مواضع عناصر الترويسة بعد جميع قواعد التنسيق السابقة */
+    @media (max-width: 480px) {
+      .main-header { position: relative !important; }
+      .header-top { position: static !important; }
+      .menu-wrap {
+        position: absolute !important;
+        right: 8px !important; left: auto !important;
+        top: auto !important; bottom: 6px !important;
+        z-index: 50 !important;
+      }
+      .menu-wrap .icon-btn {
+        width: 32px !important; height: 32px !important;
+      }
+      .header-actions {
+        position: absolute !important;
+        left: 4px !important; right: auto !important;
+        top: 4px !important;
+        z-index: 50 !important;
+      }
+      .home-search input,
+      .home-search button#globalSearchBtn {
+        box-sizing: border-box !important;
+        height: 25px !important; min-height: 25px !important;
+      }
+    }
+
   </style>
 </head>
 <body>
