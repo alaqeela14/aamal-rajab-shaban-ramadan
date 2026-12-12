@@ -1441,11 +1441,14 @@
       });
     }
 
-    // إظهار اسم الشهر في المشغل واسم التنزيل، مع إبقائه محذوفاً من عناوين القائمة المختصرة.
+    // إظهار اسم الشهر بعد العنوان بشرطة، مع إبقائه محذوفاً من عناوين القائمة المختصرة.
     function getMonthPhrase(monthKey) {
       const monthTitle = DATA[monthKey]?.title || "";
-      const monthName = monthTitle.replace(/^شهر\s+/, "").replace(/\s+المبارك$/, "").trim();
-      return monthName ? "من شهر " + monthName : "";
+      return monthTitle
+        .replace(/^أعمال\s+شهر\s+/, "")
+        .replace(/^شهر\s+/, "")
+        .replace(/\s+المبارك$/, "")
+        .trim();
     }
     function getShortTitle(item) {
       const title = String(item?.title || "").trim();
@@ -1459,12 +1462,12 @@
       return title;
     }
     function getPlaybackTitle(item) {
-      return [getShortTitle(item), getMonthPhrase(item?.month || currentMonth)].filter(Boolean).join(" ");
+      return [getShortTitle(item), getMonthPhrase(item?.month || currentMonth)].filter(Boolean).join(" - ");
     }
     function getDownloadFilename(item) {
       const original = String(item?.file || "").split(/[?#]/)[0].split("/").pop() || "audio.mp3";
       const extension = /\.[a-z0-9]{2,5}$/i.test(original) ? original.slice(original.lastIndexOf(".")) : ".mp3";
-      const base = [getShortTitle(item), getMonthPhrase(item?.month || currentMonth)].filter(Boolean).join(" ");
+      const base = [getShortTitle(item), getMonthPhrase(item?.month || currentMonth)].filter(Boolean).join(" - ");
       return (base || "مقطع صوتي").replace(/[\\/:*?"<>|]/g, "-") + extension;
     }
 
