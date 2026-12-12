@@ -7,7 +7,7 @@ const SITE_SETTINGS = {
 
 const DATA = {
   "rajab": {
-    "title": "شهر رجب",
+    "title": "أعمال شهر رجب",
     "sections": [
       {
         "title": "فضـل شهر رجب وصومه",
@@ -337,7 +337,7 @@ const DATA = {
     "locked": false
   },
   "shaban": {
-    "title": "شهر شعبان",
+    "title": "أعمال شهر شعبان",
     "sections": [
       {
         "title": "فضل صوم شعبان",
@@ -456,7 +456,7 @@ const DATA = {
     "locked": true
   },
   "ramadan": {
-    "title": "شهر رمضان",
+    "title": "أعمال شهر رمضان",
     "sections": [
       {
         "title": "فضل شهر رمضان",
