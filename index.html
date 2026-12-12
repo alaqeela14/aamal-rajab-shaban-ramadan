@@ -1200,6 +1200,7 @@
         currentMonth=state.month;
         monthTitle.textContent=DATA[state.month].title;
         searchEl.value="";
+        searchEl.placeholder="ابحث داخل هذا الشهر...";
         const searchWrapper = $("#monthView .search-wrapper");
         if (DATA[state.month].locked === true) {
           searchWrapper.hidden = true;
@@ -1209,7 +1210,7 @@
           renderMonth(state.month);
         }
       }
-      else if(state.view==="all-content"){monthView.hidden=false;currentMonth=null;monthTitle.textContent="جميع المحتوى";searchEl.value="";$("#monthView .search-wrapper").hidden=true;renderAllContent();}
+      else if(state.view==="all-content"){monthView.hidden=false;currentMonth=null;monthTitle.textContent="جميع المحتوى";searchEl.value="";searchEl.placeholder="ابحث داخل جميع المحتوى...";$("#monthView .search-wrapper").hidden=false;renderAllContent("");}
       else if(state.view==="favorites"){favoritesView.hidden=false;renderFavorites();}
       else{homeView.hidden=false;currentMonth=null;searchEl.value="";renderToday();}
       closeDrawer();
@@ -1630,7 +1631,8 @@
     }
 
     // عرض جميع محتويات الأشهر بالترتيب نفسه الظاهر في الصفحة الرئيسية.
-    function renderAllContent() {
+    function renderAllContent(query = "") {
+      const q = (query || "").trim().toLocaleLowerCase();
       contentEl.innerHTML = "";
       currentPlaylist = [];
       Object.keys(DATA).forEach(monthKey => {
@@ -1642,6 +1644,17 @@
       Object.keys(DATA).forEach(monthKey => {
         const month = DATA[monthKey];
         if (month.locked === true) return;
+        function filterTree(nodes) {
+          return (nodes || []).map(node => {
+            const ownMatch = !q || ((node.title || "") + " " + (node.subtitle || "")).toLocaleLowerCase().includes(q);
+            if (ownMatch) return node;
+            const matchingItems = filterTree(node.items || []);
+            if (!matchingItems.length) return null;
+            return { ...node, items: matchingItems };
+          }).filter(Boolean);
+        }
+        const visibleSections = filterTree(month.sections || []);
+        if (!visibleSections.length) return;
         const heading = document.createElement("h3");
         heading.className = "section-heading all-content-month-title";
         heading.textContent = month.title || monthKey;
@@ -1689,8 +1702,11 @@
             container.appendChild(el);
           });
         }
-        draw(month.sections, contentEl, monthKey, 0);
+        draw(visibleSections, contentEl, monthKey, 0);
       });
+      if (q && !contentEl.children.length) {
+        contentEl.innerHTML = '<div class="section"><div class="section-header no-items"><span class="section-title">لا توجد نتائج مطابقة</span></div></div>';
+      }
       markPlaying();
       markFavorites();
     }
@@ -1721,7 +1737,10 @@
       if(!found)contentEl.innerHTML='<div class="section"><div class="section-header no-items"><span class="section-title">لا توجد نتائج</span></div></div>';
       markPlaying();markFavorites();
     }
-    searchEl.addEventListener("input", (e) => renderSearch(e.target.value));
+    searchEl.addEventListener("input", (e) => {
+      if (currentMonth) renderSearch(e.target.value);
+      else if (location.hash === "#all-content") renderAllContent(e.target.value);
+    });
 
     // أحداث المشغل
     playerClose.addEventListener("click", () => {
