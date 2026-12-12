@@ -21,7 +21,6 @@
       <nav class="sidebar-nav">
         <button class="admin-nav-link active" data-tab="dashboard"><i class="fa-solid fa-gauge-high"></i><span>الرئيسية</span></button>
         <button class="admin-nav-link" data-tab="visual"><i class="fa-solid fa-layer-group"></i><span>إدارة الأشهر والأقسام</span></button>
-        <button class="admin-nav-link" data-tab="reading"><i class="fa-solid fa-book-open"></i><span>إدارة القراءة</span></button>
         <button class="admin-nav-link" data-tab="today"><i class="fa-solid fa-calendar-day"></i><span>التاريخ وأعمال اليوم</span></button>
         <button class="admin-nav-link" data-tab="publish"><i class="fa-brands fa-github"></i><span>إعدادات النشر</span></button>
         <button class="admin-nav-link" data-tab="json"><i class="fa-solid fa-code"></i><span>محرر البيانات JSON</span></button>
@@ -41,43 +40,6 @@
           <div class="quick-actions"><button data-go-tab="visual">إدارة الأقسام</button><button data-go-tab="publish">إعدادات النشر</button><a href="index.html">مشاهدة الموقع</a></div>
         </section>
         <section id="tab-visual" class="admin-panel"><div class="page-intro"><span>إدارة المحتوى</span><h2>الأشهر والأقسام والأعمال</h2><p>اعرض الأقسام وعدّلها أو أضف أقساماً جديدة أو احذفها ورتّبها.</p></div><div class="visual-toolbar"><button id="addMonthBtn" class="admin-btn primary"><i class="fa-solid fa-calendar-plus"></i> إنشاء شهر جديد</button><span>يمكنك إضافة شهر مستقل ثم إنشاء أقسامه.</span></div><div id="visualEditor"></div></section>
-        <section id="tab-reading" class="admin-panel">
-          <div class="page-intro"><span>النصوص المصاحبة للصوت</span><h2>إدارة القراءة</h2><p>اختر التسجيل، أضف نصه أو عدّله، ونسّقه قبل حفظه ونشره. لن يظهر زر القراءة للزائر إلا إذا كان للتسجيل نص محفوظ.</p></div>
-          <div class="settings-card reading-admin-card">
-            <div class="form-group"><label for="readingAudioSelect">التسجيل الصوتي</label><select id="readingAudioSelect"><option value="">اختر تسجيلاً صوتياً</option></select></div>
-            <div class="reading-editor-toolbar">
-              <button type="button" class="admin-btn" data-reading-command="bold" title="عريض"><i class="fa-solid fa-bold"></i></button>
-              <button type="button" class="admin-btn" data-reading-command="italic" title="مائل"><i class="fa-solid fa-italic"></i></button>
-              <button type="button" class="admin-btn" data-reading-command="underline" title="تحته خط"><i class="fa-solid fa-underline"></i></button>
-              <label class="reading-tool-label">حجم المحدد <input id="readingSelectionSize" type="number" min="10" max="48" value="20"></label>
-              <button type="button" id="applyReadingSize" class="admin-btn">تطبيق الحجم</button>
-              <label class="reading-tool-label">لون المحدد <input id="readingSelectionColor" type="color" value="#176b45"></label>
-              <button type="button" id="applyReadingColor" class="admin-btn">تطبيق اللون</button>
-            </div>
-            <div class="reading-global-settings">
-              <strong>تنسيق النص الكامل</strong>
-              <label>الحجم <input id="readingGlobalSize" type="number" min="14" max="36" value="20"></label>
-              <label>اللون <input id="readingGlobalColor" type="color" value="#263a32"></label>
-              <label>الخلفية <input id="readingGlobalBg" type="color" value="#ffffff"></label>
-              <label>نوع الخط <select id="readingGlobalFont"><option value="Tajawal">Tajawal</option><option value="serif">نسخي (Serif)</option><option value="sans-serif">واضح (Sans-serif)</option></select></label>
-              <label>تباعد الأسطر <select id="readingGlobalLine"><option value="1.5">ضيق</option><option value="1.8" selected>متوسط</option><option value="2.1">واسع</option><option value="2.4">واسع جداً</option></select></label>
-              <label>المحاذاة <select id="readingGlobalAlign"><option value="right">يمين</option><option value="center">وسط</option><option value="justify">ضبط</option></select></label>
-            </div>
-            <div class="reading-editor-label">محرر النص — حدّد أي جزء لتنسيقه</div>
-            <div id="readingTextEditor" class="reading-text-editor" contenteditable="true" dir="rtl" data-placeholder="الصق النص المكتوب لهذا التسجيل هنا..."></div>
-            <div class="reading-editor-actions">
-              <button type="button" id="saveReadingText" class="admin-btn primary"><i class="fa-solid fa-floppy-disk"></i> حفظ النص</button>
-              <button type="button" id="publishReadingText" class="admin-btn primary"><i class="fa-solid fa-cloud-arrow-up"></i> حفظ ونشر</button>
-              <button type="button" id="resetReadingStyle" class="admin-btn">إعادة التنسيق الافتراضي</button>
-              <button type="button" id="clearReadingText" class="admin-btn danger">مسح النص</button>
-            </div>
-            <p class="hint">تُحفظ تنسيقات الجزء المحدد داخل النص، بينما تطبق إعدادات النص الكامل على بقية النص. استخدم «حفظ ونشر» لإظهار التحديث للزوار.</p>
-          </div>
-          <div class="settings-card">
-            <div class="card-heading"><h3>معاينة القراءة</h3><p>هذه معاينة تقريبية للشكل الذي سيظهر للزائر.</p></div>
-            <div id="readingPreview" class="reading-preview" dir="rtl">ستظهر معاينة النص هنا بعد اختيار تسجيل وإدخال نصه.</div>
-          </div>
-        </section>
         <section id="tab-today" class="admin-panel">
           <div class="page-intro"><span>إعدادات الصفحة الرئيسية</span><h2>التاريخ وأعمال اليوم</h2><p>تُدار هذه البيانات تلقائياً دون إدخال يدوي.</p></div>
           <div class="settings-card">
