@@ -677,6 +677,7 @@ function sanitizeReadingHtml(html) {
     Array.from(node.childNodes).forEach(child => {
       if (child.nodeType === 1) {
         if (!allowed.has(child.tagName)) {
+          clean(child);
           const fragment = doc.createDocumentFragment();
           while (child.firstChild) fragment.appendChild(child.firstChild);
           child.replaceWith(fragment);
