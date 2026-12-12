@@ -633,8 +633,8 @@ function createInlineReadingEditor(host, initialReading, onChange) {
   const style = Object.assign({fontSize:20,color:"#263a32",background:"#ffffff",fontFamily:"Tajawal",lineHeight:"1.8",textAlign:"right"},saved.style||{});
   const wrap=document.createElement("div");wrap.className="inline-reading-editor";
   wrap.innerHTML=`
-    <details class="inline-reading-details">
-      <summary><i class="fa-solid fa-book-open"></i> النص المكتوب وإعدادات القراءة <span class="inline-reading-state">${saved.html?"يوجد نص محفوظ":"لا يوجد نص بعد"}</span></summary>
+    <details class="inline-reading-details" open>
+      <summary><i class="fa-solid fa-book-open"></i> اكتب نص القراءة لهذا الملف الصوتي <span class="inline-reading-state">${saved.html?"يوجد نص محفوظ":"لا يوجد نص بعد"}</span></summary>
       <div class="inline-reading-body">
         <div class="inline-reading-toolbar">
           <button type="button" data-cmd="bold" title="عريض"><i class="fa-solid fa-bold"></i></button>
