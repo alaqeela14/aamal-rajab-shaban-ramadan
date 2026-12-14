@@ -544,6 +544,13 @@
     .reading-modal-head h2{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:27px;font-weight:700;line-height:1.5;text-align:center;color:#25853b}
     .reading-modal-head button{position:absolute;top:16px;right:16px;border:0;background:#f3f0e9;color:#554b40;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
     .reading-modal-head button:hover{background:#e8e1d5}
+    .reading-modal-head #readingThemeToggle{right:auto;left:16px}
+    .reading-modal.reading-dark{background-color:#101713;background-image:radial-gradient(ellipse at 12% 18%,rgba(197,160,89,.08) 0 2px,transparent 3px),repeating-linear-gradient(45deg,rgba(197,160,89,.025) 0 1px,transparent 1px 15px)}
+    .reading-modal.reading-dark .reading-modal-card{background:#17221d;color:#e8eee9;box-shadow:0 12px 42px rgba(0,0,0,.5)}
+    .reading-modal.reading-dark .reading-modal-head h2{color:#8bcf91}
+    .reading-modal.reading-dark .reading-modal-head button{background:#26352d;color:#e8eee9}
+    .reading-modal.reading-dark .reading-modal-head button:hover{background:#34483c}
+    .reading-modal.reading-dark .reading-content{background-color:transparent!important;color:#e8eee9!important}
     .reading-content{padding:0;white-space:normal;overflow-wrap:anywhere;border-radius:4px}
     .reading-content p{margin:0 0 1em}
     .reading-content img,.reading-content iframe{display:none}
@@ -1044,7 +1051,7 @@
   </div>
   <div id="readingModal" class="reading-modal" hidden>
     <div class="reading-modal-card" role="dialog" aria-modal="true" aria-labelledby="readingModalTitle">
-      <div class="reading-modal-head"><h2 id="readingModalTitle">القراءة</h2><button type="button" id="readingClose" aria-label="إغلاق القراءة"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="reading-modal-head"><h2 id="readingModalTitle">القراءة</h2><button type="button" id="readingThemeToggle" aria-label="تفعيل الوضع الليلي" title="الوضع الليلي"><i class="fa-solid fa-moon"></i></button><button type="button" id="readingClose" aria-label="إغلاق القراءة"><i class="fa-solid fa-xmark"></i></button></div>
       <article id="readingContent" class="reading-content" dir="rtl"></article>
     </div>
   </div>
@@ -1667,6 +1674,21 @@
       clean(doc.body);
       return doc.body.firstElementChild ? doc.body.firstElementChild.innerHTML : "";
     }
+    const readingThemeToggle = $("#readingThemeToggle");
+    function applyReadingTheme(theme) {
+      const dark = theme === "dark";
+      readingModal.classList.toggle("reading-dark", dark);
+      readingThemeToggle.innerHTML = dark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+      readingThemeToggle.setAttribute("aria-label", dark ? "تفعيل الوضع النهاري" : "تفعيل الوضع الليلي");
+      readingThemeToggle.title = dark ? "الوضع النهاري" : "الوضع الليلي";
+      try { localStorage.setItem("aamal_reading_theme", dark ? "dark" : "light"); } catch {}
+    }
+    let savedReadingTheme = "light";
+    try { savedReadingTheme = localStorage.getItem("aamal_reading_theme") || "light"; } catch {}
+    applyReadingTheme(savedReadingTheme);
+    readingThemeToggle.addEventListener("click", () => {
+      applyReadingTheme(readingModal.classList.contains("reading-dark") ? "light" : "dark");
+    });
     readingBtn.addEventListener("click", () => {
       if (readingBtn.hidden || !currentPlayingItem || !currentPlayingItem.reading) return;
       readingModal.hidden = false;
