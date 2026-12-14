@@ -1699,7 +1699,7 @@
           const hasChildren=node.items&&node.items.length>0;
           // لا نعرض عناوين فارغة؛ تظهر الملفات الصوتية المرفوعة فقط،
           // مع الإبقاء على عنوان المجلد عند احتوائه على ملفات فرعية.
-          if(!node.file&&!hasChildren)return;
+          if(!node.file&&!hasChildren&&!node.placeholder)return;
           const key=path+"-"+i,el=document.createElement("div");
           el.className="section"+(depth?" nested-section":"");
           if(depth)el.style.marginRight=Math.min(depth*12,36)+"px";
@@ -1767,7 +1767,7 @@
           (nodes || []).forEach((node, i) => {
             const key = path + "-" + (node.__sourceIndex ?? i);
             const hasChildren = node.items && node.items.length > 0;
-            if (!node.file && !hasChildren) return;
+            if (!node.file && !hasChildren && !node.placeholder) return;
             const el = document.createElement("div");
             el.className = "section" + (depth ? " nested-section" : "");
             if (depth) el.style.marginRight = Math.min(depth * 12, 36) + "px";
