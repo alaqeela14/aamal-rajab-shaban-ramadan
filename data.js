@@ -351,120 +351,345 @@ const DATA = {
     "title": "أعمال شهر شعبان",
     "sections": [
       {
-        "title": "فضل صوم شعبان",
-        "file": "shaban/01-fadl-sawm.mp3",
+        "audioNumber": 257,
+        "title": "فضل صوم شهر شعبان",
+        "placeholder": true,
         "hijriMonth": "shaban",
         "hijriDays": "all"
       },
       {
-        "title": "الأعمال المشتركة",
-        "file": "shaban/02-aamal-mushtaraka.mp3",
+        "audioNumber": 258,
+        "title": "الأعمال المشتركة لشهر شعبان",
+        "placeholder": true,
         "hijriMonth": "shaban",
         "hijriDays": "all"
       },
       {
-        "title": "مناجاة أمير المؤمنين (ع) والصلوات عند الزوال كل يوم",
-        "file": "shaban/03-munajat-ali.mp3",
+        "audioNumber": 259,
+        "title": "الأعمال المشتركة لشهر شعبان",
+        "placeholder": true,
         "hijriMonth": "shaban",
         "hijriDays": "all"
       },
       {
-        "title": "أعمال الليلة الأولى والثانية واليوم الأول",
-        "file": "shaban/04-laylat-1-2.mp3",
+        "audioNumber": 260,
+        "title": "عمل الليلة الأولى",
+        "placeholder": true,
         "hijriMonth": "shaban",
         "hijriDays": [
-          1,
+          1
+        ]
+      },
+      {
+        "audioNumber": 261,
+        "title": "عمل اليوم الأول (عمل اليوم الأول من شعبان)",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          1
+        ]
+      },
+      {
+        "audioNumber": 262,
+        "title": "عمل الليلة الثانية",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          1
+        ]
+      },
+      {
+        "audioNumber": 263,
+        "title": "عمل الليلة الثالثة",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
           2
         ]
       },
       {
-        "title": "أعمال ليلة ويوم ولادة الإمام الحسين (ع)",
-        "file": "shaban/05-wiladat-hussein.mp3",
+        "audioNumber": 264,
+        "title": "عمل اليوم الثالث",
+        "placeholder": true,
         "hijriMonth": "shaban",
         "hijriDays": [
           3
         ]
       },
       {
-        "title": "أعمال الليلة الرابعة إلى الليلة العاشرة من شعبان",
-        "file": "shaban/06-laylat-4-10.mp3",
+        "audioNumber": 265,
+        "title": "عمل الليلة الرابعة",
+        "placeholder": true,
         "hijriMonth": "shaban",
         "hijriDays": [
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
+          3
+        ]
+      },
+      {
+        "audioNumber": 266,
+        "title": "عمل الليلة الخامسة",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          4
+        ]
+      },
+      {
+        "audioNumber": 267,
+        "title": "عمل الليلة السادسة",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          5
+        ]
+      },
+      {
+        "audioNumber": 268,
+        "title": "عمل الليلة السابعة",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          6
+        ]
+      },
+      {
+        "audioNumber": 269,
+        "title": "عمل الليلة الثامنة",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          7
+        ]
+      },
+      {
+        "audioNumber": 270,
+        "title": "عمل الليلة التاسعة",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          8
+        ]
+      },
+      {
+        "audioNumber": 271,
+        "title": "عمل الليلة العاشرة",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          9
+        ]
+      },
+      {
+        "audioNumber": 272,
+        "title": "عمل الليلة الحادية عشرة",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
           10
         ]
       },
       {
-        "title": "أعمال الليلة الحادية عشرة إلى الليلة الرابعة عشرة",
-        "file": "shaban/07-laylat-11-14.mp3",
+        "audioNumber": 273,
+        "title": "عمل الليلة الثانية عشرة",
+        "placeholder": true,
         "hijriMonth": "shaban",
         "hijriDays": [
-          11,
-          12,
-          13,
+          11
+        ]
+      },
+      {
+        "audioNumber": 274,
+        "title": "عمل الليلة الثالثة عشرة",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          12
+        ]
+      },
+      {
+        "audioNumber": 275,
+        "title": "عمل الليلة الرابعة عشرة",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          13
+        ]
+      },
+      {
+        "audioNumber": 276,
+        "title": "أعمال الليلة الخامسة عشرة",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
           14
         ]
       },
       {
-        "title": "أعمال ليلة ويوم النصف من شعبان (ولادة الإمام المهدي عج)",
-        "file": "shaban/08-nisf-shaban.mp3",
+        "audioNumber": 529,
+        "title": "زيارة الإمام الحسين عليه السلام",
+        "placeholder": true,
         "hijriMonth": "shaban",
         "hijriDays": [
           15
         ]
       },
       {
-        "title": "زيارة الإمام الحسين (ع) في النصف من شعبان",
-        "file": "shaban/09-ziyarat-hussein-nisf.mp3",
+        "audioNumber": 277,
+        "title": "أعمال اليوم الخامس عشر",
+        "placeholder": true,
         "hijriMonth": "shaban",
         "hijriDays": [
           15
         ]
       },
       {
-        "title": "أعمال الليلة السادسة عشرة إلى الليلة العشرين",
-        "file": "shaban/10-laylat-16-20.mp3",
+        "audioNumber": 278,
+        "title": "عمل الليلة السادسة عشرة",
+        "placeholder": true,
         "hijriMonth": "shaban",
         "hijriDays": [
-          16,
-          17,
-          18,
-          19,
+          15
+        ]
+      },
+      {
+        "audioNumber": 279,
+        "title": "عمل الليلة السابعة عشرة",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          16
+        ]
+      },
+      {
+        "audioNumber": 280,
+        "title": "عمل الليلة الثامنة عشرة",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          17
+        ]
+      },
+      {
+        "audioNumber": 281,
+        "title": "عمل الليلة التاسعة عشرة",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          18
+        ]
+      },
+      {
+        "audioNumber": 282,
+        "title": "عمل ليلة العشرين",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          19
+        ]
+      },
+      {
+        "audioNumber": 283,
+        "title": "عمل الليلة الحادية والعشرين",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
           20
         ]
       },
       {
-        "title": "أعمال الليلة الحادية والعشرين إلى الليلة الثامنة والعشرين من شعبان",
-        "file": "shaban/11-laylat-21-28.mp3",
+        "audioNumber": 284,
+        "title": "عمل ليلة الثانية والعشرين",
+        "placeholder": true,
         "hijriMonth": "shaban",
         "hijriDays": [
-          21,
-          22,
-          23,
-          24,
-          25,
-          26,
-          27,
-          28
+          21
         ]
       },
       {
+        "audioNumber": 285,
+        "title": "عمل الليلة الثالثة والعشرين",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          22
+        ]
+      },
+      {
+        "audioNumber": 286,
+        "title": "عمل الليلة الرابعة والعشرين",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          23
+        ]
+      },
+      {
+        "audioNumber": 287,
+        "title": "عمل الليلة الخامسة والعشرين",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          24
+        ]
+      },
+      {
+        "audioNumber": 288,
+        "title": "عمل الليلة السادسة والعشرين",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          25
+        ]
+      },
+      {
+        "audioNumber": 289,
+        "title": "عمل الليلة السابعة والعشرين",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          26
+        ]
+      },
+      {
+        "audioNumber": 290,
+        "title": "عمل الليلة الثامنة والعشرين",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          27
+        ]
+      },
+      {
+        "audioNumber": 291,
         "title": "عمل ثلاثة أيام في آخر الشهر",
-        "file": "shaban/12-thalathat-ayyam.mp3",
+        "placeholder": true,
         "hijriMonth": "shaban",
         "hijriDays": [
           28,
           29,
           30
         ]
+      },
+      {
+        "audioNumber": 292,
+        "title": "عمل الليلة التاسعة والعشرين",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          28
+        ]
+      },
+      {
+        "audioNumber": 293,
+        "title": "عمل الليلة الثلاثين",
+        "placeholder": true,
+        "hijriMonth": "shaban",
+        "hijriDays": [
+          29
+        ]
       }
     ],
-    "locked": true
+    "locked": false
   },
   "ramadan": {
     "title": "أعمال شهر رمضان",
