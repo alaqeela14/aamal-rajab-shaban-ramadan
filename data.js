@@ -107,11 +107,22 @@ const DATA = {
       },
       {
         "title": "عمل الليلة السادسة",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/228.mp3",
+        "reading": {
+          "html": "<div>عن النّبيّ صلى الله عليه وآله وسلم: (من صلّى في اللّيلة السّادسة من رجب ركعتين بالحمد مرّة وآية الكرسيّ سبع مرّات ينادي منادٍ من السّماء: يَا عبد الله أنت ولي الله حقّاً حقّاً ولك بكلّ حرف قرأت في هذه الصّلاة شفاعة من المسلمين ولك سبعون ألف حسنة كلّ حسنة عند الله أفضل من الجبال التي في الدّنيا).</div><div><br></div>",
+          "style": {
+            "fontSize": "20px",
+            "color": "#263a32",
+            "background": "#ffffff",
+            "fontFamily": "Tajawal",
+            "lineHeight": "1.8",
+            "textAlign": "right"
+          }
+        },
         "hijriMonth": "rajab",
         "hijriDays": [
           5
-        ],
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/228.mp3"
+        ]
       },
       {
         "title": "عمل الليلة السابعة",
@@ -689,7 +700,7 @@ const DATA = {
         ]
       }
     ],
-    "locked": false
+    "locked": true
   },
   "ramadan": {
     "title": "أعمال شهر رمضان",
