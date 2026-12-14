@@ -536,15 +536,15 @@
     /* يظهر زر القراءة فقط للملفات التي أضيف لها نص قراءة */
     .reading-player-btn{display:inline-flex;align-items:center;gap:7px;font-size:15px;padding:7px 12px;border:1px solid rgba(255,255,255,.25);border-radius:9px}
     .reading-player-btn[hidden]{display:none}
-    /* صفحة القراءة بتصميم الورقة الهادئة */
-    .reading-modal{position:fixed;inset:0;z-index:500;background-color:#eee7d9;background-image:radial-gradient(ellipse at 12% 18%,rgba(164,139,103,.12) 0 2px,transparent 3px),radial-gradient(ellipse at 82% 72%,rgba(164,139,103,.10) 0 2px,transparent 3px),repeating-linear-gradient(45deg,rgba(164,139,103,.035) 0 1px,transparent 1px 15px);display:flex;align-items:center;justify-content:center;padding:14px}
+    /* القراءة صفحة مستقلة كاملة وليست نافذة منبثقة */
+    .reading-modal{position:fixed;inset:0;z-index:9000;overflow-y:auto;background-color:#eee7d9;background-image:radial-gradient(ellipse at 12% 18%,rgba(164,139,103,.12) 0 2px,transparent 3px),radial-gradient(ellipse at 82% 72%,rgba(164,139,103,.10) 0 2px,transparent 3px),repeating-linear-gradient(45deg,rgba(164,139,103,.035) 0 1px,transparent 1px 15px);display:block;padding:18px}
     .reading-modal[hidden]{display:none}
-    .reading-modal-card{position:relative;width:min(820px,100%);max-height:94vh;overflow:auto;background:#fff;color:#241d1b;border-radius:30px;padding:78px 42px 34px;box-shadow:0 12px 42px rgba(65,48,29,.18);scrollbar-width:thin}
-    .reading-modal-head{display:flex;align-items:center;justify-content:center;gap:12px;padding:0;margin:0 0 22px;border:0;min-height:34px}
+    .reading-modal-card{position:relative;width:min(900px,100%);min-height:calc(100vh - 36px);margin:0 auto;background:#fff;color:#241d1b;border-radius:30px;padding:78px 48px 42px;box-shadow:0 12px 42px rgba(65,48,29,.18);scrollbar-width:thin}
+    .reading-modal-head{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;padding:0;margin:0 0 24px;border:0;min-height:42px}
     .reading-modal-head h2{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:27px;font-weight:700;line-height:1.5;text-align:center;color:#25853b}
-    .reading-modal-head button{position:absolute;top:16px;right:16px;border:0;background:#f3f0e9;color:#554b40;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
+    .reading-modal-head button{position:absolute;top:0;right:0;border:0;background:#f3f0e9;color:#554b40;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer}
     .reading-modal-head button:hover{background:#e8e1d5}
-    .reading-modal-head #readingThemeToggle{right:auto;left:16px}
+    .reading-modal-head #readingThemeToggle{right:auto;left:0}
     .reading-modal.reading-dark{background-color:#101713;background-image:radial-gradient(ellipse at 12% 18%,rgba(197,160,89,.08) 0 2px,transparent 3px),repeating-linear-gradient(45deg,rgba(197,160,89,.025) 0 1px,transparent 1px 15px)}
     .reading-modal.reading-dark .reading-modal-card{background:#17221d;color:#e8eee9;box-shadow:0 12px 42px rgba(0,0,0,.5)}
     .reading-modal.reading-dark .reading-modal-head h2{color:#8bcf91}
@@ -556,13 +556,18 @@
     .reading-content img,.reading-content iframe{display:none}
     .reading-content{direction:rtl}
     .reading-content p,.reading-content div{line-height:1.9}
-    body.reading-open{overflow:hidden}
+    body.reading-page-active{overflow:hidden}
+    body.reading-page-active .main-header,
+    body.reading-page-active main,
+    body.reading-page-active #player,
+    body.reading-page-active #sideDrawer,
+    body.reading-page-active #drawerOverlay{display:none!important}
     @media(max-width:600px){
-      .reading-modal{padding:7px}
-      .reading-modal-card{width:100%;max-height:97vh;border-radius:25px;padding:66px 22px 26px}
+      .reading-modal{padding:0}
+      .reading-modal-card{width:100%;min-height:100vh;border-radius:0;padding:66px 22px 30px}
       .reading-modal-head{margin-bottom:18px}
       .reading-modal-head h2{font-size:24px}
-      .reading-modal-head button{top:12px;right:12px;width:34px;height:34px}
+      .reading-modal-head button{width:36px;height:36px}
     }
     .speed-control { display: flex; align-items: center; gap: 6px; color: #ccc; font-size: 14px; }
     .speed-control select {
@@ -1051,7 +1056,7 @@
   </div>
   <div id="readingModal" class="reading-modal" hidden>
     <div class="reading-modal-card" role="dialog" aria-modal="true" aria-labelledby="readingModalTitle">
-      <div class="reading-modal-head"><h2 id="readingModalTitle">القراءة</h2><button type="button" id="readingThemeToggle" aria-label="تفعيل الوضع الليلي" title="الوضع الليلي"><i class="fa-solid fa-moon"></i></button><button type="button" id="readingClose" aria-label="إغلاق القراءة"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="reading-modal-head"><button type="button" id="readingBack" aria-label="الرجوع للخلف" title="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2 id="readingModalTitle">القراءة</h2><button type="button" id="readingThemeToggle" aria-label="تفعيل الوضع الليلي" title="الوضع الليلي"><i class="fa-solid fa-moon"></i></button></div>
       <article id="readingContent" class="reading-content" dir="rtl"></article>
     </div>
   </div>
@@ -1243,9 +1248,17 @@
       homeView.hidden = true;
       monthView.hidden = true;
       favoritesView.hidden = true;
+      readingModal.hidden = true;
+      document.body.classList.remove("reading-page-active");
     }
     function renderRoute(route) {
       const state=route||{view:"home"}; hideAll();
+      if(state.view==="reading"){
+        readingModal.hidden=false;
+        document.body.classList.add("reading-page-active");
+        closeDrawer();
+        return;
+      }
       const internal=state.view!=="home";
       $("#menuToggle").innerHTML='<i class="fa-solid fa-bars"></i>';
       $("#menuToggle").setAttribute("aria-label","القائمة");
@@ -1691,15 +1704,19 @@
     });
     readingBtn.addEventListener("click", () => {
       if (readingBtn.hidden || !currentPlayingItem || !currentPlayingItem.reading) return;
-      readingModal.hidden = false;
-      document.body.classList.add("reading-open");
+      saveNavigationState();
+      history.pushState({view:"reading"},"","#reading");
+      renderRoute({view:"reading"});
     });
     function closeReadingModal() {
-      readingModal.hidden = true;
-      document.body.classList.remove("reading-open");
+      if (readingModal.hidden) return;
+      if (history.state && history.state.view === "reading") history.back();
+      else {
+        readingModal.hidden = true;
+        document.body.classList.remove("reading-page-active");
+      }
     }
-    $("#readingClose").addEventListener("click", closeReadingModal);
-    readingModal.addEventListener("click", event => { if(event.target===readingModal) closeReadingModal(); });
+    $("#readingBack").addEventListener("click", closeReadingModal);
 
     function playNext() { if (currentIndex < currentPlaylist.length - 1) playItem(currentPlaylist[currentIndex + 1]); }
     function playPrev() { if (currentIndex > 0) playItem(currentPlaylist[currentIndex - 1]); }
