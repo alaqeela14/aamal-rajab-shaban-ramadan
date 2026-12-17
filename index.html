@@ -1334,7 +1334,7 @@
       });
       currentPlaylist=matches;
       if(!matches.length){root.innerHTML='<div class="section"><div class="section-header no-items"><span class="section-title">لا توجد نتائج في محتويات الموقع</span></div></div>';return;}
-      matches.forEach(item=>{const row=document.createElement("div");row.className="section";const h=document.createElement("div");h.className="section-header no-items";const t=document.createElement("span");t.className="section-title";t.textContent=item.title;const m=document.createElement("small");m.className="global-result-month";m.textContent=DATA[item.month].title+(item.parent?" — "+item.parent:"");t.appendChild(m);h.appendChild(t);if(item.file){h.appendChild(buildDownloadBtn(item));h.appendChild(buildCopyLinkBtn(item));h.appendChild(makePlayBtn(item));}row.appendChild(h);root.appendChild(row);});markPlaying();markFavorites();
+      matches.forEach(item=>{const row=document.createElement("div");row.className="section";const h=document.createElement("div");h.className="section-header no-items";const t=document.createElement("span");t.className="section-title";t.textContent=getShortTitle(item);const m=document.createElement("small");m.className="global-result-month";m.textContent=DATA[item.month].title+(item.parent?" — "+getShortTitle({...item,title:item.parent}):"");t.appendChild(m);h.appendChild(t);if(item.file){h.appendChild(buildDownloadBtn(item));h.appendChild(buildCopyLinkBtn(item));h.appendChild(makePlayBtn(item));}row.appendChild(h);root.appendChild(row);});markPlaying();markFavorites();
     }
     $("#globalSearchBtn").addEventListener("click",()=>renderGlobalSearch($("#globalSearch").value));
     $("#globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter")renderGlobalSearch(e.target.value);});
@@ -1507,7 +1507,11 @@
     function getShortTitle(item) {
       const title = String(item?.title || "").trim();
       const monthTitle = DATA[item?.month || currentMonth]?.title || "";
-      const monthName = monthTitle.replace(/^شهر\s+/, "").replace(/\s+المبارك$/, "").trim();
+      const monthName = monthTitle
+        .replace(/^أعمال\s+شهر\s+/, "")
+        .replace(/^شهر\s+/, "")
+        .replace(/\s+المبارك$/, "")
+        .trim();
       if (!monthName) return title;
       const suffixes = [" من شهر " + monthName, " من " + monthName];
       for (const suffix of suffixes) {
@@ -1515,13 +1519,20 @@
       }
       return title;
     }
+    function getFullTitleWithMonth(item) {
+      const title = String(item?.title || "").trim();
+      const monthKey = item?.month || currentMonth;
+      const monthName = getMonthPhrase(monthKey);
+      if (!title) return monthName;
+      return monthName && !title.includes(monthName) ? title + " - " + monthName : title;
+    }
     function getPlaybackTitle(item) {
-      return [getShortTitle(item), getMonthPhrase(item?.month || currentMonth)].filter(Boolean).join(" - ");
+      return getFullTitleWithMonth(item);
     }
     function getDownloadFilename(item) {
       const original = String(item?.file || "").split(/[?#]/)[0].split("/").pop() || "audio.mp3";
       const extension = /\.[a-z0-9]{2,5}$/i.test(original) ? original.slice(original.lastIndexOf(".")) : ".mp3";
-      const base = [getShortTitle(item), getMonthPhrase(item?.month || currentMonth)].filter(Boolean).join(" - ");
+      const base = getFullTitleWithMonth(item);
       return (base || "مقطع صوتي").replace(/[\\/:*?"<>|]/g, "-") + extension;
     }
 
