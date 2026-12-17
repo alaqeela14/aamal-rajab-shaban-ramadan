@@ -1937,7 +1937,9 @@
 
     audioEl.addEventListener("play", markPlaying);
     audioEl.addEventListener("pause", markPlaying);
+    // عند انتهاء المقطع يتوقف المشغل عند نهايته ولا ينتقل تلقائياً إلى المقطع التالي.
     audioEl.addEventListener("ended", () => {
+      audioEl.pause();
       if (currentKey) clearPosition(currentKey);
       markPlaying();
     });
