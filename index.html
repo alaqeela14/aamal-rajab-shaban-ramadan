@@ -555,7 +555,7 @@
     .reading-content p{margin:0 0 1em}
     .reading-content img,.reading-content iframe{display:none}
     .reading-content{direction:rtl}
-    .reading-content p,.reading-content div{line-height:1.9}
+    .reading-content p,.reading-content div{font-size:14px!important;font-family:"Tajawal",sans-serif!important;line-height:1.8!important;text-align:justify!important}
     body.reading-page-active{overflow:hidden}
     body.reading-page-active .main-header,
     body.reading-page-active main,
@@ -1615,7 +1615,7 @@
       readingBtn.dataset.available = readingBtn.hidden ? "false" : "true";
       if (reading) {
         $("#readingModalTitle").textContent = getPlaybackTitle(item);
-        const style = Object.assign({fontSize:"24px",color:"#211d1b",background:"#ffffff",fontFamily:"Amiri, Noto Naskh Arabic, Traditional Arabic, serif",lineHeight:"1.9",textAlign:"right"}, reading.style || {});
+        const style = {fontSize:"14px",color:"#211d1b",background:"#ffffff",fontFamily:"Tajawal, sans-serif",lineHeight:"1.8",textAlign:"justify"};
         readingContent.innerHTML = sanitizePublishedReadingHtml(reading.html);
         readingContent.style.fontSize = style.fontSize;
         readingContent.style.color = style.color;
