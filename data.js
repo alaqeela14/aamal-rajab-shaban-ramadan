@@ -1124,67 +1124,137 @@ const DATA = {
     "title": "أعمال شهر رمضان",
     "sections": [
       {
-        "audioNumber": 324,
-        "title": "دعاء اليوم الثالث",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/324.mp3",
+        "audioNumber": 294,
+        "title": "مقدمة أعمال شهر رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/294.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": [
-          3
-        ]
+        "hijriDays": "all"
       },
       {
-        "audioNumber": 318,
-        "title": "دعاء اليوم الخامس",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/318.mp3",
+        "audioNumber": 295,
+        "title": "الأدعية بعد الصلوات",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/295.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": [
-          5
-        ]
+        "hijriDays": "all"
       },
       {
-        "audioNumber": 326,
-        "title": "دعاء اليوم التاسع",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/326.mp3",
+        "audioNumber": 296,
+        "title": "أدعية عند الإفطار",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/296.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": [
-          9
-        ]
+        "hijriDays": "all"
       },
       {
-        "audioNumber": 316,
-        "title": "دعاء اليوم الرابع",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/316.mp3",
+        "audioNumber": 297,
+        "title": "أدعية ليالي شهر رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/297.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": [
-          4
-        ]
+        "hijriDays": "all"
       },
       {
-        "audioNumber": 322,
-        "title": "دعاء اليوم السابع",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/322.mp3",
+        "audioNumber": 298,
+        "title": "تتمة الأعمال المشتركة",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/298.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": [
-          7
-        ]
+        "hijriDays": "all"
       },
       {
-        "audioNumber": 328,
-        "title": "دعاء اليوم العاشر",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/328.mp3",
+        "audioNumber": 299,
+        "title": "فضل دعاء المباهلة",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/299.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": [
-          10
-        ]
+        "hijriDays": "all"
       },
       {
-        "audioNumber": 312,
-        "title": "دعاء اليوم الثاني",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/312.mp3",
+        "audioNumber": 300,
+        "title": "دعاء المباهلة",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/300.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": [
-          2
-        ]
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 301,
+        "title": "دعاء أبي حمزة الثمالي",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/301.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 302,
+        "title": "دعاء إدريس",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/302.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 115,
+        "title": "فضل دعاء المجير",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/115.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 116,
+        "title": "دعاء المجير",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/116.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 118,
+        "title": "دعاء الجوشن الكبير",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/118.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 303,
+        "title": "أدعية أيام شهر رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/303.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 304,
+        "title": "تتمة أعمال أيام شهر رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/304.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 305,
+        "title": "تتمة الأعمال المشتركة",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/305.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 306,
+        "title": "دعاء قبل قراءة القرآن",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/306.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 307,
+        "title": "دعاء بعد الفراغ من القرآن",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/307.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 308,
+        "title": "دعاء ختم القرآن",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/308.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 309,
+        "title": "أعمال الليلة الأولى",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/309.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
       },
       {
         "audioNumber": 310,
@@ -1196,27 +1266,25 @@ const DATA = {
         ]
       },
       {
-        "audioNumber": 330,
-        "title": "دعاء اليوم 11 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/330.mp3",
+        "audioNumber": 311,
+        "title": "أعمال الليلة الثانية",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/311.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 312,
+        "title": "دعاء اليوم الثاني",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/312.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": [
-          11
+          2
         ]
       },
       {
-        "audioNumber": 332,
-        "title": "دعاء اليوم 12 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/332.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": [
-          12
-        ]
-      },
-      {
-        "audioNumber": 299,
-        "title": "فضل دعاء المباهلة",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/299.mp3",
+        "audioNumber": 313,
+        "title": "أعمال الليلة الثالثة",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/313.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": "all"
       },
@@ -1230,6 +1298,45 @@ const DATA = {
         ]
       },
       {
+        "audioNumber": 315,
+        "title": "أعمال الليلة الرابعة",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/315.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 316,
+        "title": "دعاء اليوم الرابع",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/316.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          4
+        ]
+      },
+      {
+        "audioNumber": 317,
+        "title": "أعمال الليلة الخامسة",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/317.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 318,
+        "title": "دعاء اليوم الخامس",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/318.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          5
+        ]
+      },
+      {
+        "audioNumber": 319,
+        "title": "أعمال الليلة السادسة",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/319.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
         "audioNumber": 320,
         "title": "أعمال اليوم السادس",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/320.mp3",
@@ -1239,16 +1346,82 @@ const DATA = {
         ]
       },
       {
-        "audioNumber": 307,
-        "title": "دعاء بعد الفراغ من القرآن",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/307.mp3",
+        "audioNumber": 321,
+        "title": "أعمال الليلة السابعة",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/321.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": "all"
+      },
+      {
+        "audioNumber": 322,
+        "title": "دعاء اليوم السابع",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/322.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          7
+        ]
+      },
+      {
+        "audioNumber": 323,
+        "title": "أعمال الليلة الثامنة",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/323.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 324,
+        "title": "دعاء اليوم الثالث",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/324.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          3
+        ]
+      },
+      {
+        "audioNumber": 325,
+        "title": "أعمال الليلة التاسعة",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/325.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 326,
+        "title": "دعاء اليوم التاسع",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/326.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          9
+        ]
+      },
+      {
+        "audioNumber": 327,
+        "title": "أعمال الليلة العاشرة",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/327.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 328,
+        "title": "دعاء اليوم العاشر",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/328.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          10
+        ]
       },
       {
         "audioNumber": 329,
         "title": "أعمال الليلة 11 رمضان",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/329.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          11
+        ]
+      },
+      {
+        "audioNumber": 330,
+        "title": "دعاء اليوم 11 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/330.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": [
           11
@@ -1264,42 +1437,12 @@ const DATA = {
         ]
       },
       {
-        "audioNumber": 306,
-        "title": "دعاء قبل قراءة القرآن",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/306.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 347,
-        "title": "أعمال الليلة 20 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/347.mp3",
+        "audioNumber": 332,
+        "title": "دعاء اليوم 12 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/332.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": [
-          20
-        ]
-      },
-      {
-        "audioNumber": 319,
-        "title": "أعمال الليلة السادسة",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/319.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 313,
-        "title": "أعمال الليلة الثالثة",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/313.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 358,
-        "title": "أعمال الليلة 24 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/358.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": [
-          24
+          12
         ]
       },
       {
@@ -1312,49 +1455,12 @@ const DATA = {
         ]
       },
       {
-        "audioNumber": 311,
-        "title": "أعمال الليلة الثانية",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/311.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 323,
-        "title": "أعمال الليلة الثامنة",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/323.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 327,
-        "title": "أعمال الليلة العاشرة",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/327.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 339,
-        "title": "أعمال الليلة 16 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/339.mp3",
+        "audioNumber": 334,
+        "title": "أعمال اليوم 13 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/334.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": [
-          16
-        ]
-      },
-      {
-        "audioNumber": 315,
-        "title": "أعمال الليلة الرابعة",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/315.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 343,
-        "title": "أعمال الليلة 18 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/343.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": [
-          18
+          13
         ]
       },
       {
@@ -1367,59 +1473,6 @@ const DATA = {
         ]
       },
       {
-        "audioNumber": 371,
-        "title": "أعمال آخر جمعة من الشهر",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/371.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": [
-          25,
-          26,
-          27,
-          28,
-          29,
-          30
-        ]
-      },
-      {
-        "audioNumber": 321,
-        "title": "أعمال الليلة السابعة",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/321.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 354,
-        "title": "أعمال الليلة 22 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/354.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": [
-          22
-        ]
-      },
-      {
-        "audioNumber": 317,
-        "title": "أعمال الليلة الخامسة",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/317.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 115,
-        "title": "فضل دعاء المجير",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/115.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 366,
-        "title": "أعمال الليلة 28 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/366.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": [
-          28
-        ]
-      },
-      {
         "audioNumber": 336,
         "title": "أعمال اليوم 14 رمضان",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/336.mp3",
@@ -1427,61 +1480,6 @@ const DATA = {
         "hijriDays": [
           14
         ]
-      },
-      {
-        "audioNumber": 360,
-        "title": "أعمال الليلة 25 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/360.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": [
-          25
-        ]
-      },
-      {
-        "audioNumber": 116,
-        "title": "دعاء المجير",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/116.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 308,
-        "title": "دعاء ختم القرآن",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/308.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 368,
-        "title": "أعمال الليلة 29 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/368.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": [
-          29
-        ]
-      },
-      {
-        "audioNumber": 305,
-        "title": "تتمة الأعمال المشتركة",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/305.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 362,
-        "title": "أعمال الليلة 26 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/362.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": [
-          26
-        ]
-      },
-      {
-        "audioNumber": 325,
-        "title": "أعمال الليلة التاسعة",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/325.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
       },
       {
         "audioNumber": 337,
@@ -1502,34 +1500,13 @@ const DATA = {
         ]
       },
       {
-        "audioNumber": 344,
-        "title": "أعمال اليوم 18 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/344.mp3",
+        "audioNumber": 339,
+        "title": "أعمال الليلة 16 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/339.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": [
-          18
+          16
         ]
-      },
-      {
-        "audioNumber": 294,
-        "title": "مقدمة أعمال شهر رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/294.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 295,
-        "title": "الأدعية بعد الصلوات",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/295.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 302,
-        "title": "دعاء إدريس",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/302.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
       },
       {
         "audioNumber": 340,
@@ -1541,71 +1518,12 @@ const DATA = {
         ]
       },
       {
-        "audioNumber": 359,
-        "title": "أعمال اليوم 24 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/359.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": [
-          24
-        ]
-      },
-      {
-        "audioNumber": 296,
-        "title": "أدعية عند الإفطار",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/296.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
         "audioNumber": 341,
         "title": "أعمال الليلة 17 رمضان",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/341.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": [
           17
-        ]
-      },
-      {
-        "audioNumber": 334,
-        "title": "أعمال اليوم 13 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/334.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": [
-          13
-        ]
-      },
-      {
-        "audioNumber": 355,
-        "title": "أعمال اليوم 22 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/355.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": [
-          22
-        ]
-      },
-      {
-        "audioNumber": 298,
-        "title": "تتمة الأعمال المشتركة",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/298.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 361,
-        "title": "أعمال اليوم 25 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/361.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": [
-          25
-        ]
-      },
-      {
-        "audioNumber": 348,
-        "title": "أعمال اليوم 20 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/348.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": [
-          20
         ]
       },
       {
@@ -1618,54 +1536,22 @@ const DATA = {
         ]
       },
       {
-        "audioNumber": 346,
-        "title": "أعمال اليوم 19 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/346.mp3",
+        "audioNumber": 343,
+        "title": "أعمال الليلة 18 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/343.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": [
-          19
+          18
         ]
       },
       {
-        "audioNumber": 353,
-        "title": "دعاء التوبة",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/353.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 357,
-        "title": "أعمال اليوم 23 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/357.mp3",
+        "audioNumber": 344,
+        "title": "أعمال اليوم 18 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/344.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": [
-          23
+          18
         ]
-      },
-      {
-        "audioNumber": 349,
-        "title": "أعمال الليلة 21 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/349.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": [
-          21
-        ]
-      },
-      {
-        "audioNumber": 351,
-        "title": "أعمال اليوم 21 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/351.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": [
-          21
-        ]
-      },
-      {
-        "audioNumber": 297,
-        "title": "أدعية ليالي شهر رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/297.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
       },
       {
         "audioNumber": 345,
@@ -1677,72 +1563,39 @@ const DATA = {
         ]
       },
       {
-        "audioNumber": 304,
-        "title": "تتمة أعمال أيام شهر رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/304.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 303,
-        "title": "أدعية أيام شهر رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/303.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 309,
-        "title": "أعمال الليلة الأولى",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/309.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 301,
-        "title": "دعاء أبي حمزة الثمالي",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/301.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 118,
-        "title": "دعاء الجوشن الكبير",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/118.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 300,
-        "title": "دعاء المباهلة",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/300.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 364,
-        "title": "أعمال الليلة 27 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/364.mp3",
+        "audioNumber": 346,
+        "title": "أعمال اليوم 19 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/346.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": [
-          27
+          19
         ]
       },
       {
-        "audioNumber": 367,
-        "title": "أعمال اليوم 28 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/367.mp3",
+        "audioNumber": 347,
+        "title": "أعمال الليلة 20 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/347.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": [
-          28
+          20
         ]
       },
       {
-        "audioNumber": 365,
-        "title": "أعمال اليوم 27 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/365.mp3",
+        "audioNumber": 348,
+        "title": "أعمال اليوم 20 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/348.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": [
-          27
+          20
+        ]
+      },
+      {
+        "audioNumber": 349,
+        "title": "أعمال الليلة 21 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/349.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          21
         ]
       },
       {
@@ -1764,12 +1617,12 @@ const DATA = {
         ]
       },
       {
-        "audioNumber": 363,
-        "title": "أعمال اليوم 26 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/363.mp3",
+        "audioNumber": 351,
+        "title": "أعمال اليوم 21 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/351.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": [
-          26
+          21
         ]
       },
       {
@@ -1778,6 +1631,31 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/352.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": "all"
+      },
+      {
+        "audioNumber": 353,
+        "title": "دعاء التوبة",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/353.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 354,
+        "title": "أعمال الليلة 22 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/354.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          22
+        ]
+      },
+      {
+        "audioNumber": 355,
+        "title": "أعمال اليوم 22 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/355.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          22
+        ]
       },
       {
         "audioNumber": 356,
@@ -1789,19 +1667,111 @@ const DATA = {
         ]
       },
       {
-        "audioNumber": 530,
-        "title": "زيارة الإمام الحسين عليه السلام في شهر رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/530.mp3",
-        "hijriMonth": "ramadan",
-        "hijriDays": "all"
-      },
-      {
-        "audioNumber": 370,
-        "title": "أعمال الليلة 30 رمضان",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/370.mp3",
+        "audioNumber": 357,
+        "title": "أعمال اليوم 23 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/357.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": [
-          30
+          23
+        ]
+      },
+      {
+        "audioNumber": 358,
+        "title": "أعمال الليلة 24 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/358.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          24
+        ]
+      },
+      {
+        "audioNumber": 359,
+        "title": "أعمال اليوم 24 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/359.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          24
+        ]
+      },
+      {
+        "audioNumber": 360,
+        "title": "أعمال الليلة 25 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/360.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          25
+        ]
+      },
+      {
+        "audioNumber": 361,
+        "title": "أعمال اليوم 25 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/361.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          25
+        ]
+      },
+      {
+        "audioNumber": 362,
+        "title": "أعمال الليلة 26 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/362.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          26
+        ]
+      },
+      {
+        "audioNumber": 363,
+        "title": "أعمال اليوم 26 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/363.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          26
+        ]
+      },
+      {
+        "audioNumber": 364,
+        "title": "أعمال الليلة 27 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/364.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          27
+        ]
+      },
+      {
+        "audioNumber": 365,
+        "title": "أعمال اليوم 27 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/365.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          27
+        ]
+      },
+      {
+        "audioNumber": 366,
+        "title": "أعمال الليلة 28 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/366.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          28
+        ]
+      },
+      {
+        "audioNumber": 367,
+        "title": "أعمال اليوم 28 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/367.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          28
+        ]
+      },
+      {
+        "audioNumber": 368,
+        "title": "أعمال الليلة 29 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/368.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          29
         ]
       },
       {
@@ -1814,11 +1784,27 @@ const DATA = {
         ]
       },
       {
-        "audioNumber": 468,
-        "title": "زيارة أمير المؤمنين عليه السلام في يوم وفاته",
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/468.mp3",
+        "audioNumber": 370,
+        "title": "أعمال الليلة 30 رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/370.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": "all"
+        "hijriDays": [
+          30
+        ]
+      },
+      {
+        "audioNumber": 371,
+        "title": "أعمال آخر جمعة من الشهر",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/371.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ]
       },
       {
         "audioNumber": 372,
@@ -1833,6 +1819,20 @@ const DATA = {
         "audioNumber": 373,
         "title": "وداع شهر رمضان المبارك",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/373.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 468,
+        "title": "زيارة أمير المؤمنين عليه السلام في يوم وفاته",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/468.mp3",
+        "hijriMonth": "ramadan",
+        "hijriDays": "all"
+      },
+      {
+        "audioNumber": 530,
+        "title": "زيارة الإمام الحسين عليه السلام في شهر رمضان",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/530.mp3",
         "hijriMonth": "ramadan",
         "hijriDays": "all"
       }
