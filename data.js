@@ -1324,7 +1324,7 @@ const DATA = {
           },
           {
             "audioNumber": 324,
-            "title": "دعاء اليوم الثالث",
+            "title": "دعاء اليوم الثامن",
             "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/324.mp3",
             "hijriMonth": "ramadan",
             "hijriDays": [
