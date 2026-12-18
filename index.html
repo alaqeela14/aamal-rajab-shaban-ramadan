@@ -1120,7 +1120,22 @@
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed && typeof parsed === "object") {
-            Object.keys(parsed).forEach((k) => { DATA[k] = parsed[k]; });
+            Object.keys(parsed).forEach((k) => {
+            const savedMonth = parsed[k];
+            if (!savedMonth || typeof savedMonth !== "object") return;
+            if (k === "ramadan" && Array.isArray(savedMonth.sections) && Array.isArray(DATA.ramadan?.sections)) {
+              // احتفظ بتعديلات لوحة الإدارة، لكن لا تسمح لبيانات قديمة محفوظة على الهاتف بإعادة ترتيب رمضان.
+              const savedByNumber = new Map(savedMonth.sections.map(item => [Number(item.audioNumber), item]));
+              const canonical = DATA.ramadan.sections;
+              const reordered = canonical.map(item => {
+                const savedItem = savedByNumber.get(Number(item.audioNumber));
+                return savedItem ? { ...item, ...savedItem } : item;
+              });
+              DATA[k] = { ...savedMonth, ...DATA[k], sections: reordered };
+            } else {
+              DATA[k] = savedMonth;
+            }
+          });
           }
         }
       } catch (e) { console.warn("خطأ في تحميل البيانات المحفوظة:", e); }
@@ -1514,6 +1529,23 @@
           (title === "فضل شهر رمضان" || title === "وداع شهر رمضان"))
       ) {
         return title;
+      }
+      // عرض أرقام الأيام والليالي بالحروف في القائمة، مع إبقاء العنوان الأصلي الكامل في مشغّل الصوت.
+      if (monthKey === "ramadan") {
+        const cardinal = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر",
+          "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر", "الخامس عشر", "السادس عشر", "السابع عشر", "الثامن عشر", "التاسع عشر",
+          "العشرين", "الحادي والعشرين", "الثاني والعشرين", "الثالث والعشرين", "الرابع والعشرين", "الخامس والعشرين", "السادس والعشرين", "السابع والعشرين", "الثامن والعشرين", "التاسع والعشرين", "الثلاثين"];
+        const feminine = ["", "الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة",
+          "الحادية عشرة", "الثانية عشرة", "الثالثة عشرة", "الرابعة عشرة", "الخامسة عشرة", "السادسة عشرة", "السابعة عشرة", "الثامنة عشرة", "التاسعة عشرة",
+          "العشرين", "الحادية والعشرين", "الثانية والعشرين", "الثالثة والعشرين", "الرابعة والعشرين", "الخامسة والعشرين", "السادسة والعشرين", "السابعة والعشرين", "الثامنة والعشرين", "التاسعة والعشرين", "الثلاثين"];
+        title = title.replace(/(دعاء اليوم|أعمال اليوم)\\s*(\\d{1,2})(?:\\s+رمضان)?/g, (m, prefix, n) => {
+          const number = Number(n);
+          return number >= 1 && number <= 30 ? prefix + " " + (number === 1 ? "الأول" : cardinal[number]) : m;
+        });
+        title = title.replace(/(أعمال الليلة)\\s*(\\d{1,2})(?:\\s+رمضان)?/g, (m, prefix, n) => {
+          const number = Number(n);
+          return number >= 1 && number <= 30 ? prefix + " " + feminine[number] : m;
+        });
       }
       const monthName = getMonthPhrase(monthKey);
       if (!monthName) return title;
