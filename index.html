@@ -1506,16 +1506,17 @@
     }
     function getShortTitle(item) {
       const title = String(item?.title || "").trim();
-      const monthTitle = DATA[item?.month || currentMonth]?.title || "";
-      const monthName = monthTitle
-        .replace(/^أعمال\s+شهر\s+/, "")
-        .replace(/^شهر\s+/, "")
-        .replace(/\s+المبارك$/, "")
-        .trim();
+      const monthName = getMonthPhrase(item?.month || currentMonth);
       if (!monthName) return title;
-      const suffixes = [" من شهر " + monthName, " من " + monthName];
-      for (const suffix of suffixes) {
-        if (title.endsWith(suffix)) return title.slice(0, -suffix.length).trim();
+      const suffixPatterns = [
+        new RegExp("\\s+من\\s+شهر\\s+" + monthName + "$"),
+        new RegExp("\\s+من\\s+" + monthName + "$"),
+        new RegExp("\\s+لشهر\\s+" + monthName + "$"),
+        new RegExp("\\s+شهر\\s+" + monthName + "$"),
+        new RegExp("\\s+" + monthName + "$")
+      ];
+      for (const pattern of suffixPatterns) {
+        if (pattern.test(title)) return title.replace(pattern, "").trim();
       }
       return title;
     }
@@ -1523,8 +1524,9 @@
       const title = String(item?.title || "").trim();
       const monthKey = item?.month || currentMonth;
       const monthName = getMonthPhrase(monthKey);
-      if (!title) return monthName;
-      return monthName && !title.includes(monthName) ? title + " - " + monthName : title;
+      const monthLabel = monthName ? "شهر " + monthName : "";
+      if (!title) return monthLabel;
+      return monthLabel && !title.includes(monthName) ? title + " - " + monthLabel : title;
     }
     function getPlaybackTitle(item) {
       return getFullTitleWithMonth(item);
