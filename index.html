@@ -1520,7 +1520,7 @@
         .trim();
     }
     function getShortTitle(item) {
-      const title = String(item?.title || "").trim();
+      let title = String(item?.title || "").trim();
       const monthKey = item?.month || currentMonth;
       if (
         (monthKey === "shaban" &&
