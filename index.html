@@ -1538,11 +1538,11 @@
         const feminine = ["", "الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة",
           "الحادية عشرة", "الثانية عشرة", "الثالثة عشرة", "الرابعة عشرة", "الخامسة عشرة", "السادسة عشرة", "السابعة عشرة", "الثامنة عشرة", "التاسعة عشرة",
           "العشرين", "الحادية والعشرين", "الثانية والعشرين", "الثالثة والعشرين", "الرابعة والعشرين", "الخامسة والعشرين", "السادسة والعشرين", "السابعة والعشرين", "الثامنة والعشرين", "التاسعة والعشرين", "الثلاثين"];
-        title = title.replace(/(دعاء اليوم|أعمال اليوم)\\s*(\\d{1,2})(?:\\s+رمضان)?/g, (m, prefix, n) => {
+        title = title.replace(/(دعاء اليوم|أعمال اليوم)\s*(\d{1,2})(?:\s+رمضان)?/g, (m, prefix, n) => {
           const number = Number(n);
           return number >= 1 && number <= 30 ? prefix + " " + (number === 1 ? "الأول" : cardinal[number]) : m;
         });
-        title = title.replace(/(أعمال الليلة)\\s*(\\d{1,2})(?:\\s+رمضان)?/g, (m, prefix, n) => {
+        title = title.replace(/(أعمال الليلة)\s*(\d{1,2})(?:\s+رمضان)?/g, (m, prefix, n) => {
           const number = Number(n);
           return number >= 1 && number <= 30 ? prefix + " " + feminine[number] : m;
         });
@@ -1550,11 +1550,11 @@
       const monthName = getMonthPhrase(monthKey);
       if (!monthName) return title;
       const suffixPatterns = [
-        new RegExp("\\s+من\\s+شهر\\s+" + monthName + "$"),
-        new RegExp("\\s+من\\s+" + monthName + "$"),
-        new RegExp("\\s+لشهر\\s+" + monthName + "$"),
-        new RegExp("\\s+شهر\\s+" + monthName + "$"),
-        new RegExp("\\s+" + monthName + "$")
+        new RegExp("\s+من\s+شهر\s+" + monthName + "$"),
+        new RegExp("\s+من\s+" + monthName + "$"),
+        new RegExp("\s+لشهر\s+" + monthName + "$"),
+        new RegExp("\s+شهر\s+" + monthName + "$"),
+        new RegExp("\s+" + monthName + "$")
       ];
       for (const pattern of suffixPatterns) {
         if (pattern.test(title)) return title.replace(pattern, "").trim();
