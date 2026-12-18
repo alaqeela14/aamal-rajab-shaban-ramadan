@@ -1550,11 +1550,11 @@
       const monthName = getMonthPhrase(monthKey);
       if (!monthName) return title;
       const suffixPatterns = [
-        new RegExp("\s+من\s+شهر\s+" + monthName + "$"),
-        new RegExp("\s+من\s+" + monthName + "$"),
-        new RegExp("\s+لشهر\s+" + monthName + "$"),
-        new RegExp("\s+شهر\s+" + monthName + "$"),
-        new RegExp("\s+" + monthName + "$")
+        new RegExp("\\s+من\s+شهر\s+" + monthName + "$"),
+        new RegExp("\\s+من\s+" + monthName + "$"),
+        new RegExp("\\s+لشهر\s+" + monthName + "$"),
+        new RegExp("\\s+شهر\s+" + monthName + "$"),
+        new RegExp("\\s+" + monthName + "$")
       ];
       for (const pattern of suffixPatterns) {
         if (pattern.test(title)) return title.replace(pattern, "").trim();
