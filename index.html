@@ -1547,6 +1547,8 @@
           return number >= 1 && number <= 30 ? prefix + " " + feminine[number] : m;
         });
       }
+      // العناوين التي تتضمن عبارة «شهر رمضان» تبقى كاملة في القائمة؛ فهي جزء أساسي من اسم العمل.
+      if (monthKey === "ramadan" && title.includes("شهر رمضان")) return title;
       const monthName = getMonthPhrase(monthKey);
       if (!monthName) return title;
       const suffixPatterns = [
