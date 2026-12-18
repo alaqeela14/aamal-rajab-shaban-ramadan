@@ -1506,7 +1506,12 @@
     }
     function getShortTitle(item) {
       const title = String(item?.title || "").trim();
-      const monthName = getMonthPhrase(item?.month || currentMonth);
+      const monthKey = item?.month || currentMonth;
+      if (monthKey === "shaban" &&
+          (title === "فضل صوم شهر شعبان" || title === "الأعمال المشتركة لشهر شعبان")) {
+        return title;
+      }
+      const monthName = getMonthPhrase(monthKey);
       if (!monthName) return title;
       const suffixPatterns = [
         new RegExp("\\s+من\\s+شهر\\s+" + monthName + "$"),
