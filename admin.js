@@ -168,6 +168,47 @@ $("#addMonthBtn").addEventListener("click", () => {
   setStatus("تم إنشاء الشهر. أضف أقسامه ثم احفظ التعديلات وانشرها.", "ok");
 });
 
+// تنسيق عنوان العرض في لوحة الإدارة وفق قواعد عناوين قائمة الموقع، دون تغيير العنوان المخزن.
+function getAdminShortTitle(item, monthKey) {
+  let title = String(item && item.title || "").trim();
+  if (!title) return title;
+  if ((monthKey === "shaban" && (title === "فضل صوم شهر شعبان" || title === "الأعمال المشتركة لشهر شعبان")) ||
+      (monthKey === "ramadan" && (title === "فضل شهر رمضان" || title === "وداع شهر رمضان"))) return title;
+
+  if (monthKey === "ramadan") {
+    const cardinal = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر",
+      "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر", "الخامس عشر", "السادس عشر", "السابع عشر", "الثامن عشر", "التاسع عشر",
+      "العشرين", "الحادي والعشرين", "الثاني والعشرين", "الثالث والعشرين", "الرابع والعشرين", "الخامس والعشرين", "السادس والعشرين", "السابع والعشرين", "الثامن والعشرين", "التاسع والعشرين", "الثلاثين"];
+    const feminine = ["", "الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة",
+      "الحادية عشرة", "الثانية عشرة", "الثالثة عشرة", "الرابعة عشرة", "الخامسة عشرة", "السادسة عشرة", "السابعة عشرة", "الثامنة عشرة", "التاسعة عشرة",
+      "العشرين", "الحادية والعشرين", "الثانية والعشرين", "الثالثة والعشرين", "الرابعة والعشرين", "الخامسة والعشرين", "السادسة والعشرين", "السابعة والعشرين", "الثامنة والعشرين", "التاسعة والعشرين", "الثلاثين"];
+    title = title.replace(/(دعاء اليوم|أعمال اليوم)\\s*(\\d{1,2})(?:\\s+رمضان)?/g, (m, prefix, n) => {
+      const number = Number(n);
+      return number >= 1 && number <= 30 ? prefix + " " + (number === 1 ? "الأول" : cardinal[number]) : m;
+    });
+    title = title.replace(/(أعمال الليلة)\\s*(\\d{1,2})(?:\\s+رمضان)?/g, (m, prefix, n) => {
+      const number = Number(n);
+      return number >= 1 && number <= 30 ? prefix + " " + feminine[number] : m;
+    });
+  }
+  if (monthKey === "ramadan" && title.includes("شهر رمضان")) return title;
+
+  const monthTitle = String((typeof DATA !== "undefined" && DATA[monthKey] && DATA[monthKey].title) || "");
+  const monthName = monthTitle.replace(/^أعمال\\s+شهر\\s+/, "").replace(/^شهر\\s+/, "").replace(/\\s+المبارك$/, "").trim();
+  if (!monthName) return title;
+  const escapedMonth = monthName.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\// ==================== المحرر المرئي ====================
+function renderVisual() {");
+  const suffixPatterns = [
+    new RegExp("\\\\s+من\\\\s+شهر\\\\s+" + escapedMonth + "$"),
+    new RegExp("\\\\s+من\\\\s+" + escapedMonth + "$"),
+    new RegExp("\\\\s+لشهر\\\\s+" + escapedMonth + "$"),
+    new RegExp("\\\\s+شهر\\\\s+" + escapedMonth + "$"),
+    new RegExp("\\\\s+" + escapedMonth + "$")
+  ];
+  for (const pattern of suffixPatterns) if (pattern.test(title)) return title.replace(pattern, "").trim();
+  return title;
+}
+
 // ==================== المحرر المرئي ====================
 function renderVisual() {
   const root = $("#visualEditor");
@@ -205,8 +246,14 @@ function renderVisual() {
 
       const info = document.createElement("div");
       info.style.flex = "1";
-      info.innerHTML = `<span class="admin-section-title">${sec.title}</span>
-        <span class="admin-section-meta">${Array.isArray(sec.items) ? 'مجلد · ' + sec.items.length + ' عناصر' : (sec.file ? 'ملف صوتي' : 'مجلد')}</span>`;
+      const displayedTitle = document.createElement("span");
+      displayedTitle.className = "admin-section-title";
+      displayedTitle.textContent = getAdminShortTitle(sec, monthKey);
+      displayedTitle.title = String(sec.title || "");
+      const displayedMeta = document.createElement("span");
+      displayedMeta.className = "admin-section-meta";
+      displayedMeta.textContent = Array.isArray(sec.items) ? "مجلد · " + sec.items.length + " عناصر" : (sec.file ? "ملف صوتي" : "مجلد");
+      info.append(displayedTitle, displayedMeta);
       row.appendChild(info);
 
       // أزرار التحكم
