@@ -1627,7 +1627,12 @@
       currentFile = item.file;
       currentPlayingItem = item;
       markFavorites();
+      audioEl.pause();
+      audioEl.removeAttribute("src");
+      audioEl.load();
       audioEl.src = resolveAudioUrl(item.file);
+      audioEl.preload = "auto";
+      audioEl.load();
       playerEl.hidden = false;
       document.body.classList.add("player-active");
       playerTitle.textContent = getPlaybackTitle(item);
@@ -1670,12 +1675,33 @@
       }
 
       audioEl.playbackRate = parseFloat(speedSelect.value);
-      audioEl.play().catch((err) => {
-        console.warn("تعذّر التشغيل:", err, "رابط الملف:", audioEl.currentSrc || audioEl.src);
-        const reason = err && err.name === "NotAllowedError" ? "اضغط زر التشغيل مرة أخرى." : "تحقق من وجود الملف واتصال الإنترنت وصيغة الصوت.";
-        playerTitle.textContent = "⚠ تعذّر تشغيل الملف";
-        playerSub.textContent = reason;
-      });
+      const requestedSrc = audioEl.src;
+      const startPlayback = () => {
+        if (audioEl.src !== requestedSrc) return;
+        audioEl.play().catch((err) => {
+          console.warn("تعذّر التشغيل:", err, "رابط الملف:", audioEl.currentSrc || audioEl.src);
+          const reason = err && err.name === "NotAllowedError" ? "اضغط زر التشغيل مرة أخرى." : "تعذّر تحميل الصوت. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.";
+          playerTitle.textContent = "⚠ تعذّر تشغيل الملف";
+          playerSub.textContent = reason;
+        });
+      };
+      if (audioEl.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+        startPlayback();
+      } else {
+        const cleanup = () => {
+          audioEl.removeEventListener("canplay", onCanPlay);
+          audioEl.removeEventListener("error", onError);
+        };
+        const onCanPlay = () => { cleanup(); startPlayback(); };
+        const onError = () => {
+          cleanup();
+          console.error("فشل تحميل الملف الصوتي:", audioEl.error?.code, audioEl.currentSrc || audioEl.src);
+          playerTitle.textContent = "⚠ تعذّر تحميل الملف";
+          playerSub.textContent = "تعذّر الوصول إلى الملف الصوتي. تحقق من اتصال الإنترنت.";
+        };
+        audioEl.addEventListener("canplay", onCanPlay, { once: true });
+        audioEl.addEventListener("error", onError, { once: true });
+      }
 
       try { localStorage.setItem(LS.lastPlayed, JSON.stringify({ key: item.key, month: item.month || currentMonth })); } catch {}
       markPlaying();
