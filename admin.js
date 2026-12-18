@@ -182,21 +182,34 @@ function getAdminShortTitle(item, monthKey) {
     const feminine = ["", "الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة",
       "الحادية عشرة", "الثانية عشرة", "الثالثة عشرة", "الرابعة عشرة", "الخامسة عشرة", "السادسة عشرة", "السابعة عشرة", "الثامنة عشرة", "التاسعة عشرة",
       "العشرين", "الحادية والعشرين", "الثانية والعشرين", "الثالثة والعشرين", "الرابعة والعشرين", "الخامسة والعشرين", "السادسة والعشرين", "السابعة والعشرين", "الثامنة والعشرين", "التاسعة والعشرين", "الثلاثين"];
-    title = title.replace(/(دعاء اليوم|أعمال اليوم)\\s*(\\d{1,2})(?:\\s+رمضان)?/g, (m, prefix, n) => {
+    title = title.replace(/(دعاء اليوم|أعمال اليوم)[ ]*([0-9]{1,2})([ ]+رمضان)?/g, (m, prefix, n) => {
       const number = Number(n);
       return number >= 1 && number <= 30 ? prefix + " " + (number === 1 ? "الأول" : cardinal[number]) : m;
     });
-    title = title.replace(/(أعمال الليلة)\\s*(\\d{1,2})(?:\\s+رمضان)?/g, (m, prefix, n) => {
+    title = title.replace(/(أعمال الليلة)[ ]*([0-9]{1,2})([ ]+رمضان)?/g, (m, prefix, n) => {
       const number = Number(n);
       return number >= 1 && number <= 30 ? prefix + " " + feminine[number] : m;
     });
   }
   if (monthKey === "ramadan" && title.includes("شهر رمضان")) return title;
 
-  const monthTitle = String((typeof DATA !== "undefined" && DATA[monthKey] && DATA[monthKey].title) || "");
-  const monthName = monthTitle.replace(/^أعمال\\s+شهر\\s+/, "").replace(/^شهر\\s+/, "").replace(/\\s+المبارك$/, "").trim();
+  let monthName = String((typeof DATA !== "undefined" && DATA[monthKey] && DATA[monthKey].title) || "");
+  if (monthName.startsWith("أعمال شهر ")) monthName = monthName.slice("أعمال شهر ".length);
+  else if (monthName.startsWith("شهر ")) monthName = monthName.slice("شهر ".length);
+  monthName = monthName.replace(/ المبارك$/, "").trim();
   if (!monthName) return title;
-  const escapedMonth = monthName.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\// ==================== المحرر المرئي ====================
+  const suffixPatterns = [
+    new RegExp("[ ]+من[ ]+شهر[ ]+" + monthName + "$"),
+    new RegExp("[ ]+من[ ]+" + monthName + "$"),
+    new RegExp("[ ]+لشهر[ ]+" + monthName + "$"),
+    new RegExp("[ ]+شهر[ ]+" + monthName + "$"),
+    new RegExp("[ ]+" + monthName + "$")
+  ];
+  for (const pattern of suffixPatterns) if (pattern.test(title)) return title.replace(pattern, "").trim();
+  return title;
+}
+
+// ==================== المحرر المرئي ====================
 function renderVisual() {");
   const suffixPatterns = [
     new RegExp("\\\\s+من\\\\s+شهر\\\\s+" + escapedMonth + "$"),
