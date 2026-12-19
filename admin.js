@@ -755,39 +755,43 @@ $("#publishBtn").addEventListener("click", async () => {
   const button = $("#publishBtn");
   button.disabled = true;
   try {
-    const headers = {
-      "Authorization": "Bearer " + token,
-      "Accept": "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-      "Content-Type": "application/json"
-    };
-    const fileUrl = "https://api.github.com/repos/alaqeela14/aamal-rajab-shaban-ramadan/contents/data.js";
-    const getResponse = await fetch(fileUrl + "?ref=main", { headers });
-    const fileInfo = await getResponse.json();
-    if (!getResponse.ok) throw new Error(fileInfo.message || "تعذر قراءة ملف البيانات من GitHub.");
-    const content = "const AUDIO_BASE = \"audio/\";\nconst SITE_SETTINGS = " + JSON.stringify(siteSettings, null, 2) + ";\n\nconst DATA = " + JSON.stringify(workingData, null, 2) + ";\n";
-    const bytes = new TextEncoder().encode(content);
-    let binary = "";
-    for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-    const putResponse = await fetch(fileUrl, {
-      method: "PUT",
-      headers,
-      body: JSON.stringify({
-        message: "تحديث محتوى أعمال الأشهر الثلاثة من لوحة التحكم",
-        content: btoa(binary),
-        sha: fileInfo.sha,
-        branch: "main"
-      })
+    const headers = {"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"};
+    const repoUrl = "https://api.github.com/repos/alaqeela14/aamal-rajab-shaban-ramadan/contents/";
+    const cleanData = JSON.parse(JSON.stringify(workingData));
+    const monthly = {};
+    ["rajab","shaban","ramadan"].forEach((key) => {
+      monthly[key] = {};
+      (cleanData[key].sections || []).forEach((section,index) => {
+        if (section.reading) { monthly[key][String(index)] = section.reading; delete section.reading; }
+      });
     });
-    const result = await putResponse.json();
-    if (!putResponse.ok) throw new Error(result.message || "رفض GitHub نشر التعديلات.");
-    localStorage.setItem(LS_DATA, JSON.stringify(workingData));
+    const encode = (value) => {
+      const bytes = new TextEncoder().encode(value);
+      let binary = "";
+      for (let i=0;i<bytes.length;i+=0x8000) binary += String.fromCharCode(...bytes.subarray(i,i+0x8000));
+      return btoa(binary);
+    };
+    const publishOne = async (path,content) => {
+      const url=repoUrl+path;
+      const get=await fetch(url+"?ref=main",{headers});
+      const info=await get.json();
+      if(!get.ok) throw new Error("تعذرت قراءة "+path+": "+(info.message||get.status));
+      const put=await fetch(url,{method:"PUT",headers,body:JSON.stringify({message:"فصل نصوص القراءة حسب الأشهر",content:encode(content),sha:info.sha,branch:"main"})});
+      const result=await put.json();
+      if(!put.ok) throw new Error("تعذر نشر "+path+": "+(result.message||put.status));
+    };
+    const dataContent="const AUDIO_BASE = \"audio/\";\nconst SITE_SETTINGS = "+JSON.stringify(siteSettings,null,2)+";\n\nconst DATA = "+JSON.stringify(cleanData,null,2)+";\n";
+    for(const key of ["rajab","shaban","ramadan"]){
+      const variable=key.toUpperCase()+"_READINGS";
+      const label=key==="rajab"?"رجب":key==="shaban"?"شعبان":"رمضان";
+      const readingContent="// نصوص القراءة الخاصة بشهر "+label+"\nconst "+variable+" = "+JSON.stringify(monthly[key],null,2)+";\nObject.keys("+variable+").forEach((index)=>{\n  const section=DATA."+key+".sections[Number(index)];\n  if(section) section.reading="+variable+"[index];\n});\n";
+      await publishOne("readings-"+key+".js",readingContent);
+    }
+    await publishOne("data.js",dataContent);
+    localStorage.setItem(LS_DATA,JSON.stringify(workingData));
     renderDashboard();
-    setStatus("تم نشر البيانات بنجاح. سيظهر التحديث للزوار بعد تحديث GitHub Pages.", "ok");
-    // يبقى الرمز محفوظاً على هذا الجهاز لتسهيل عمليات النشر التالية.
-  } catch (error) {
-    setStatus("تعذر النشر: " + error.message + " — تحقق من صلاحية Contents: Read and write.", "err");
-  } finally {
-    button.disabled = false;
-  }
+    setStatus("تم نشر ملفات نصوص الأشهر الثلاثة والبيانات بنجاح.","ok");
+  } catch(error) {
+    setStatus("تعذر النشر: "+error.message+" — لم يُعلن اكتمال التحديث.","err");
+  } finally { button.disabled=false; }
 });
