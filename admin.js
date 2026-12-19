@@ -780,11 +780,11 @@ $("#publishBtn").addEventListener("click", async () => {
       const result=await put.json();
       if(!put.ok) throw new Error("تعذر نشر "+path+": "+(result.message||put.status));
     };
-    const dataContent="const AUDIO_BASE = \"audio/\";\\nconst SITE_SETTINGS = "+JSON.stringify(siteSettings,null,2)+";\\n\\nconst DATA = "+JSON.stringify(cleanData,null,2)+";\\n";
+    const dataContent="const AUDIO_BASE = \"audio/\";\nconst SITE_SETTINGS = "+JSON.stringify(siteSettings,null,2)+";\n\nconst DATA = "+JSON.stringify(cleanData,null,2)+";\n";
     for(const key of ["rajab","shaban","ramadan"]){
       const variable=key.toUpperCase()+"_READINGS";
       const label=key==="rajab"?"رجب":key==="shaban"?"شعبان":"رمضان";
-      const readingContent="// نصوص القراءة الخاصة بشهر "+label+"\\nconst "+variable+" = "+JSON.stringify(monthly[key],null,2)+";\\nObject.keys("+variable+").forEach((index)=>{\\n  const section=DATA."+key+".sections[Number(index)];\\n  if(section) section.reading="+variable+"[index];\\n});\\n";
+      const readingContent="// نصوص القراءة الخاصة بشهر "+label+"\nconst "+variable+" = "+JSON.stringify(monthly[key],null,2)+";\nObject.keys("+variable+").forEach((index)=>{\n  const section=DATA."+key+".sections[Number(index)];\n  if(section) section.reading="+variable+"[index];\n});\n";
       await publishOne("readings-"+key+".js",readingContent);
     }
     await publishOne("data.js",dataContent);
