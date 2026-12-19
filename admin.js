@@ -170,39 +170,10 @@ $("#addMonthBtn").addEventListener("click", () => {
 
 // تنسيق عنوان العرض في لوحة الإدارة وفق قواعد عناوين قائمة الموقع، دون تغيير العنوان المخزن.
 function getAdminShortTitle(item, monthKey) {
-  let title = String(item && item.title || "").trim();
-  if (!title) return title;
-  if ((monthKey === "shaban" && (title === "فضل صوم شهر شعبان" || title === "الأعمال المشتركة لشهر شعبان")) ||
-      (monthKey === "ramadan" && (title === "فضل شهر رمضان" || title === "وداع شهر رمضان"))) return title;
-  if (monthKey === "ramadan") {
-    const cardinal = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر", "الخامس عشر", "السادس عشر", "السابع عشر", "الثامن عشر", "التاسع عشر", "العشرين", "الحادي والعشرين", "الثاني والعشرين", "الثالث والعشرين", "الرابع والعشرين", "الخامس والعشرين", "السادس والعشرين", "السابع والعشرين", "الثامن والعشرين", "التاسع والعشرين", "الثلاثين"];
-    const feminine = ["", "الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة", "الحادية عشرة", "الثانية عشرة", "الثالثة عشرة", "الرابعة عشرة", "الخامسة عشرة", "السادسة عشرة", "السابعة عشرة", "الثامنة عشرة", "التاسعة عشرة", "العشرين", "الحادية والعشرين", "الثانية والعشرين", "الثالثة والعشرين", "الرابعة والعشرين", "الخامسة والعشرين", "السادسة والعشرين", "السابعة والعشرين", "الثامنة والعشرين", "التاسعة والعشرين", "الثلاثين"];
-    title = title.replace(/(دعاء اليوم|أعمال اليوم)[ ]*([0-9]{1,2})([ ]+رمضان)?/g, (m, prefix, n) => {
-      const number = Number(n);
-      return number >= 1 && number <= 30 ? prefix + " " + (number === 1 ? "الأول" : cardinal[number]) : m;
-    });
-    title = title.replace(/(أعمال الليلة)[ ]*([0-9]{1,2})([ ]+رمضان)?/g, (m, prefix, n) => {
-      const number = Number(n);
-      return number >= 1 && number <= 30 ? prefix + " " + feminine[number] : m;
-    });
-  }
-  if (monthKey === "ramadan" && title.includes("شهر رمضان")) return title;
-  let monthName = String((typeof DATA !== "undefined" && DATA[monthKey] && DATA[monthKey].title) || "");
-  if (monthName.startsWith("أعمال شهر ")) monthName = monthName.slice(11);
-  else if (monthName.startsWith("شهر ")) monthName = monthName.slice(5);
-  monthName = monthName.replace(/ المبارك$/, "").trim();
-  if (!monthName) return title;
-  const escaped = monthName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const patterns = [
-    new RegExp("[ ]+من[ ]+شهر[ ]+" + escaped + "$"),
-    new RegExp("[ ]+من[ ]+" + escaped + "$"),
-    new RegExp("[ ]+لشهر[ ]+" + escaped + "$"),
-    new RegExp("[ ]+شهر[ ]+" + escaped + "$"),
-    new RegExp("[ ]+" + escaped + "$")
-  ];
-  for (const pattern of patterns) if (pattern.test(title)) return title.replace(pattern, "").trim();
-  return title;
+  // اعرض العنوان كما هو محفوظ، ليطابق ما يظهر في الموقع وما يحرره المستخدم.
+  return String(item && item.title || "").trim();
 }
+
 // ==================== المحرر المرئي ====================
 function renderVisual() {
   const root = $("#visualEditor");
