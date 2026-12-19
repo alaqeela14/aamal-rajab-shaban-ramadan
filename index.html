@@ -1520,49 +1520,10 @@
         .trim();
     }
     function getShortTitle(item) {
-      let title = String(item?.title || "").trim();
-      const monthKey = item?.month || currentMonth;
-      if (
-        (monthKey === "shaban" &&
-          (title === "فضل صوم شهر شعبان" || title === "الأعمال المشتركة لشهر شعبان")) ||
-        (monthKey === "ramadan" &&
-          (title === "فضل شهر رمضان" || title === "وداع شهر رمضان"))
-      ) {
-        return title;
-      }
-      // عرض أرقام الأيام والليالي بالحروف في القائمة، مع إبقاء العنوان الأصلي الكامل في مشغّل الصوت.
-      if (monthKey === "ramadan") {
-        const cardinal = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر",
-          "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر", "الخامس عشر", "السادس عشر", "السابع عشر", "الثامن عشر", "التاسع عشر",
-          "العشرين", "الحادي والعشرين", "الثاني والعشرين", "الثالث والعشرين", "الرابع والعشرين", "الخامس والعشرين", "السادس والعشرين", "السابع والعشرين", "الثامن والعشرين", "التاسع والعشرين", "الثلاثين"];
-        const feminine = ["", "الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة",
-          "الحادية عشرة", "الثانية عشرة", "الثالثة عشرة", "الرابعة عشرة", "الخامسة عشرة", "السادسة عشرة", "السابعة عشرة", "الثامنة عشرة", "التاسعة عشرة",
-          "العشرين", "الحادية والعشرين", "الثانية والعشرين", "الثالثة والعشرين", "الرابعة والعشرين", "الخامسة والعشرين", "السادسة والعشرين", "السابعة والعشرين", "الثامنة والعشرين", "التاسعة والعشرين", "الثلاثين"];
-        title = title.replace(/(دعاء اليوم|أعمال اليوم)\s*(\d{1,2})(?:\s+رمضان)?/g, (m, prefix, n) => {
-          const number = Number(n);
-          return number >= 1 && number <= 30 ? prefix + " " + (number === 1 ? "الأول" : cardinal[number]) : m;
-        });
-        title = title.replace(/(أعمال الليلة)\s*(\d{1,2})(?:\s+رمضان)?/g, (m, prefix, n) => {
-          const number = Number(n);
-          return number >= 1 && number <= 30 ? prefix + " " + feminine[number] : m;
-        });
-      }
-      // العناوين التي تتضمن عبارة «شهر رمضان» تبقى كاملة في القائمة؛ فهي جزء أساسي من اسم العمل.
-      if (monthKey === "ramadan" && title.includes("شهر رمضان")) return title;
-      const monthName = getMonthPhrase(monthKey);
-      if (!monthName) return title;
-      const suffixPatterns = [
-        new RegExp("\\s+من\s+شهر\s+" + monthName + "$"),
-        new RegExp("\\s+من\s+" + monthName + "$"),
-        new RegExp("\\s+لشهر\s+" + monthName + "$"),
-        new RegExp("\\s+شهر\s+" + monthName + "$"),
-        new RegExp("\\s+" + monthName + "$")
-      ];
-      for (const pattern of suffixPatterns) {
-        if (pattern.test(title)) return title.replace(pattern, "").trim();
-      }
-      return title;
+      // اعرض العنوان كما هو محفوظ في لوحة التحكم دون حذف اسم الشهر أو اختصار النص.
+      return String(item?.title || "").trim();
     }
+
     function getFullTitleWithMonth(item) {
       const title = String(item?.title || "").trim();
       const monthKey = item?.month || currentMonth;
