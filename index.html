@@ -484,8 +484,13 @@
     .drawer-foot { margin-top:26px; padding:14px 8px; border-top:1px solid var(--border); color:var(--text-muted); text-align:center; font-size:12px; }
     .settings-panel { padding:8px 12px 12px; background:var(--bg-sub); border-radius:10px; }
     .settings-label { font-size:13px; color:var(--text-muted); margin-bottom:8px; }
-    .about-panel { padding:10px 12px; background:var(--bg-sub); border-radius:10px; color:var(--text-muted); font-size:13px; line-height:1.8; }
+    .about-panel { padding:10px 12px; background:var(--bg-sub); border-radius:10px; color:var(--text-muted); font-size:13px; line-height:1.8; text-align:center; }
     .about-panel p + p { margin-top:8px; }
+    .about-dedication { width:100%; box-sizing:border-box; margin-top:12px; padding:12px 14px; background:#F2E4BC; border:1px solid #CBB477; border-radius:14px; text-align:center; color:#30352F; }
+    .about-dedication-title { color:#6B5727; font-size:11px; font-weight:800; line-height:1.5; }
+    .about-dedication-name { margin-top:6px; font-size:12px; font-weight:700; line-height:1.5; }
+    .about-dedication-name small { font-size:9px; }
+    .about-dedication-prayer { margin-top:6px; color:#505047; font-size:10px; line-height:1.5; }
     .font-controls { display:flex; align-items:center; justify-content:center; gap:18px; margin:8px 0 12px; }
     .font-controls button { width:38px;height:38px;border-radius:9px;background:var(--primary);color:white;font-size:22px; }
     .section-title { font-size:calc(16px * var(--font-scale,1)); }
@@ -971,7 +976,11 @@
     <div id="aboutPanel" class="settings-panel" hidden>
       <p>موقع يجمع أعمال وأدعية وزيارات أشهر رجب وشعبان وشهر رمضان من كتاب "الدعاء والزيارة" لآية الله العظمى السيد محمد الحسيني الشيرازي (رحمه الله تعالى)، مع إمكانية الاستماع إلى الملفات الصوتية وتنزيلها وحفظ الأعمال المفضلة.</p>
       <p>إعداد: مؤسسة العقيلة الثقافية الخيرية.</p>
-      <p style="font-size:11px; line-height:1.7; color:var(--text-muted); margin-top:10px;">إهداء ثواب هذا العمل:<br>إلى روح والد هاجر الأحمد (رحمه الله).<br>الفاتحة والإخلاص مع الصلاة على محمد وآل محمد.</p>
+      <div class="about-dedication">
+        <div class="about-dedication-title">إهداء ثواب هذا العمل:</div>
+        <div class="about-dedication-name">إلى روح والد هاجر الأحمد <small>(رحمه الله)</small></div>
+        <div class="about-dedication-prayer">الفاتحة والإخلاص مع الصلاة على محمد وآل محمد</div>
+      </div>
     </div>
     <button class="drawer-item" id="drawerContact"><i class="fa-solid fa-envelope"></i> تواصل معنا</button>
     <button class="drawer-item" id="drawerShare"><i class="fa-solid fa-share-nodes"></i> مشاركة التطبيق</button>
