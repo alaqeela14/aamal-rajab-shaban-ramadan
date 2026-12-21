@@ -660,7 +660,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/293.mp3"
       }
     ],
-    "locked": true
+    "locked": false
   },
   "ramadan": {
     "title": "أعمال شهر رمضان",
