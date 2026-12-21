@@ -135,3 +135,13 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min
 #tab-notes .notes-title-input,#tab-notes .notes-body-input{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;font-size:16px!important}
 #tab-notes .notes-title-input{height:48px}
 #tab-notes .notes-body-input{height:260px;min-height:260px;resize:vertical;line-height:1.7}
+
+
+/* قائمة عناوين الملاحظات وشاشة قراءة الملاحظة */
+#tab-notes .notes-note-head{align-items:center;justify-content:space-between;gap:10px}
+#tab-notes .notes-note-title-button{border:0;background:transparent;padding:6px 0;color:var(--green2);font:inherit;font-size:17px;font-weight:800;text-align:right;cursor:pointer;flex:1;min-width:0}
+#tab-notes .notes-title-menu{display:flex;gap:6px;flex-wrap:wrap}
+#tab-notes .notes-reading-card{padding:18px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+#tab-notes .notes-reading-card h3{margin:0 0 14px;color:var(--green2);font-size:19px}
+#tab-notes .notes-reading-content{color:var(--text);font-size:16px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:640px){#tab-notes .notes-note-head{align-items:flex-start;flex-direction:column}#tab-notes .notes-title-menu{width:100%}#tab-notes .notes-title-menu>*{flex:1}}
