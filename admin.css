@@ -102,3 +102,28 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min
 .inline-reading-preview-label{font-weight:800;margin:12px 0 6px}
 .inline-reading-preview{min-height:70px}
 @media(max-width:640px){.inline-reading-editor-area{min-height:160px}.inline-reading-toolbar,.inline-reading-global{gap:6px}.inline-reading-toolbar label,.inline-reading-global label{width:100%;justify-content:space-between}}
+
+
+/* الملاحظات الخاصة المحفوظة على الجهاز */
+.notes-app{display:flex;flex-direction:column;gap:16px}
+.notes-toolbar,.notes-folder-actions,.notes-note-actions,.notes-editor-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.notes-folder-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;background:var(--sub);border:1px solid var(--border);border-radius:12px}
+.notes-folder-heading h3{margin:0;color:var(--green2);font-size:18px}
+.notes-section-title{margin:8px 0 0;color:var(--green2);font-size:16px}
+.notes-folder-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.notes-folder-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:16px;background:var(--card);border:1px solid var(--border);border-radius:12px;color:var(--text);text-align:right;cursor:pointer}
+.notes-folder-icon{font-size:24px}
+.notes-folder-card strong{font-size:15px}
+.notes-folder-card small,.notes-note-head small{color:var(--muted);font-size:12px}
+.notes-list{display:grid;grid-template-columns:1fr;gap:10px}
+.notes-note-card,.notes-editor-card{padding:16px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.notes-note-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.notes-note-head h4{margin:0;color:var(--green2);font-size:16px}
+.notes-note-excerpt{margin:10px 0;color:var(--text);line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.notes-note-actions{padding-top:8px;border-top:1px solid var(--border)}
+.notes-editor-card{display:flex;flex-direction:column;gap:12px}
+.notes-editor-card label{display:flex;flex-direction:column;gap:7px;color:var(--text);font-weight:700}
+.notes-title-input,.notes-body-input{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--border);border-radius:9px;background:var(--sub);color:var(--text);font:inherit}
+.notes-body-input{min-height:220px;line-height:1.8;resize:vertical}
+.notes-empty-hint{padding:16px;color:var(--muted);background:var(--sub);border:1px dashed var(--border);border-radius:10px;text-align:center;line-height:1.7}
+@media(max-width:640px){.notes-toolbar>*{flex:1 1 100%;justify-content:center}.notes-folder-heading{align-items:flex-start}.notes-folder-actions{width:100%}.notes-folder-actions>*{flex:1}}
