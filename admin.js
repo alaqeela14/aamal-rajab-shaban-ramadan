@@ -109,7 +109,7 @@ function setStatus(msg, type) {
 }
 
 // ==================== التنقل بين أقسام لوحة التحكم ====================
-const pageTitles = {dashboard:"الرئيسية",visual:"إدارة الأشهر والأقسام",today:"التاريخ وأعمال اليوم",publish:"إعدادات النشر",json:"محرر البيانات",favorites:"المفضلة",help:"المساعدة"};
+const pageTitles = {dashboard:"الرئيسية",notes:"ملاحظات",visual:"إدارة الأشهر والأقسام",today:"التاريخ وأعمال اليوم",publish:"إعدادات النشر",json:"محرر البيانات",favorites:"المفضلة",help:"المساعدة"};
 function closeSidebar(){ $("#adminSidebar").classList.remove("open"); $("#sidebarBackdrop").classList.remove("show"); }
 function showAdminTab(name){
   if (pageTitles[name]) history.replaceState({adminTab:name}, "", "#admin-" + name);
@@ -118,11 +118,85 @@ function showAdminTab(name){
   $("#pageTitle").textContent=pageTitles[name]||"لوحة التحكم";
   if(name==="json") $("#jsonEditor").value=JSON.stringify(workingData,null,2);
   if(name==="favorites") renderAdminFavorites();
+  if(name==="notes") renderNotesApp();
   if(name==="today") renderTodaySettings();
   closeSidebar();
 }
 document.querySelectorAll(".admin-nav-link").forEach(function(item){item.addEventListener("click",function(){showAdminTab(item.dataset.tab);});});
 document.querySelectorAll("[data-go-tab]").forEach(function(item){item.addEventListener("click",function(){showAdminTab(item.dataset.goTab);});});
+const LS_PRIVATE_NOTES = "aamal_private_notes_v1";
+let privateNotesData = {folders:[], notes:[]};
+let activeNotesFolder = null;
+let editingPrivateNoteId = null;
+function loadPrivateNotes() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS_PRIVATE_NOTES) || "null");
+    if (saved && Array.isArray(saved.folders) && Array.isArray(saved.notes)) privateNotesData = saved;
+  } catch (e) { privateNotesData = {folders:[], notes:[]}; }
+}
+function savePrivateNotes() {
+  try { localStorage.setItem(LS_PRIVATE_NOTES, JSON.stringify(privateNotesData)); setStatus("تم حفظ الملاحظات على هذا الجهاز فقط.", "ok"); return true; }
+  catch (e) { setStatus("تعذر الحفظ. قد تكون مساحة التخزين في المتصفح ممتلئة.", "err"); return false; }
+}
+function privateNoteId() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "note-" + Date.now() + "-" + Math.random().toString(36).slice(2,8); }
+function noteEl(tag, cls, value) { const el=document.createElement(tag); if(cls)el.className=cls; if(value!==undefined)el.textContent=value; return el; }
+function renderNotesApp() {
+  const root=$("#notesApp"); if(!root)return; loadPrivateNotes(); root.innerHTML="";
+  let folder=activeNotesFolder?privateNotesData.folders.find(f=>f.id===activeNotesFolder):null;
+  if(activeNotesFolder&&!folder)activeNotesFolder=null;
+  const toolbar=noteEl("div","notes-toolbar");
+  if(folder){const back=noteEl("button","admin-btn","← جميع الملاحظات");back.type="button";back.onclick=()=>{activeNotesFolder=null;editingPrivateNoteId=null;renderNotesApp();};toolbar.appendChild(back);}
+  const add=noteEl("button","admin-btn primary","+ ملاحظة جديدة");add.type="button";add.onclick=()=>openPrivateNoteEditor();toolbar.appendChild(add);
+  if(!folder){const create=noteEl("button","admin-btn","+ إنشاء مجلد");create.type="button";create.onclick=createPrivateFolder;toolbar.appendChild(create);}
+  root.appendChild(toolbar);
+  if(folder){
+    const head=noteEl("div","notes-folder-heading");head.appendChild(noteEl("h3","",folder.name));
+    const actions=noteEl("div","notes-folder-actions");
+    const rename=noteEl("button","admin-btn","إعادة تسمية");rename.type="button";rename.onclick=()=>renamePrivateFolder(folder.id);
+    const del=noteEl("button","admin-btn danger","حذف المجلد");del.type="button";del.onclick=()=>deletePrivateFolder(folder.id);
+    actions.append(rename,del);head.appendChild(actions);root.appendChild(head);
+  }
+  if(editingPrivateNoteId!==null){renderPrivateNoteEditor(root,editingPrivateNoteId);return;}
+  if(!folder){
+    root.appendChild(noteEl("h3","notes-section-title","المجلدات"));
+    const grid=noteEl("div","notes-folder-grid");
+    privateNotesData.folders.forEach(f=>{const card=noteEl("button","notes-folder-card");card.type="button";card.append(noteEl("span","notes-folder-icon","📁"),noteEl("strong","",f.name),noteEl("small","",(f.notes||[]).length+" ملف نصي"));card.onclick=()=>{activeNotesFolder=f.id;renderNotesApp();};grid.appendChild(card);});
+    if(!privateNotesData.folders.length)grid.appendChild(noteEl("p","notes-empty-hint","لم تنشئ مجلدات بعد."));
+    root.appendChild(grid);
+  }
+  const notes=folder?(folder.notes||[]):privateNotesData.notes;
+  root.appendChild(noteEl("h3","notes-section-title",folder?"الملفات النصية":"الملاحظات العامة"));
+  const list=noteEl("div","notes-list");
+  notes.forEach(n=>{
+    const card=noteEl("article","notes-note-card"),head=noteEl("div","notes-note-head");
+    head.append(noteEl("h4","",n.title||"ملاحظة بدون عنوان"),noteEl("small","",n.updatedAt?new Date(n.updatedAt).toLocaleDateString("ar"):""));
+    card.appendChild(head);const txt=(n.content||"").trim();card.appendChild(noteEl("p","notes-note-excerpt",txt.length>220?txt.slice(0,220)+"…":txt));
+    const actions=noteEl("div","notes-note-actions"),edit=noteEl("button","admin-btn","فتح وتعديل"),del=noteEl("button","admin-btn danger","حذف");
+    edit.type=del.type="button";edit.onclick=()=>openPrivateNoteEditor(n.id);del.onclick=()=>deletePrivateNote(n.id);actions.append(edit,del);card.appendChild(actions);list.appendChild(card);
+  });
+  if(!notes.length)list.appendChild(noteEl("p","notes-empty-hint",folder?"هذا المجلد فارغ. أضف إليه ملفاً نصياً.":"لا توجد ملاحظات بعد. أضف ملاحظة جديدة أو أنشئ مجلداً."));
+  root.appendChild(list);
+}
+function createPrivateFolder(){const name=prompt("اكتب اسم المجلد:");if(!name||!name.trim())return;privateNotesData.folders.push({id:privateNoteId(),name:name.trim(),notes:[]});if(savePrivateNotes())renderNotesApp();}
+function renamePrivateFolder(id){const f=privateNotesData.folders.find(x=>x.id===id);if(!f)return;const name=prompt("اكتب الاسم الجديد للمجلد:",f.name);if(!name||!name.trim())return;f.name=name.trim();if(savePrivateNotes())renderNotesApp();}
+function deletePrivateFolder(id){const f=privateNotesData.folders.find(x=>x.id===id);if(!f||!confirm("حذف المجلد وجميع الملفات النصية الموجودة داخله؟"))return;privateNotesData.folders=privateNotesData.folders.filter(x=>x.id!==id);activeNotesFolder=null;if(savePrivateNotes())renderNotesApp();}
+function openPrivateNoteEditor(id){editingPrivateNoteId=id||"new";renderNotesApp();}
+function renderPrivateNoteEditor(root,id){
+  const folder=activeNotesFolder?privateNotesData.folders.find(f=>f.id===activeNotesFolder):null,notes=folder?(folder.notes||[]):privateNotesData.notes;
+  const existing=id!=="new"?notes.find(n=>n.id===id):null;if(id!=="new"&&!existing){editingPrivateNoteId=null;renderNotesApp();return;}
+  const form=noteEl("form","notes-editor-card"),tl=noteEl("label","","عنوان النص"),title=noteEl("input","notes-title-input");
+  title.type="text";title.maxLength=160;title.placeholder="اكتب عنوان الملاحظة";title.value=existing?existing.title:"";tl.appendChild(title);
+  const bl=noteEl("label","","النص"),body=noteEl("textarea","notes-body-input");body.rows=12;body.placeholder="اكتب النص الذي تريد الاحتفاظ به هنا...";body.value=existing?existing.content:"";bl.appendChild(body);
+  const actions=noteEl("div","notes-editor-actions"),save=noteEl("button","admin-btn primary","حفظ"),cancel=noteEl("button","admin-btn","إلغاء");save.type="submit";cancel.type="button";
+  cancel.onclick=()=>{editingPrivateNoteId=null;renderNotesApp();};actions.append(save,cancel);form.append(tl,bl,actions);
+  form.onsubmit=e=>{e.preventDefault();if(!body.value.trim()&&!title.value.trim()){setStatus("اكتب عنواناً أو نصاً قبل الحفظ.","err");return;}
+    const item=existing||{id:privateNoteId()};item.title=title.value.trim()||"ملاحظة بدون عنوان";item.content=body.value;item.updatedAt=new Date().toISOString();if(!existing)notes.unshift(item);
+    if(savePrivateNotes()){editingPrivateNoteId=null;renderNotesApp();}
+  };
+  root.appendChild(form);title.focus();
+}
+function deletePrivateNote(id){const folder=activeNotesFolder?privateNotesData.folders.find(f=>f.id===activeNotesFolder):null,notes=folder?(folder.notes||[]):privateNotesData.notes;if(!confirm("حذف هذه الملاحظة نهائياً من هذا الجهاز؟"))return;const i=notes.findIndex(n=>n.id===id);if(i>=0)notes.splice(i,1);if(savePrivateNotes())renderNotesApp();}
+
 $("#sidebarToggle").addEventListener("click",function(){$("#adminSidebar").classList.add("open");$("#sidebarBackdrop").classList.add("show");});
 $("#sidebarClose").addEventListener("click",closeSidebar);
 $("#sidebarBackdrop").addEventListener("click",closeSidebar);
