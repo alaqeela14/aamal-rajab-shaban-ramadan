@@ -178,7 +178,7 @@ function getAdminShortTitle(item, monthKey) {
 function renderVisual() {
   const root = $("#visualEditor");
   root.innerHTML = "";
-  const monthNames = { rajab: "🌙 رجب", shaban: "🌕 شعبان", ramadan: "⭐ رمضان" };
+  const monthNames = { rajab: "رجب", shaban: "شعبان", ramadan: "رمضان" };
 
   Object.keys(workingData).forEach((monthKey) => {
     const month = workingData[monthKey];
@@ -189,7 +189,7 @@ function renderVisual() {
     const headerTitle = document.createElement("button");
     headerTitle.type = "button";
     headerTitle.className = "month-title-toggle";
-    headerTitle.innerHTML = '<span>' + (monthNames[monthKey] || month.title).replace(/^[^ ]+\\s*/, "") + '</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
+    headerTitle.innerHTML = '<span>' + (monthNames[monthKey] || month.title) + '</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
     headerTitle.setAttribute("aria-expanded", "false");
     const sectionsWrap = document.createElement("div");
     sectionsWrap.className = "admin-month-sections";
