@@ -127,3 +127,11 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min
 .notes-body-input{min-height:220px;line-height:1.8;resize:vertical}
 .notes-empty-hint{padding:16px;color:var(--muted);background:var(--sub);border:1px dashed var(--border);border-radius:10px;text-align:center;line-height:1.7}
 @media(max-width:640px){.notes-toolbar>*{flex:1 1 100%;justify-content:center}.notes-folder-heading{align-items:flex-start}.notes-folder-actions{width:100%}.notes-folder-actions>*{flex:1}}
+
+
+/* إصلاح عرض محرر الملاحظات على الهواتف */
+#tab-notes .notes-editor-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%;max-width:100%;box-sizing:border-box}
+#tab-notes .notes-editor-card>label{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%;min-width:0;box-sizing:border-box;gap:7px}
+#tab-notes .notes-title-input,#tab-notes .notes-body-input{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;font-size:16px!important}
+#tab-notes .notes-title-input{height:48px}
+#tab-notes .notes-body-input{height:260px;min-height:260px;resize:vertical;line-height:1.7}
