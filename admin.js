@@ -128,6 +128,7 @@ const LS_PRIVATE_NOTES = "aamal_private_notes_v1";
 let privateNotesData = {folders:[], notes:[]};
 let activeNotesFolder = null;
 let editingPrivateNoteId = null;
+let viewingPrivateNoteId = null;
 function loadPrivateNotes() {
   try {
     const saved = JSON.parse(localStorage.getItem(LS_PRIVATE_NOTES) || "null");
@@ -145,7 +146,7 @@ function renderNotesApp() {
   let folder=activeNotesFolder?privateNotesData.folders.find(f=>f.id===activeNotesFolder):null;
   if(activeNotesFolder&&!folder)activeNotesFolder=null;
   const toolbar=noteEl("div","notes-toolbar");
-  if(folder){const back=noteEl("button","admin-btn","← جميع الملاحظات");back.type="button";back.onclick=()=>{activeNotesFolder=null;editingPrivateNoteId=null;renderNotesApp();};toolbar.appendChild(back);}
+  if(folder){const back=noteEl("button","admin-btn","← جميع الملاحظات");back.type="button";back.onclick=()=>{activeNotesFolder=null;editingPrivateNoteId=null;viewingPrivateNoteId=null;renderNotesApp();};toolbar.appendChild(back);}
   const add=noteEl("button","admin-btn primary","+ ملاحظة جديدة");add.type="button";add.onclick=()=>openPrivateNoteEditor();toolbar.appendChild(add);
   if(!folder){const create=noteEl("button","admin-btn","+ إنشاء مجلد");create.type="button";create.onclick=createPrivateFolder;toolbar.appendChild(create);}
   root.appendChild(toolbar);
@@ -157,6 +158,7 @@ function renderNotesApp() {
     actions.append(rename,del);head.appendChild(actions);root.appendChild(head);
   }
   if(editingPrivateNoteId!==null){renderPrivateNoteEditor(root,editingPrivateNoteId);return;}
+  if(viewingPrivateNoteId!==null){renderPrivateNoteView(root,viewingPrivateNoteId);return;}
   if(!folder){
     root.appendChild(noteEl("h3","notes-section-title","المجلدات"));
     const grid=noteEl("div","notes-folder-grid");
@@ -169,10 +171,17 @@ function renderNotesApp() {
   const list=noteEl("div","notes-list");
   notes.forEach(n=>{
     const card=noteEl("article","notes-note-card"),head=noteEl("div","notes-note-head");
-    head.append(noteEl("h4","",n.title||"ملاحظة بدون عنوان"),noteEl("small","",n.updatedAt?new Date(n.updatedAt).toLocaleDateString("ar"):""));
-    card.appendChild(head);const txt=(n.content||"").trim();card.appendChild(noteEl("p","notes-note-excerpt",txt.length>220?txt.slice(0,220)+"…":txt));
-    const actions=noteEl("div","notes-note-actions"),edit=noteEl("button","admin-btn","فتح وتعديل"),del=noteEl("button","admin-btn danger","حذف");
-    edit.type=del.type="button";edit.onclick=()=>openPrivateNoteEditor(n.id);del.onclick=()=>deletePrivateNote(n.id);actions.append(edit,del);card.appendChild(actions);list.appendChild(card);
+    const titleButton=noteEl("button","notes-note-title-button",n.title||"ملاحظة بدون عنوان");
+    titleButton.type="button";titleButton.onclick=()=>{viewingPrivateNoteId=n.id;renderNotesApp();};
+    const titleMenu=noteEl("div","notes-title-menu");
+    const rename=noteEl("button","admin-btn","تعديل العنوان");
+    rename.type="button";rename.onclick=()=>renamePrivateNoteTitle(n.id);
+    const del=noteEl("button","admin-btn danger","حذف");
+    del.type="button";del.onclick=()=>deletePrivateNote(n.id);
+    titleMenu.append(rename,del);
+    head.append(titleButton,titleMenu);
+    card.appendChild(head);
+    list.appendChild(card);
   });
   if(!notes.length)list.appendChild(noteEl("p","notes-empty-hint",folder?"هذا المجلد فارغ. أضف إليه ملفاً نصياً.":"لا توجد ملاحظات بعد. أضف ملاحظة جديدة أو أنشئ مجلداً."));
   root.appendChild(list);
@@ -180,7 +189,34 @@ function renderNotesApp() {
 function createPrivateFolder(){const name=prompt("اكتب اسم المجلد:");if(!name||!name.trim())return;privateNotesData.folders.push({id:privateNoteId(),name:name.trim(),notes:[]});if(savePrivateNotes())renderNotesApp();}
 function renamePrivateFolder(id){const f=privateNotesData.folders.find(x=>x.id===id);if(!f)return;const name=prompt("اكتب الاسم الجديد للمجلد:",f.name);if(!name||!name.trim())return;f.name=name.trim();if(savePrivateNotes())renderNotesApp();}
 function deletePrivateFolder(id){const f=privateNotesData.folders.find(x=>x.id===id);if(!f||!confirm("حذف المجلد وجميع الملفات النصية الموجودة داخله؟"))return;privateNotesData.folders=privateNotesData.folders.filter(x=>x.id!==id);activeNotesFolder=null;if(savePrivateNotes())renderNotesApp();}
-function openPrivateNoteEditor(id){editingPrivateNoteId=id||"new";renderNotesApp();}
+
+function renamePrivateNoteTitle(id){
+  const folder=activeNotesFolder?privateNotesData.folders.find(f=>f.id===activeNotesFolder):null;
+  const notes=folder?(folder.notes||[]):privateNotesData.notes;
+  const note=notes.find(n=>n.id===id);if(!note)return;
+  const title=prompt("اكتب عنوان الملاحظة الجديد:",note.title||"");
+  if(title===null||!title.trim())return;
+  note.title=title.trim();note.updatedAt=new Date().toISOString();
+  if(savePrivateNotes())renderNotesApp();
+}
+function renderPrivateNoteView(root,id){
+  const folder=activeNotesFolder?privateNotesData.folders.find(f=>f.id===activeNotesFolder):null;
+  const notes=folder?(folder.notes||[]):privateNotesData.notes;
+  const note=notes.find(n=>n.id===id);
+  if(!note){viewingPrivateNoteId=null;renderNotesApp();return;}
+  const toolbar=noteEl("div","notes-toolbar");
+  const back=noteEl("button","admin-btn","← العودة إلى القائمة");back.type="button";
+  back.onclick=()=>{viewingPrivateNoteId=null;renderNotesApp();};
+  const edit=noteEl("button","admin-btn primary","تعديل الملاحظة");edit.type="button";
+  edit.onclick=()=>{viewingPrivateNoteId=null;openPrivateNoteEditor(note.id);};
+  toolbar.append(back,edit);root.appendChild(toolbar);
+  const article=noteEl("article","notes-reading-card");
+  article.appendChild(noteEl("h3","",note.title||"ملاحظة بدون عنوان"));
+  article.appendChild(noteEl("div","notes-reading-content",note.content||""));
+  root.appendChild(article);
+}
+
+function openPrivateNoteEditor(id){viewingPrivateNoteId=null;editingPrivateNoteId=id||"new";renderNotesApp();}
 function renderPrivateNoteEditor(root,id){
   const folder=activeNotesFolder?privateNotesData.folders.find(f=>f.id===activeNotesFolder):null,notes=folder?(folder.notes||[]):privateNotesData.notes;
   const existing=id!=="new"?notes.find(n=>n.id===id):null;if(id!=="new"&&!existing){editingPrivateNoteId=null;renderNotesApp();return;}
