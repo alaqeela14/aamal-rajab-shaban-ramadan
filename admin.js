@@ -186,8 +186,20 @@ function renderVisual() {
     block.className = "admin-month-block";
     const header = document.createElement("div");
     header.className = "admin-month-header";
-    const headerTitle = document.createElement("span");
-    headerTitle.textContent = monthNames[monthKey] || month.title;
+    const headerTitle = document.createElement("button");
+    headerTitle.type = "button";
+    headerTitle.className = "month-title-toggle";
+    headerTitle.innerHTML = '<span>' + (monthNames[monthKey] || month.title).replace(/^[^ ]+\\s*/, "") + '</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
+    headerTitle.setAttribute("aria-expanded", "false");
+    const sectionsWrap = document.createElement("div");
+    sectionsWrap.className = "admin-month-sections";
+    sectionsWrap.hidden = true;
+    headerTitle.addEventListener("click", () => {
+      sectionsWrap.hidden = !sectionsWrap.hidden;
+      headerTitle.setAttribute("aria-expanded", String(!sectionsWrap.hidden));
+      const icon = headerTitle.querySelector("i");
+      if (icon) icon.className = sectionsWrap.hidden ? "fa-solid fa-chevron-down" : "fa-solid fa-chevron-up";
+    });
     const lockBtn = document.createElement("button");
     lockBtn.type = "button";
     lockBtn.className = "month-lock-toggle " + (month.locked ? "is-locked" : "is-open");
@@ -271,7 +283,7 @@ function renderVisual() {
       btnDel.onclick = () => { if (confirm("حذف هذا القسم؟")) { month.sections.splice(si, 1); renderVisual(); } };
 
       row.appendChild(btnEdit); row.appendChild(btnFirst); row.appendChild(btnUp); row.appendChild(btnDown); row.appendChild(btnLast); row.appendChild(btnDel);
-      block.appendChild(row);
+      sectionsWrap.appendChild(row);
     });
 
     const addActions = document.createElement("div");
@@ -285,7 +297,8 @@ function renderVisual() {
     addFolderBtn.textContent = "+ إضافة قسم فرعي";
     addFolderBtn.onclick = () => openSectionEditor(monthKey, -1, "folder");
     addActions.append(addFileBtn, addFolderBtn);
-    block.appendChild(addActions);
+    sectionsWrap.appendChild(addActions);
+    block.appendChild(sectionsWrap);
     root.appendChild(block);
   });
 }
@@ -667,13 +680,11 @@ function createInlineReadingEditor(host, initialReading, onChange) {
           <label>المحاذاة <select data-global-align><option value="right">يمين</option><option value="center">وسط</option><option value="justify">ضبط</option></select></label>
         </div>
         <div class="inline-reading-editor-area" contenteditable="true" dir="rtl" data-placeholder="أدخل النص المكتوب لهذا الملف الصوتي هنا..."></div>
-        <div class="inline-reading-preview-label">معاينة النص</div>
-        <div class="inline-reading-preview" dir="rtl">ستظهر المعاينة هنا.</div>
         <div class="inline-reading-actions"><button type="button" data-reset-style>إعادة التنسيق الافتراضي</button><button type="button" data-clear-text>مسح النص</button></div>
       </div>
     </details>`;
   host.appendChild(wrap);
-  const q=(sel)=>wrap.querySelector(sel), editor=q(".inline-reading-editor-area"), preview=q(".inline-reading-preview");
+  const q=(sel)=>wrap.querySelector(sel), editor=q(".inline-reading-editor-area");
   editor.innerHTML=saved.html||"";
   q("[data-global-font]").value=style.fontFamily;
   q("[data-global-line]").value=style.lineHeight;
@@ -683,8 +694,12 @@ function createInlineReadingEditor(host, initialReading, onChange) {
   }
   function update(){
     const st=globalStyle();
-    [editor,preview].forEach(el=>{el.style.fontSize=st.fontSize;el.style.color=st.color;el.style.backgroundColor=st.background;el.style.fontFamily=st.fontFamily;el.style.lineHeight=st.lineHeight;el.style.textAlign=st.textAlign;});
-    preview.innerHTML=editor.innerHTML.trim()||"ستظهر المعاينة هنا.";
+    editor.style.fontSize=st.fontSize;
+    editor.style.color=st.color;
+    editor.style.backgroundColor=st.background;
+    editor.style.fontFamily=st.fontFamily;
+    editor.style.lineHeight=st.lineHeight;
+    editor.style.textAlign=st.textAlign;
     q(".inline-reading-state").textContent=editor.innerText.trim()?"تم إدخال نص":"لا يوجد نص بعد";
     if(onChange)onChange(getValue());
   }
