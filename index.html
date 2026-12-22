@@ -3040,6 +3040,20 @@
       }
     }
 
+    // إعادة جلب التاريخ الرسمي عند منتصف الليل بحسب التوقيت المحلي للجهاز.
+    let midnightHijriRefreshTimer = null;
+    function scheduleMidnightHijriRefresh() {
+      if (midnightHijriRefreshTimer !== null) clearTimeout(midnightHijriRefreshTimer);
+      const now = new Date();
+      const nextMidnight = new Date(now);
+      nextMidnight.setHours(24, 0, 2, 0);
+      midnightHijriRefreshTimer = setTimeout(async () => {
+        computedHijriDate = getComputedHijriDate();
+        await refreshOfficialHijriDate();
+        scheduleMidnightHijriRefresh();
+      }, Math.max(1000, nextMidnight.getTime() - now.getTime()));
+    }
+
     function getTodayActs() {
       const today = getHijriToday();
       if (!today || !today.monthKey) return { today, acts: [] };
@@ -3946,10 +3960,19 @@
     restoreNavigationState();
     refreshOfficialHijriDate();
 
+    scheduleMidnightHijriRefresh();
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) refreshOfficialHijriDate();
+      if (!document.hidden) {
+        computedHijriDate = getComputedHijriDate();
+        refreshOfficialHijriDate();
+        scheduleMidnightHijriRefresh();
+      }
     });
-    window.addEventListener("focus", refreshOfficialHijriDate);
+    window.addEventListener("focus", () => {
+      computedHijriDate = getComputedHijriDate();
+      refreshOfficialHijriDate();
+      scheduleMidnightHijriRefresh();
+    });
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
