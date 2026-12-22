@@ -3051,7 +3051,9 @@
             const key = path + "-" + i;
             const full = parent ? parent + " — " + item.title : item.title;
             const m = item.hijriMonth, d = item.hijriDays;
-            if (item.file && m && d &&
+            const afterMidday = item.hijriStart === "after_midday";
+            const timeAllowed = !afterMidday || new Date().getHours() >= 12;
+            if (item.file && m && d && timeAllowed &&
               (m === "all" || m === today.monthKey) &&
               (d === "all" || (Array.isArray(d) && d.includes(today.day)))) {
               acts.push({
