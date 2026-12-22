@@ -150,7 +150,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/234.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          12
+          11
         ]
       },
       {
