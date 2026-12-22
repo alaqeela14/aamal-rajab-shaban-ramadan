@@ -511,6 +511,13 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
       <label for="f_hijriDays">أيام التذكير</label>
       <input type="text" id="f_hijriDays" value="${Array.isArray(sec.hijriDays) ? sec.hijriDays.join(',') : (sec.hijriDays || '')}" placeholder="مثال: 1,2,3 أو all">
       <p class="hint">اكتب رقم اليوم الهجري، أو عدة أرقام مفصولة بفواصل، أو all لكل الأيام.</p>
+    </div>    <div class="form-group">
+      <label for="f_hijriStart">وقت ظهور التذكير</label>
+      <select id="f_hijriStart">
+        <option value="start" ${sec.hijriStart !== "after_midday" ? "selected" : ""}>من بداية اليوم</option>
+        <option value="after_midday" ${sec.hijriStart === "after_midday" ? "selected" : ""}>من بعد منتصف اليوم (الساعة 12 ظهراً)</option>
+      </select>
+      <p class="hint">اختر هذا الخيار لأعمال الليلة التي تريد ظهورها في البطاقة ابتداءً من الساعة 12 ظهراً من اليوم المحدد.</p>
     </div>
   `;
 
@@ -684,7 +691,8 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
     const hm = $("#f_hijriMonth").value;
     if (hm) newSec.hijriMonth = hm;
     const hd = $("#f_hijriDays").value.trim();
-    if (hd) newSec.hijriDays = hd === 'all' ? 'all' : hd.split(',').map(Number);
+    if (hd) newSec.hijriDays = hd === 'all' ? 'all' : hd.split(',').map(Number);    const hs = $("#f_hijriStart").value;
+    if (hs === "after_midday") newSec.hijriStart = "after_midday";
 
     if (entryKind === "folder") {
       function cleanTree(nodes){
