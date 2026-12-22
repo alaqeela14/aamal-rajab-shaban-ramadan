@@ -94,6 +94,7 @@ function loadWorkingData() {
 
 function persist() {
   localStorage.setItem(LS_DATA, JSON.stringify(workingData));
+  localStorage.setItem(LS_SITE_SETTINGS, JSON.stringify(siteSettings));
   renderDashboard();
   setStatus("✅ تم الحفظ في المتصفح. استخدم 'تصدير data.js' لنشره.", "ok");
 }
@@ -734,8 +735,37 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
 
 // ==================== التاريخ الرسمي وأعمال اليوم التلقائية ====================
 function renderTodaySettings(){
-  // هذه البيانات أصبحت تُجلب تلقائياً من موقع السيد، ولا تُعدّل يدوياً من لوحة التحكم.
+  const root = $("#hijriOffsetSetting");
+  if (!root) return;
+  const offset = Number(siteSettings.hijriDayOffset || 0);
+  root.value = Number.isInteger(offset) ? offset : 0;
+  const label = $("#hijriOffsetDescription");
+  if (label) {
+    label.textContent = offset > 0
+      ? "سيُعرض التاريخ متقدماً " + offset + " يوم."
+      : offset < 0
+        ? "سيُعرض التاريخ متأخراً " + Math.abs(offset) + " يوم."
+        : "التاريخ مضبوط على المصدر الرسمي دون تقديم أو تأخير.";
+  }
 }
+$("#saveHijriOffset")?.addEventListener("click", () => {
+  const input = $("#hijriOffsetSetting");
+  const value = Number(input.value);
+  if (!Number.isInteger(value) || value < -30 || value > 30) {
+    setStatus("أدخل عدداً صحيحاً بين -30 و30.", "err");
+    return;
+  }
+  siteSettings.hijriDayOffset = value;
+  localStorage.setItem(LS_SITE_SETTINGS, JSON.stringify(siteSettings));
+  renderTodaySettings();
+  setStatus("تم حفظ تعديل التاريخ على هذا الجهاز. اضغط «نشر التعديلات على الموقع» ليظهر للزوار.", "ok");
+});
+$("#resetHijriOffset")?.addEventListener("click", () => {
+  siteSettings.hijriDayOffset = 0;
+  localStorage.setItem(LS_SITE_SETTINGS, JSON.stringify(siteSettings));
+  renderTodaySettings();
+  setStatus("تم إلغاء تقديم وتأخير التاريخ على هذا الجهاز.", "ok");
+});
 
 // ==================== أدوات التصدير والحفظ ====================
 $("#saveBtn").onclick = persist;
