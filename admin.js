@@ -240,7 +240,26 @@ function renderPrivateNoteView(root,id){
   toolbar.append(back,edit);root.appendChild(toolbar);
   const article=noteEl("article","notes-reading-card");
   article.appendChild(noteEl("h3","",note.title||"ملاحظة بدون عنوان"));
-  article.appendChild(noteEl("div","notes-reading-content",note.content||""));
+  const searchLabel=noteEl("label","notes-search-label","البحث داخل هذه الملاحظة");
+  const search=noteEl("input","notes-search-input");
+  search.type="search";search.placeholder="اكتب كلمة أو عبارة للبحث داخل النص...";
+  const content=note.content||"";
+  const result=noteEl("small","notes-search-location","");
+  const body=noteEl("div","notes-reading-content",content);
+  searchLabel.appendChild(search);article.append(searchLabel,result,body);
+  search.addEventListener("input",()=>{
+    const q=search.value.trim();body.textContent=content;
+    if(!q){result.textContent="";return;}
+    const lower=content.toLocaleLowerCase(),needle=q.toLocaleLowerCase();
+    let count=0,pos=0;while((pos=lower.indexOf(needle,pos))!==-1){count++;pos+=needle.length;}
+    result.textContent=count?"عدد مرات ظهور العبارة: "+count:"لا توجد نتائج داخل هذه الملاحظة.";
+    const first=lower.indexOf(needle);if(first>=0){
+      const before=content.slice(0,first),match=content.slice(first,first+q.length),after=content.slice(first+q.length);
+      body.textContent="";body.append(document.createTextNode(before));
+      const mark=document.createElement("mark");mark.textContent=match;body.append(mark,document.createTextNode(after));
+      mark.scrollIntoView({block:"center",behavior:"smooth"});
+    }
+  });
   root.appendChild(article);
 }
 
@@ -489,59 +508,11 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
       </select>
     </div>
     <div class="form-group">
-      <label for="f_hijriTitle">يوم أو ليلة التذكير</label>
-      <select id="f_hijriTitle">
-        <option value="">— اختر اليوم أو الليلة —</option>
-      </select>
-      <p class="hint">اختر عنوان اليوم أو الليلة من القائمة، وسيُحفظ رقم التذكير تلقائياً. لا حاجة إلى كتابة أي رقم.</p>
-      <input type="hidden" id="f_hijriDays" value="${Array.isArray(sec.hijriDays) ? sec.hijriDays.join(',') : (sec.hijriDays || '')}">
+      <label for="f_hijriDays">أيام التذكير</label>
+      <input type="text" id="f_hijriDays" value="${Array.isArray(sec.hijriDays) ? sec.hijriDays.join(',') : (sec.hijriDays || '')}" placeholder="مثال: 1,2,3 أو all">
+      <p class="hint">اكتب رقم اليوم الهجري، أو عدة أرقام مفصولة بفواصل، أو all لكل الأيام.</p>
     </div>
   `;
-
-  const hijriTitleSelect = $("#f_hijriTitle");
-  const hijriDaysInput = $("#f_hijriDays");
-  function populateHijriTitles() {
-    const selectedMonth = $("#f_hijriMonth").value;
-    hijriTitleSelect.innerHTML = '<option value="">— اختر اليوم أو الليلة —</option>';
-    if (!selectedMonth || selectedMonth === "all") return;
-    const monthData = workingData && workingData[selectedMonth];
-    const sections = monthData && Array.isArray(monthData.sections) ? monthData.sections : [];
-    sections.forEach((item, index) => {
-      if (item.hijriDays === undefined || item.hijriDays === null || item.hijriDays === "") return;
-      const option = document.createElement("option");
-      option.value = String(index);
-      option.textContent = item.title || ("قسم " + (index + 1));
-      hijriTitleSelect.appendChild(option);
-    });
-    if (Array.isArray(sec.hijriDays) || sec.hijriDays === "all") {
-      const matchIndex = sections.findIndex(item =>
-        item.hijriDays === sec.hijriDays ||
-        (Array.isArray(item.hijriDays) && Array.isArray(sec.hijriDays) &&
-         item.hijriDays.length === sec.hijriDays.length &&
-         item.hijriDays.every((day, i) => day === sec.hijriDays[i]))
-      );
-      if (matchIndex >= 0) hijriTitleSelect.value = String(matchIndex);
-    }
-  }
-  hijriTitleSelect.addEventListener("change", () => {
-    const selectedMonth = $("#f_hijriMonth").value;
-    const index = hijriTitleSelect.value;
-    if (!selectedMonth || !index) return;
-    const item = workingData[selectedMonth]?.sections?.[Number(index)];
-    if (!item || item.hijriDays === undefined) {
-      hijriDaysInput.value = "";
-      return;
-    }
-    hijriDaysInput.value = item.hijriDays === "all"
-      ? "all"
-      : (Array.isArray(item.hijriDays) ? item.hijriDays.join(",") : String(item.hijriDays));
-  });
-  $("#f_hijriMonth").addEventListener("change", () => {
-    hijriTitleSelect.value = "";
-    hijriDaysInput.value = "";
-    populateHijriTitles();
-  });
-  populateHijriTitles();
 
   let fileReadingEditor = null;
   if(entryKind==="file"){
