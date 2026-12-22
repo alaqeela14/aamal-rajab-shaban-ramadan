@@ -489,15 +489,12 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
       </select>
     </div>
     <div class="form-group">
-      <label for="f_hijriTitle">اختيار اليوم أو الليلة من عناوين الشهر</label>
+      <label for="f_hijriTitle">يوم أو ليلة التذكير</label>
       <select id="f_hijriTitle">
-        <option value="">— اختر عنوان العمل —</option>
+        <option value="">— اختر اليوم أو الليلة —</option>
       </select>
-      <p class="hint">اختر عنوان العمل من الشهر المحدد، وسيُضبط يوم التذكير تلقائياً بحسب اليوم أو الليلة المرتبطين به.</p>
-    </div>
-    <div class="form-group">
-      <label for="f_hijriDays">أيام التذكير (تُضبط تلقائياً ويمكن تعديلها)</label>
-      <input type="text" id="f_hijriDays" value="${Array.isArray(sec.hijriDays) ? sec.hijriDays.join(',') : (sec.hijriDays || '')}" placeholder="يُملأ عند اختيار عنوان العمل، أو أدخل 1,2,3">
+      <p class="hint">اختر عنوان اليوم أو الليلة من القائمة، وسيُحفظ رقم التذكير تلقائياً. لا حاجة إلى كتابة أي رقم.</p>
+      <input type="hidden" id="f_hijriDays" value="${Array.isArray(sec.hijriDays) ? sec.hijriDays.join(',') : (sec.hijriDays || '')}">
     </div>
   `;
 
@@ -505,11 +502,12 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
   const hijriDaysInput = $("#f_hijriDays");
   function populateHijriTitles() {
     const selectedMonth = $("#f_hijriMonth").value;
-    hijriTitleSelect.innerHTML = '<option value="">— اختر عنوان العمل —</option>';
+    hijriTitleSelect.innerHTML = '<option value="">— اختر اليوم أو الليلة —</option>';
     if (!selectedMonth || selectedMonth === "all") return;
     const monthData = workingData && workingData[selectedMonth];
     const sections = monthData && Array.isArray(monthData.sections) ? monthData.sections : [];
     sections.forEach((item, index) => {
+      if (item.hijriDays === undefined || item.hijriDays === null || item.hijriDays === "") return;
       const option = document.createElement("option");
       option.value = String(index);
       option.textContent = item.title || ("قسم " + (index + 1));
