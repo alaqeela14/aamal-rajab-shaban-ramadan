@@ -59,7 +59,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/223.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          1
+          2
         ]
       },
       {
@@ -67,7 +67,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/224.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          2
+          3
         ]
       },
       {
@@ -83,7 +83,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/226.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          3
+          4
         ]
       },
       {
@@ -91,7 +91,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/227.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          4
+          5
         ]
       },
       {
@@ -99,7 +99,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/228.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          5
+          6
         ]
       },
       {
@@ -107,7 +107,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/229.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          6
+          7
         ]
       },
       {
@@ -115,7 +115,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/230.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          7
+          8
         ]
       },
       {
@@ -123,7 +123,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/231.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          8
+          9
         ]
       },
       {
@@ -131,7 +131,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/232.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          9
+          10
         ]
       },
       {
@@ -139,7 +139,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/233.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          10
+          11
         ]
       },
       {
@@ -147,7 +147,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/234.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          11
+          12
         ]
       },
       {
@@ -155,7 +155,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/235.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          12
+          13
         ]
       },
       {
@@ -183,7 +183,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/238.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          13
+          14
         ]
       },
       {
@@ -191,7 +191,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/239.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          14
+          15
         ]
       },
       {
@@ -217,7 +217,8 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/242.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          15
+          16,
+          17
         ]
       },
       {
@@ -225,8 +226,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/243.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          16,
-          17
+          18
         ]
       },
       {
@@ -234,7 +234,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/244.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          18
+          19
         ]
       },
       {
@@ -242,20 +242,23 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/245.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          19
+          20
         ]
       },
       {
         "title": "عمل الليلة الحادية والعشرين من رجب",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/246.mp3",
-        "hijriMonth": "rajab"
+        "hijriMonth": "rajab",
+        "hijriDays": [
+          21
+        ]
       },
       {
         "title": "عمل الليلة الثانية والعشرين من رجب",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/247.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          21
+          22
         ]
       },
       {
@@ -263,7 +266,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/248.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          22
+          23
         ]
       },
       {
@@ -271,7 +274,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/249.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          23
+          24
         ]
       },
       {
@@ -279,7 +282,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/250.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          24
+          25
         ]
       },
       {
@@ -287,7 +290,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/251.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          25
+          26
         ]
       },
       {
@@ -313,7 +316,8 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/254.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          27
+          28,
+          29
         ]
       },
       {
@@ -321,8 +325,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/255.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          28,
-          29
+          30
         ]
       },
       {
@@ -379,7 +382,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/262.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
-          1
+          2
         ]
       },
       {
@@ -387,7 +390,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/263.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
-          2
+          3
         ]
       },
       {
@@ -403,7 +406,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/265.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
-          3
+          4
         ]
       },
       {
@@ -411,7 +414,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/266.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
-          4
+          5
         ]
       },
       {
@@ -419,7 +422,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/267.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
-          5
+          6
         ]
       },
       {
@@ -427,7 +430,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/268.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
-          6
+          7
         ]
       },
       {
@@ -435,7 +438,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/269.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
-          7
+          8
         ]
       },
       {
@@ -443,7 +446,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/270.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
-          8
+          9
         ]
       },
       {
@@ -451,7 +454,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/271.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
-          9
+          10
         ]
       },
       {
@@ -459,7 +462,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/272.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
-          10
+          11
         ]
       },
       {
@@ -467,7 +470,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/273.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
-          11
+          12
         ]
       },
       {
@@ -475,7 +478,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/274.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
-          12
+          13
         ]
       },
       {
@@ -483,7 +486,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/275.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
-          13
+          14
         ]
       },
       {
@@ -491,7 +494,7 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/276.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
-          14
+          15
         ]
       },
       {
@@ -517,7 +520,7 @@ const DATA = {
         "title": "عمل الليلة السادسة عشرة",
         "hijriMonth": "shaban",
         "hijriDays": [
-          15
+          16
         ],
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/278.mp3"
       },
@@ -526,7 +529,7 @@ const DATA = {
         "title": "عمل الليلة السابعة عشرة",
         "hijriMonth": "shaban",
         "hijriDays": [
-          16
+          17
         ],
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/279.mp3"
       },
@@ -535,7 +538,7 @@ const DATA = {
         "title": "عمل الليلة الثامنة عشرة",
         "hijriMonth": "shaban",
         "hijriDays": [
-          17
+          18
         ],
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/280.mp3"
       },
@@ -544,7 +547,7 @@ const DATA = {
         "title": "عمل الليلة التاسعة عشرة",
         "hijriMonth": "shaban",
         "hijriDays": [
-          18
+          19
         ],
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/281.mp3"
       },
@@ -553,7 +556,7 @@ const DATA = {
         "title": "عمل الليلة العشرين",
         "hijriMonth": "shaban",
         "hijriDays": [
-          19
+          20
         ],
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/282.mp3"
       },
@@ -562,7 +565,7 @@ const DATA = {
         "title": "عمل الليلة الحادية والعشرين",
         "hijriMonth": "shaban",
         "hijriDays": [
-          20
+          21
         ],
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/283.mp3"
       },
@@ -571,7 +574,7 @@ const DATA = {
         "title": "عمل الليلة الثانية والعشرين",
         "hijriMonth": "shaban",
         "hijriDays": [
-          21
+          22
         ],
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/284.mp3"
       },
@@ -580,7 +583,7 @@ const DATA = {
         "title": "عمل الليلة الثالثة والعشرين",
         "hijriMonth": "shaban",
         "hijriDays": [
-          22
+          23
         ],
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/285.mp3"
       },
@@ -589,7 +592,7 @@ const DATA = {
         "title": "عمل الليلة الرابعة والعشرين",
         "hijriMonth": "shaban",
         "hijriDays": [
-          23
+          24
         ],
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/286.mp3"
       },
@@ -598,7 +601,7 @@ const DATA = {
         "title": "عمل الليلة الخامسة والعشرين",
         "hijriMonth": "shaban",
         "hijriDays": [
-          24
+          25
         ],
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/287.mp3"
       },
@@ -607,7 +610,7 @@ const DATA = {
         "title": "عمل الليلة السادسة والعشرين",
         "hijriMonth": "shaban",
         "hijriDays": [
-          25
+          26
         ],
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/288.mp3"
       },
@@ -616,7 +619,7 @@ const DATA = {
         "title": "عمل الليلة السابعة والعشرين",
         "hijriMonth": "shaban",
         "hijriDays": [
-          26
+          27
         ],
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/289.mp3"
       },
@@ -625,7 +628,7 @@ const DATA = {
         "title": "عمل الليلة الثامنة والعشرين",
         "hijriMonth": "shaban",
         "hijriDays": [
-          27
+          28
         ],
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/290.mp3"
       },
@@ -645,7 +648,7 @@ const DATA = {
         "title": "عمل الليلة التاسعة والعشرين",
         "hijriMonth": "shaban",
         "hijriDays": [
-          28
+          29
         ],
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/292.mp3"
       },
@@ -654,7 +657,7 @@ const DATA = {
         "title": "عمل الليلة الثلاثين",
         "hijriMonth": "shaban",
         "hijriDays": [
-          29
+          30
         ],
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/293.mp3"
       }
@@ -795,130 +798,252 @@ const DATA = {
         "title": "أعمال الليلة الأولى",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/309.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": "all"
+        "hijriDays": [
+          1
+        ]
       },
       {
         "title": "أدعية الأيام (٣٠ مقطعاً)",
         "items": [
           {
             "title": "أعمال اليوم الأول",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/310.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/310.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              1
+            ]
           },
           {
             "title": "دعاء اليوم الثاني",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/312.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/312.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              2
+            ]
           },
           {
             "title": "دعاء اليوم الثالث",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/314.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/314.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              3
+            ]
           },
           {
             "title": "دعاء اليوم الرابع",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/316.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/316.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              4
+            ]
           },
           {
             "title": "دعاء اليوم الخامس",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/318.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/318.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              5
+            ]
           },
           {
             "title": "أعمال اليوم السادس",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/320.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/320.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              6
+            ]
           },
           {
             "title": "دعاء اليوم السابع",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/322.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/322.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              7
+            ]
           },
           {
             "title": "دعاء اليوم الثامن",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/324.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/324.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              8
+            ]
           },
           {
             "title": "دعاء اليوم التاسع",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/326.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/326.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              9
+            ]
           },
           {
             "title": "دعاء اليوم العاشر",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/328.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/328.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              10
+            ]
           },
           {
             "title": "دعاء اليوم الحادي عشر",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/330.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/330.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              11
+            ]
           },
           {
             "title": "دعاء اليوم الثاني عشر",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/332.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/332.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              12
+            ]
           },
           {
             "title": "أعمال اليوم الثالث عشر",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/334.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/334.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              13
+            ]
           },
           {
             "title": "أعمال اليوم الرابع عشر",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/336.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/336.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              14
+            ]
           },
           {
             "title": "أعمال اليوم الخامس عشر",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/338.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/338.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              15
+            ]
           },
           {
             "title": "أعمال اليوم السادس عشر",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/340.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/340.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              16
+            ]
           },
           {
             "title": "أعمال اليوم السابع عشر",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/342.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/342.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              17
+            ]
           },
           {
             "title": "أعمال اليوم الثامن عشر",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/344.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/344.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              18
+            ]
           },
           {
             "title": "أعمال اليوم التاسع عشر",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/346.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/346.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              19
+            ]
           },
           {
             "title": "أعمال اليوم العشرون",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/348.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/348.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              20
+            ]
           },
           {
             "title": "أعمال اليوم الحادي والعشرون",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/351.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/351.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              21
+            ]
           },
           {
             "title": "أعمال اليوم الثاني والعشرون",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/355.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/355.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              22
+            ]
           },
           {
             "title": "أعمال اليوم الثالث والعشرون",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/357.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/357.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              23
+            ]
           },
           {
             "title": "أعمال اليوم الرابع والعشرون",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/359.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/359.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              24
+            ]
           },
           {
             "title": "أعمال اليوم الخامس والعشرون",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/361.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/361.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              25
+            ]
           },
           {
             "title": "أعمال اليوم السادس والعشرون",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/363.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/363.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              26
+            ]
           },
           {
             "title": "أعمال اليوم السابع والعشرون",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/365.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/365.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              27
+            ]
           },
           {
             "title": "أعمال اليوم الثامن والعشرون",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/367.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/367.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              28
+            ]
           },
           {
             "title": "أعمال اليوم التاسع والعشرون",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/369.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/369.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              29
+            ]
           },
           {
             "title": "أعمال اليوم الثلاثون",
-            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/372.mp3"
+            "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/372.mp3",
+            "hijriMonth": "ramadan",
+            "hijriDays": [
+              30
+            ]
           }
         ]
       },
@@ -927,63 +1052,81 @@ const DATA = {
         "title": "أعمال الليلة الثانية",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/311.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": "all"
+        "hijriDays": [
+          2
+        ]
       },
       {
         "audioNumber": 313,
         "title": "أعمال الليلة الثالثة",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/313.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": "all"
+        "hijriDays": [
+          3
+        ]
       },
       {
         "audioNumber": 315,
         "title": "أعمال الليلة الرابعة",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/315.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": "all"
+        "hijriDays": [
+          4
+        ]
       },
       {
         "audioNumber": 317,
         "title": "أعمال الليلة الخامسة",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/317.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": "all"
+        "hijriDays": [
+          5
+        ]
       },
       {
         "audioNumber": 319,
         "title": "أعمال الليلة السادسة",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/319.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": "all"
+        "hijriDays": [
+          6
+        ]
       },
       {
         "audioNumber": 321,
         "title": "أعمال الليلة السابعة",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/321.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": "all"
+        "hijriDays": [
+          7
+        ]
       },
       {
         "audioNumber": 323,
         "title": "أعمال الليلة الثامنة",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/323.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": "all"
+        "hijriDays": [
+          8
+        ]
       },
       {
         "audioNumber": 325,
         "title": "أعمال الليلة التاسعة",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/325.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": "all"
+        "hijriDays": [
+          9
+        ]
       },
       {
         "audioNumber": 327,
         "title": "أعمال الليلة العاشرة",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/327.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": "all"
+        "hijriDays": [
+          10
+        ]
       },
       {
         "audioNumber": 329,
@@ -1107,7 +1250,9 @@ const DATA = {
         "title": "زيارة أمير المؤمنين يوم استشهاده",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/352.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": "all"
+        "hijriDays": [
+          21
+        ]
       },
       {
         "audioNumber": 353,
@@ -1223,7 +1368,9 @@ const DATA = {
         "title": "زيارة أمير المؤمنين عليه السلام في يوم وفاته",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/ramadan-audio/468.mp3",
         "hijriMonth": "ramadan",
-        "hijriDays": "all"
+        "hijriDays": [
+          21
+        ]
       },
       {
         "audioNumber": 530,
