@@ -1,7 +1,7 @@
 const AUDIO_BASE = "audio/";
 const SITE_SETTINGS = {
   "hijriDate": null,
-  "todayTitle": "أعمال اليوم",
+  "todayTitle": "أعمال اليوم والليلة",
   "todayItems": []
 };
 
