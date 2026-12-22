@@ -3069,10 +3069,21 @@
             const full = parent ? parent + " — " + item.title : item.title;
             const m = item.hijriMonth, d = item.hijriDays;
             const afterMidday = item.hijriStart === "after_midday";
-            const timeAllowed = !afterMidday || new Date().getHours() >= 12;
+            const currentHour = new Date().getHours();
+            // تذكير ما بعد منتصف اليوم يستمر 17 ساعة: من 12 ظهراً حتى 5 صباحاً.
+            const timeAllowed = !afterMidday || currentHour >= 12 || currentHour < 5;
+            // بين منتصف الليل والخامسة صباحاً يُنسب التذكير إلى اليوم الهجري السابق.
+            const reminderDate = afterMidday && currentHour < 5
+              ? (() => {
+                  const previous = new Date(Date.UTC(today.year, today.month - 1, today.day - 1));
+                  const month = previous.getUTCMonth() + 1;
+                  const monthMap = { 7: "rajab", 8: "shaban", 9: "ramadan" };
+                  return { day: previous.getUTCDate(), monthKey: monthMap[month] || null };
+                })()
+              : today;
             if (item.file && m && d && timeAllowed &&
-              (m === "all" || m === today.monthKey) &&
-              (d === "all" || (Array.isArray(d) && d.includes(today.day)))) {
+              (m === "all" || m === reminderDate.monthKey) &&
+              (d === "all" || (Array.isArray(d) && d.includes(reminderDate.day)))) {
               acts.push({
                 ...item,
                 parent: parent || null,
