@@ -94,8 +94,9 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/227.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          5
-        ]
+          4
+        ],
+        "hijriStart": "after_midday"
       },
       {
         "title": "عمل الليلة السادسة",
@@ -159,7 +160,8 @@ const DATA = {
         "hijriMonth": "rajab",
         "hijriDays": [
           12
-        ]
+        ],
+        "hijriStart": "after_midday"
       },
       {
         "title": "أعمال ليالي البيض",
@@ -169,7 +171,8 @@ const DATA = {
           13,
           14,
           15
-        ]
+        ],
+        "hijriStart": "after_midday"
       },
       {
         "title": "عمل اليوم الثالث عشر من رجب",
