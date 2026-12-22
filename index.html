@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="light">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,18 +9,22 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="./manifest.json">
   <title>أعمال الأشهر الثلاثة | رجب • شعبان • رمضان</title>
-  
+
   <!-- خط عربي راقي -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-  
+
   <!-- أيقونات FontAwesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+
   <style>
     /* ==================== التصميم (CSS) ==================== */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     :root {
       --bg: #F4F7F6;
@@ -35,6 +40,7 @@
       --shadow-hover: 0 10px 30px rgba(26, 67, 49, 0.12);
       --radius: 16px;
       --heart: #E74C3C;
+      --font-scale: 1;
     }
 
     [data-theme="dark"] {
@@ -62,7 +68,10 @@
       padding-bottom: 0;
       transition: background 0.3s, color 0.3s;
     }
-    body.player-active { padding-bottom: 180px; }
+
+    body.player-active {
+      padding-bottom: 180px;
+    }
 
     /* ===== الهيدر ===== */
     .main-header {
@@ -73,23 +82,114 @@
       border-bottom-right-radius: 22px;
       position: relative;
       text-align: center;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
     }
 
-    .header-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; }
-    .bismillah { color:#F4E8D1; font-family:'Amiri','Tajawal',serif; font-size:17px; font-weight:700; margin-bottom:5px; }
-    .menu-wrap { position:relative; }
-    .menu-panel { position:absolute; top:50px; right:0; min-width:170px; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow-hover); padding:6px; z-index:200; }
-    .menu-panel[hidden] { display:none; }
-    .menu-panel button { display:block; width:100%; border:0; background:transparent; color:var(--text-main); text-align:right; padding:10px 12px; border-radius:8px; font:inherit; cursor:pointer; }
-    .menu-panel button:hover { background:var(--bg-sub); color:var(--primary); }
-    .home-search { display:flex; gap:8px; margin:20px 0 8px; }
-    .home-search input { flex:1; min-width:0; padding:13px 14px; border:1px solid var(--border); border-radius:12px; background:var(--bg-card); color:var(--text-main); font:inherit; box-shadow:var(--shadow); }
-    .home-search input:focus { outline:none; border-color:var(--accent); }
-    .home-search button { border:0; border-radius:12px; padding:0 18px; background:var(--primary); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
-    .global-results { display:flex; flex-direction:column; gap:8px; margin:12px 0 20px; }
-    .global-results:empty { display:none; }
-    .global-result-month { display:block; color:var(--text-muted); font-size:11px; margin-top:3px; }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .bismillah {
+      color: #F4E8D1;
+      font-family: 'Amiri', 'Tajawal', serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .menu-wrap {
+      position: relative;
+    }
+
+    .menu-panel {
+      position: absolute;
+      top: 50px;
+      right: 0;
+      min-width: 170px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-hover);
+      padding: 6px;
+      z-index: 200;
+    }
+
+    .menu-panel[hidden] {
+      display: none;
+    }
+
+    .menu-panel button {
+      display: block;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text-main);
+      text-align: right;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .menu-panel button:hover {
+      background: var(--bg-sub);
+      color: var(--primary);
+    }
+
+    .home-search {
+      display: flex;
+      gap: 8px;
+      margin: 20px 0 8px;
+    }
+
+    .home-search input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font: inherit;
+      box-shadow: var(--shadow);
+    }
+
+    .home-search input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .home-search button {
+      border: 0;
+      border-radius: 12px;
+      padding: 0 18px;
+      background: var(--primary);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .global-results {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 20px;
+    }
+
+    .global-results:empty {
+      display: none;
+    }
+
+    .global-result-month {
+      display: block;
+      color: var(--text-muted);
+      font-size: 11px;
+      margin-top: 3px;
+    }
 
     .icon-btn {
       background: rgba(255, 255, 255, 0.1);
@@ -107,8 +207,17 @@
       transition: all 0.3s;
       backdrop-filter: blur(10px);
     }
-    .icon-btn:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.05); }
-    #menuToggle { width:36px; height:36px; font-size:15px; }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.05);
+    }
+
+    #menuToggle {
+      width: 36px;
+      height: 36px;
+      font-size: 15px;
+    }
 
     .badge {
       position: absolute;
@@ -135,7 +244,12 @@
       color: #F4E8D1;
     }
 
-    .header-content .book-source { font-size: 10px; color: #E8D8B5; opacity: .85; margin: 0 0 4px; }
+    .header-content .book-source {
+      font-size: 10px;
+      color: #E8D8B5;
+      opacity: 0.85;
+      margin: 0 0 4px;
+    }
 
     .header-content .subtitle {
       font-size: 12px;
@@ -161,9 +275,24 @@
       z-index: 10;
     }
 
-    .view[hidden] { display: none; }
-    .fade-in { animation: fadeIn 0.4s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .view[hidden] {
+      display: none;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
     .section-heading {
       display: flex;
@@ -174,6 +303,7 @@
       font-size: 14px;
       font-weight: 700;
     }
+
     .section-heading .line {
       flex: 1;
       height: 1px;
@@ -219,20 +349,45 @@
       box-shadow: var(--shadow-hover);
       border-color: transparent;
     }
-    .month-card:hover::before { opacity: 1; }
+
+    .month-card:hover::before {
+      opacity: 1;
+    }
 
     .month-icon-wrapper {
       display: none;
     }
-    .month-card:hover .month-icon-wrapper { transform: scale(1.1) rotate(-5deg); }
 
-    .bg-rajab { background: #E8F4F8; color: #2980B9; }
-    .bg-shaban { background: #FEF5E7; color: #D68910; }
-    .bg-ramadan { background: #EAECEE; color: #273746; }
+    .month-card:hover .month-icon-wrapper {
+      transform: scale(1.1) rotate(-5deg);
+    }
 
-    [data-theme="dark"] .bg-rajab { background: rgba(41, 128, 185, 0.15); }
-    [data-theme="dark"] .bg-shaban { background: rgba(214, 137, 16, 0.15); }
-    [data-theme="dark"] .bg-ramadan { background: rgba(234, 236, 238, 0.1); }
+    .bg-rajab {
+      background: #E8F4F8;
+      color: #2980B9;
+    }
+
+    .bg-shaban {
+      background: #FEF5E7;
+      color: #D68910;
+    }
+
+    .bg-ramadan {
+      background: #EAECEE;
+      color: #273746;
+    }
+
+    [data-theme="dark"] .bg-rajab {
+      background: rgba(41, 128, 185, 0.15);
+    }
+
+    [data-theme="dark"] .bg-shaban {
+      background: rgba(214, 137, 16, 0.15);
+    }
+
+    [data-theme="dark"] .bg-ramadan {
+      background: rgba(234, 236, 238, 0.1);
+    }
 
     .month-info {
       flex: 1;
@@ -240,29 +395,74 @@
       flex-direction: column;
       gap: 4px;
     }
+
     .month-name {
       font-size: 19px;
       font-weight: 700;
       color: var(--primary);
     }
-    [data-theme="dark"] .month-name { color: var(--text-main); }
+
+    [data-theme="dark"] .month-name {
+      color: var(--text-main);
+    }
+
     .month-desc {
       font-size: 13px;
       color: var(--text-muted);
     }
+
     .month-arrow {
       color: var(--border);
       font-size: 16px;
       transition: transform 0.3s, color 0.3s;
     }
-    .month-card:hover .month-arrow { transform: translateX(-5px); color: var(--accent); }
-    .month-card-locked { border-style: dashed; }
-    .month-lock-indicator { color: var(--accent); font-size: 17px; margin-right: 4px; }
-    .month-locked-notice { margin: 28px 0; padding: 30px 22px; text-align: center; background: var(--bg-card); border: 1px solid var(--border); border-right: 4px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); }
-    .month-locked-notice > i { color: var(--accent); font-size: 30px; margin-bottom: 12px; }
-    .month-locked-notice h3 { color: var(--primary); font-size: 19px; margin-bottom: 8px; }
-    [data-theme="dark"] .month-locked-notice h3 { color: var(--text-main); }
-    .month-locked-notice p { color: var(--text-muted); font-size: 14px; }
+
+    .month-card:hover .month-arrow {
+      transform: translateX(-5px);
+      color: var(--accent);
+    }
+
+    .month-card-locked {
+      border-style: dashed;
+    }
+
+    .month-lock-indicator {
+      color: var(--accent);
+      font-size: 17px;
+      margin-right: 4px;
+    }
+
+    .month-locked-notice {
+      margin: 28px 0;
+      padding: 30px 22px;
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .month-locked-notice > i {
+      color: var(--accent);
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .month-locked-notice h3 {
+      color: var(--primary);
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    [data-theme="dark"] .month-locked-notice h3 {
+      color: var(--text-main);
+    }
+
+    .month-locked-notice p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
 
     /* ===== أعمال اليوم ===== */
     .today-card {
@@ -274,7 +474,11 @@
       border-right-width: 4px;
       box-shadow: 0 4px 15px rgba(197, 160, 89, 0.15);
     }
-    .today-card[hidden] { display: none; }
+
+    .today-card[hidden] {
+      display: none;
+    }
+
     .today-header {
       display: flex;
       align-items: center;
@@ -283,14 +487,48 @@
       padding-bottom: 12px;
       border-bottom: 1px dashed var(--border);
     }
-    .today-icon { font-size: 28px; color: var(--accent); }
-    .today-title { font-size: 18px; font-weight: 700; color: var(--primary); }
-    [data-theme="dark"] .today-title { color: var(--accent); }
-    .today-date { font-size: 13px; color: var(--text-muted); }
-    .today-act { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
-    .today-act:last-child { border-bottom: none; }
-    .today-act-title { flex: 1; font-size: 15px; }
-    .today-act-title small { color: var(--text-muted); font-size: 12px; }
+
+    .today-icon {
+      font-size: 28px;
+      color: var(--accent);
+    }
+
+    .today-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    [data-theme="dark"] .today-title {
+      color: var(--accent);
+    }
+
+    .today-date {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .today-act {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .today-act:last-child {
+      border-bottom: none;
+    }
+
+    .today-act-title {
+      flex: 1;
+      font-size: 15px;
+    }
+
+    .today-act-title small {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
 
     /* ===== صفحة الشهر ===== */
     .back-btn {
@@ -310,7 +548,12 @@
       transition: all 0.2s;
       font-family: inherit;
     }
-    .back-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .back-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
     .view-title {
       font-size: 24px;
@@ -318,12 +561,16 @@
       color: var(--primary);
       margin-bottom: 20px;
     }
-    [data-theme="dark"] .view-title { color: var(--text-main); }
+
+    [data-theme="dark"] .view-title {
+      color: var(--text-main);
+    }
 
     .search-wrapper {
       position: relative;
       margin-bottom: 20px;
     }
+
     .search-icon {
       position: absolute;
       right: 16px;
@@ -331,6 +578,7 @@
       transform: translateY(-50%);
       color: var(--text-muted);
     }
+
     #search {
       width: 100%;
       direction: rtl;
@@ -345,20 +593,31 @@
       box-shadow: var(--shadow);
       transition: border-color 0.3s;
     }
-    #search:focus { outline: none; border-color: var(--accent); }
+
+    #search:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
 
     /* ===== الأقسام ===== */
-    .content { display: flex; flex-direction: column; gap: 12px; }
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
     .section {
       background: var(--bg-card);
       border-radius: 12px;
       border: 1px solid var(--border);
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
       transition: all 0.2s;
     }
-    .section:hover { border-color: var(--accent); }
+
+    .section:hover {
+      border-color: var(--accent);
+    }
 
     .section-header {
       display: flex;
@@ -368,7 +627,10 @@
       cursor: pointer;
       user-select: none;
     }
-    .section-header.no-items { cursor: default; }
+
+    .section-header.no-items {
+      cursor: default;
+    }
 
     .section-title {
       flex: 1;
@@ -376,18 +638,37 @@
       font-weight: 700;
       color: var(--primary);
     }
-    [data-theme="dark"] .section-title { color: var(--text-main); }
-    .section-title small { font-weight: normal; font-size: 12px; color: var(--text-muted); }
 
-    .section-toggle { color: var(--text-muted); transition: transform 0.3s; font-size: 14px; }
-    .section.open .section-toggle { transform: rotate(-90deg); color: var(--accent); }
+    [data-theme="dark"] .section-title {
+      color: var(--text-main);
+    }
+
+    .section-title small {
+      font-weight: normal;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .section-toggle {
+      color: var(--text-muted);
+      transition: transform 0.3s;
+      font-size: 14px;
+    }
+
+    .section.open .section-toggle {
+      transform: rotate(-90deg);
+      color: var(--accent);
+    }
 
     .section-body {
       display: none;
       border-top: 1px solid var(--border);
       background: var(--bg-sub);
     }
-    .section.open .section-body { display: block; }
+
+    .section.open .section-body {
+      display: block;
+    }
 
     .sub-item {
       display: flex;
@@ -396,56 +677,125 @@
       padding: 14px 16px;
       border-bottom: 1px solid var(--border);
     }
-    .sub-item:last-child { border-bottom: none; }
-    .sub-title { flex: 1; font-size: 14.5px; }
+
+    .sub-item:last-child {
+      border-bottom: none;
+    }
+
+    .sub-title {
+      flex: 1;
+      font-size: 14.5px;
+    }
 
     /* ===== الأزرار ===== */
     .play-btn {
-      width: 27px; height: 27px;
+      width: 27px;
+      height: 27px;
       border-radius: 50%;
       border: none;
       background: var(--primary);
       color: #fff;
       font-size: 13px;
       cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.2s;
       box-shadow: 0 3px 7px rgba(26, 67, 49, 0.16);
       flex-shrink: 0;
     }
-    [data-theme="dark"] .play-btn { background: var(--accent); color: #000; }
-    .play-btn:hover { transform: scale(1.1); background: var(--accent); color: #fff; }
-    [data-theme="dark"] .play-btn:hover { background: #fff; }
-    .play-btn.playing { background: var(--accent); animation: pulse 1.5s infinite; }
 
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4); }
-      70% { box-shadow: 0 0 0 10px rgba(197, 160, 89, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+    [data-theme="dark"] .play-btn {
+      background: var(--accent);
+      color: #000;
     }
 
-    .dl-btn, .copy-link-btn {
-      width: 24px; height: 24px;
+    .play-btn:hover {
+      transform: scale(1.1);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    [data-theme="dark"] .play-btn:hover {
+      background: #fff;
+    }
+
+    .play-btn.playing {
+      background: var(--accent);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(197, 160, 89, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(197, 160, 89, 0);
+      }
+    }
+
+    .dl-btn,
+    .copy-link-btn {
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: transparent;
       color: var(--text-muted);
       font-size: 12px;
       cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.2s;
       flex-shrink: 0;
     }
-    .dl-btn:hover { background: var(--text-main); color: var(--bg-card); }
-    .copy-link-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-        
-    .sub-item .play-btn { width: 25px; height: 25px; font-size: 11px; }
-    .sub-item .dl-btn, .sub-item .copy-link-btn { width: 22px; height: 22px; font-size: 10px; }
+
+    .dl-btn:hover {
+      background: var(--text-main);
+      color: var(--bg-card);
+    }
+
+    .copy-link-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .sub-item .play-btn {
+      width: 25px;
+      height: 25px;
+      font-size: 11px;
+    }
+
+    .sub-item .dl-btn,
+    .sub-item .copy-link-btn {
+      width: 22px;
+      height: 22px;
+      font-size: 10px;
+    }
 
     /* ===== المفضلة الفارغة ===== */
-    .empty-fav { text-align: center; padding: 60px 20px; color: var(--text-muted); }
-    .empty-fav i { font-size: 64px; margin-bottom: 16px; opacity: 0.4; color: var(--heart); }
-    .empty-fav p { margin: 8px 0; font-size: 15px; }
+    .empty-fav {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-fav i {
+      font-size: 64px;
+      margin-bottom: 16px;
+      opacity: 0.4;
+      color: var(--heart);
+    }
+
+    .empty-fav p {
+      margin: 8px 0;
+      font-size: 15px;
+    }
 
     /* ===== التذييل ===== */
     .main-footer {
@@ -459,89 +809,262 @@
       text-align: center;
       font-size: 13px;
     }
+
     [data-theme="dark"] .main-footer {
       border-top-color: var(--border);
       background: #151d19;
       color: var(--text-muted);
     }
-    .main-footer p { margin: 0; }
-    .main-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    .main-footer a:hover { text-decoration: underline; }
+
+    .main-footer p {
+      margin: 0;
+    }
+
+    .main-footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .main-footer a:hover {
+      text-decoration: underline;
+    }
 
     /* واجهة الهاتف والقائمة الجانبية */
-    .header-actions { display:flex; align-items:center; gap:12px; }
-    .drawer-overlay { position:fixed; inset:0; background:rgba(0,0,0,.52); z-index:300; opacity:1; }
-    .drawer-overlay[hidden] { display:none; }
-    .side-drawer { position:fixed; top:0; right:0; bottom:0; width:min(82vw,330px); background:var(--bg-card); color:var(--text-main); z-index:310; transform:translateX(105%); transition:transform .28s ease; box-shadow:-12px 0 35px rgba(0,0,0,.22); padding:18px 14px; overflow-y:auto; }
-    .side-drawer.open { transform:translateX(0); }
-    .drawer-head { display:flex; align-items:center; justify-content:space-between; padding:8px 6px 20px; color:var(--primary); font-size:17px; }
-    .drawer-close,.drawer-item,.font-controls button { border:0; cursor:pointer; font:inherit; }
-    .drawer-close { background:var(--bg-sub); color:var(--text-main); width:36px;height:36px;border-radius:50%; }
-    .drawer-item { width:100%; display:flex; align-items:center; gap:13px; text-align:right; padding:13px 12px; border-radius:10px; background:transparent; color:var(--text-main); font-size:15px; }
-    .drawer-item i { width:20px; color:var(--accent); text-align:center; }
-    .drawer-item:hover { background:var(--bg-sub); }
-    .drawer-divider { height:1px; background:var(--border); margin:8px 4px; }
-    .drawer-foot { margin-top:26px; padding:14px 8px; border-top:1px solid var(--border); color:var(--text-muted); text-align:center; font-size:12px; }
-    .settings-panel { padding:8px 12px 12px; background:var(--bg-sub); border-radius:10px; }
-    .settings-label { font-size:13px; color:var(--text-muted); margin-bottom:8px; }
-    .about-panel { padding:10px 12px; background:var(--bg-sub); border-radius:10px; color:var(--text-muted); font-size:13px; line-height:1.8; text-align:center; }
-    .about-panel p + p { margin-top:8px; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.52);
+      z-index: 300;
+      opacity: 1;
+    }
+
+    .drawer-overlay[hidden] {
+      display: none;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(82vw, 330px);
+      background: var(--bg-card);
+      color: var(--text-main);
+      z-index: 310;
+      transform: translateX(105%);
+      transition: transform 0.28s ease;
+      box-shadow: -12px 0 35px rgba(0, 0, 0, 0.22);
+      padding: 18px 14px;
+      overflow-y: auto;
+    }
+
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 6px 20px;
+      color: var(--primary);
+      font-size: 17px;
+    }
+
+    .drawer-close,
+    .drawer-item,
+    .font-controls button {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .drawer-close {
+      background: var(--bg-sub);
+      color: var(--text-main);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+    }
+
+    .drawer-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-align: right;
+      padding: 13px 12px;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 15px;
+    }
+
+    .drawer-item i {
+      width: 20px;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .drawer-item:hover {
+      background: var(--bg-sub);
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 8px 4px;
+    }
+
+    .drawer-foot {
+      margin-top: 26px;
+      padding: 14px 8px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .settings-panel {
+      padding: 8px 12px 12px;
+      background: var(--bg-sub);
+      border-radius: 10px;
+    }
+
+    .settings-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .about-panel {
+      padding: 10px 12px;
+      background: var(--bg-sub);
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .about-panel p + p {
+      margin-top: 8px;
+    }
+
     .about-dedication {
-        width: fit-content;
-        max-width: 100%;
-        box-sizing: border-box;
-        margin: 10px auto 0;
-        padding: 6px 12px;
-        background: rgba(0, 0, 0, 0.03);
-        border: 1px dashed rgba(0, 0, 0, 0.12);
-        border-radius: 8px;
-        text-align: center;
-        color: #555;
+      width: fit-content;
+      max-width: 100%;
+      box-sizing: border-box;
+      margin: 10px auto 0;
+      padding: 6px 12px;
+      background: rgba(0, 0, 0, 0.03);
+      border: 1px dashed rgba(0, 0, 0, 0.12);
+      border-radius: 8px;
+      text-align: center;
+      color: #555;
     }
 
     .about-dedication-title {
-        color: #777;
-        font-size: 10px;
-        font-weight: 700;
-        line-height: 1.4;
+      color: #777;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.4;
     }
 
     .about-dedication-name {
-        margin-top: 2px;
-        color: #444;
-        font-size: 11.5px;
-        font-weight: 700;
-        line-height: 1.4;
+      margin-top: 2px;
+      color: #444;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.4;
     }
 
     .about-dedication-name small {
-        font-size: 9px;
-        font-weight: 500;
-        color: #777;
+      font-size: 9px;
+      font-weight: 500;
+      color: #777;
     }
 
     .about-dedication-prayer {
-        margin-top: 2px;
-        color: #777;
-        font-size: 9.5px;
-        font-weight: 400;
-        line-height: 1.4;
+      margin-top: 2px;
+      color: #777;
+      font-size: 9.5px;
+      font-weight: 400;
+      line-height: 1.4;
     }
-    .font-controls { display:flex; align-items:center; justify-content:center; gap:18px; margin:8px 0 12px; }
-    .font-controls button { width:38px;height:38px;border-radius:9px;background:var(--primary);color:white;font-size:22px; }
-    .section-title { font-size:calc(16px * var(--font-scale,1)); }
-    .sub-title,.today-act-title { font-size:calc(14px * var(--font-scale,1)); }
-    .month-name { font-size:calc(19px * var(--font-scale,1)); }
-    .month-desc,.drawer-item { font-size:calc(13px * var(--font-scale,1)); }
-    .view-title { font-size:calc(22px * var(--font-scale,1)); }
-    .today-title { font-size:calc(18px * var(--font-scale,1)); }
-    .today-date,.empty-fav p,.main-footer,.search-wrapper input,.home-search input { font-size:calc(14px * var(--font-scale,1)); }
-    .month-desc,.section-title,.sub-title,.today-act-title,.drawer-item { line-height:1.65; }
- 
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 8px 0 12px;
+    }
+
+    .font-controls button {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: white;
+      font-size: 22px;
+    }
+
+    .section-title {
+      font-size: calc(16px * var(--font-scale, 1));
+    }
+
+    .sub-title,
+    .today-act-title {
+      font-size: calc(14px * var(--font-scale, 1));
+    }
+
+    .month-name {
+      font-size: calc(19px * var(--font-scale, 1));
+    }
+
+    .month-desc,
+    .drawer-item {
+      font-size: calc(13px * var(--font-scale, 1));
+    }
+
+    .view-title {
+      font-size: calc(22px * var(--font-scale, 1));
+    }
+
+    .today-title {
+      font-size: calc(18px * var(--font-scale, 1));
+    }
+
+    .today-date,
+    .empty-fav p,
+    .main-footer,
+    .search-wrapper input,
+    .home-search input {
+      font-size: calc(14px * var(--font-scale, 1));
+    }
+
+    .month-desc,
+    .section-title,
+    .sub-title,
+    .today-act-title,
+    .drawer-item {
+      line-height: 1.65;
+    }
+
     /* ===== المشغل السفلي ===== */
     .player {
       position: fixed;
-      bottom: 0; left: 0; right: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
       background: rgba(26, 67, 49, 0.95);
       backdrop-filter: blur(15px);
       -webkit-backdrop-filter: blur(15px);
@@ -550,189 +1073,753 @@
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       border-top-left-radius: 24px;
       border-top-right-radius: 24px;
-      box-shadow: 0 -10px 30px rgba(0,0,0,0.2);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
       z-index: 100;
     }
-    [data-theme="dark"] .player { background: rgba(15, 23, 20, 0.98); border-color: var(--border); }
-    .player[hidden] { display: none; }
 
-    .player-info { text-align: center; margin-bottom: 8px; }
-    .player-close { position:absolute; top:8px; left:14px; width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.12); font-size:21px; }
-    .player-title { font-size: 16px; font-weight: 700; color: var(--accent); display: block; }
-    .player-sub { font-size: 12px; opacity: 0.7; display: block; }
-    .resume-badge { display: inline-block; margin-top: 4px; font-size: 10px; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 10px; }
-    .resume-badge[hidden] { display: none; }
-
-    .player audio { width: 100%; height: 36px; border-radius: 10px; margin-bottom: 8px; }
-
-    .player-controls { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; }
-    #playerFavBtn.active { color: #ff7777; }
-    .p-btn {
-      background: transparent; border: none; color: #fff;
-      font-size: 20px; cursor: pointer; transition: color 0.2s;
+    [data-theme="dark"] .player {
+      background: rgba(15, 23, 20, 0.98);
+      border-color: var(--border);
     }
-    .p-btn:hover { color: var(--accent); }
-    .p-btn:disabled { opacity: 0.3; }
+
+    .player[hidden] {
+      display: none;
+    }
+
+    .player-info {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .player-close {
+      position: absolute;
+      top: 8px;
+      left: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 21px;
+    }
+
+    .player-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+    }
+
+    .player-sub {
+      font-size: 12px;
+      opacity: 0.7;
+      display: block;
+    }
+
+    .resume-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .resume-badge[hidden] {
+      display: none;
+    }
+
+    .player audio {
+      width: 100%;
+      height: 36px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .player-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    #playerFavBtn.active {
+      color: #ff7777;
+    }
+
+    .p-btn {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .p-btn:hover {
+      color: var(--accent);
+    }
+
+    .p-btn:disabled {
+      opacity: 0.3;
+    }
 
     /* يظهر زر القراءة فقط للملفات التي أضيف لها نص قراءة */
-    .reading-player-btn{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:4px 8px;border:1px solid rgba(255,255,255,.25);border-radius:7px;line-height:1.35}
-    .reading-player-btn[hidden]{display:none}
+    .reading-player-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      padding: 4px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 7px;
+      line-height: 1.35;
+    }
+
+    .reading-player-btn[hidden] {
+      display: none;
+    }
+
     /* القراءة صفحة مستقلة كاملة وليست نافذة منبثقة */
-    .reading-modal{position:fixed;inset:0;z-index:9000;overflow-y:auto;background-color:#eee7d9;background-image:radial-gradient(ellipse at 12% 18%,rgba(164,139,103,.12) 0 2px,transparent 3px),radial-gradient(ellipse at 82% 72%,rgba(164,139,103,.10) 0 2px,transparent 3px),repeating-linear-gradient(45deg,rgba(164,139,103,.035) 0 1px,transparent 1px 15px);display:block;padding:18px}
-    .reading-modal[hidden]{display:none}
-    .reading-modal-card{position:relative;width:min(900px,100%);min-height:calc(100vh - 36px);margin:0 auto;background:#fff;color:#241d1b;border-radius:30px;padding:78px 48px 42px;box-shadow:0 12px 42px rgba(65,48,29,.18);scrollbar-width:thin}
-    .reading-modal-head{position:static;display:flex;align-items:center;justify-content:center;gap:10px;padding:0;margin:0 0 24px;border:0;min-height:32px}
-    .reading-modal-head h2{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:27px;font-weight:700;line-height:1.5;text-align:center;color:#25853b}
-    .reading-modal-head button{position:absolute;top:12px;right:12px;border:0;background:#f3f0e9;color:#554b40;border-radius:50%;width:29px;height:29px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-    .reading-modal-head button:hover{background:#e8e1d5}
-    .reading-modal-head #readingThemeToggle{right:auto;left:12px}
-    .reading-modal.reading-dark{background-color:#101713;background-image:radial-gradient(ellipse at 12% 18%,rgba(197,160,89,.08) 0 2px,transparent 3px),repeating-linear-gradient(45deg,rgba(197,160,89,.025) 0 1px,transparent 1px 15px)}
-    .reading-modal.reading-dark .reading-modal-card{background:#17221d;color:#e8eee9;box-shadow:0 12px 42px rgba(0,0,0,.5)}
-    .reading-modal.reading-dark .reading-modal-head h2{color:#8bcf91}
-    .reading-modal.reading-dark .reading-modal-head button{background:#26352d;color:#e8eee9}
-    .reading-modal.reading-dark .reading-modal-head button:hover{background:#34483c}
-    .reading-modal.reading-dark .reading-content{background-color:transparent!important;color:#e8eee9!important}
-    .reading-content{padding:0;white-space:normal;overflow-wrap:anywhere;border-radius:4px}
-    .reading-content p{margin:0 0 1em}
-    .reading-content img,.reading-content iframe{display:none}
-    .reading-content{direction:rtl}
-    .reading-content p,.reading-content div{font-size:14px!important;font-family:"Tajawal",sans-serif!important;line-height:1.8!important;text-align:justify!important}
-    body.reading-page-active{overflow:hidden}
+    .reading-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      overflow-y: auto;
+      background-color: #eee7d9;
+      background-image:
+        radial-gradient(ellipse at 12% 18%, rgba(164, 139, 103, 0.12) 0 2px, transparent 3px),
+        radial-gradient(ellipse at 82% 72%, rgba(164, 139, 103, 0.10) 0 2px, transparent 3px),
+        repeating-linear-gradient(45deg, rgba(164, 139, 103, 0.035) 0 1px, transparent 1px 15px);
+      display: block;
+      padding: 18px;
+    }
+
+    .reading-modal[hidden] {
+      display: none;
+    }
+
+    .reading-modal-card {
+      position: relative;
+      width: min(900px, 100%);
+      min-height: calc(100vh - 36px);
+      margin: 0 auto;
+      background: #fff;
+      color: #241d1b;
+      border-radius: 30px;
+      padding: 78px 48px 42px;
+      box-shadow: 0 12px 42px rgba(65, 48, 29, 0.18);
+      scrollbar-width: thin;
+    }
+
+    .reading-modal-head {
+      position: static;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0;
+      margin: 0 0 24px;
+      border: 0;
+      min-height: 32px;
+    }
+
+    .reading-modal-head h2 {
+      font-family: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: center;
+      color: #25853b;
+    }
+
+    .reading-modal-head button {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      border: 0;
+      background: #f3f0e9;
+      color: #554b40;
+      border-radius: 50%;
+      width: 29px;
+      height: 29px;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reading-modal-head button:hover {
+      background: #e8e1d5;
+    }
+
+    .reading-modal-head #readingThemeToggle {
+      right: auto;
+      left: 12px;
+    }
+
+    .reading-modal.reading-dark {
+      background-color: #101713;
+      background-image:
+        radial-gradient(ellipse at 12% 18%, rgba(197, 160, 89, 0.08) 0 2px, transparent 3px),
+        repeating-linear-gradient(45deg, rgba(197, 160, 89, 0.025) 0 1px, transparent 1px 15px);
+    }
+
+    .reading-modal.reading-dark .reading-modal-card {
+      background: #17221d;
+      color: #e8eee9;
+      box-shadow: 0 12px 42px rgba(0, 0, 0, 0.5);
+    }
+
+    .reading-modal.reading-dark .reading-modal-head h2 {
+      color: #8bcf91;
+    }
+
+    .reading-modal.reading-dark .reading-modal-head button {
+      background: #26352d;
+      color: #e8eee9;
+    }
+
+    .reading-modal.reading-dark .reading-modal-head button:hover {
+      background: #34483c;
+    }
+
+    .reading-modal.reading-dark .reading-content {
+      background-color: transparent !important;
+      color: #e8eee9 !important;
+    }
+
+    .reading-content {
+      padding: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      border-radius: 4px;
+      direction: rtl;
+    }
+
+    .reading-content p {
+      margin: 0 0 1em;
+    }
+
+    .reading-content img,
+    .reading-content iframe {
+      display: none;
+    }
+
+    .reading-content p,
+    .reading-content div {
+      font-size: 14px !important;
+      font-family: "Tajawal", sans-serif !important;
+      line-height: 1.8 !important;
+      text-align: justify !important;
+    }
+
+    body.reading-page-active {
+      overflow: hidden;
+    }
+
     body.reading-page-active .main-header,
     body.reading-page-active main,
     body.reading-page-active #player,
     body.reading-page-active #sideDrawer,
-    body.reading-page-active #drawerOverlay{display:none!important}
-    @media(max-width:600px){
-      .reading-modal{padding:0}
-      .reading-modal-card{width:100%;min-height:100vh;border-radius:0;padding:66px 22px 30px}
-      .reading-modal-head{margin-bottom:18px}
-      .reading-modal-head h2{font-size:24px}
-      .reading-modal-head button{width:29px;height:29px;font-size:13px}
+    body.reading-page-active #drawerOverlay {
+      display: none !important;
     }
-    .speed-control { display: flex; align-items: center; gap: 6px; color: #ccc; font-size: 14px; }
+
+    @media (max-width: 600px) {
+      .reading-modal {
+        padding: 0;
+      }
+      .reading-modal-card {
+        width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        padding: 66px 22px 30px;
+      }
+      .reading-modal-head {
+        margin-bottom: 18px;
+      }
+      .reading-modal-head h2 {
+        font-size: 24px;
+      }
+      .reading-modal-head button {
+        width: 29px;
+        height: 29px;
+        font-size: 13px;
+      }
+    }
+
+    .speed-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #ccc;
+      font-size: 14px;
+    }
+
     .speed-control select {
-      background: rgba(255,255,255,0.1); color: #fff;
-      border: none; padding: 4px 8px; border-radius: 6px;
-      font-family: inherit; font-size: 13px; outline: none; cursor: pointer;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      cursor: pointer;
     }
-    .speed-control select option { background: var(--primary); color: #fff; }
+
+    .speed-control select option {
+      background: var(--primary);
+      color: #fff;
+    }
 
     @media (max-width: 480px) {
-      .header-content h1 { font-size: 19px; }
-      .bismillah { font-size: 16px; }
-      .month-card { padding: 16px; }
-      .month-icon-wrapper { display: none; }
-      .month-name { font-size: 17px; }
+      .header-content h1 {
+        font-size: 19px;
+      }
+      .bismillah {
+        font-size: 16px;
+      }
+      .month-card {
+        padding: 16px;
+      }
+      .month-icon-wrapper {
+        display: none;
+      }
+      .month-name {
+        font-size: 17px;
+      }
     }
-  
-    /* تحسينات الواجهة المطلوبة */
-    :root{--font-scale:1}
-    body{font-size:calc(16px * var(--font-scale,1))}
-    .today-act-title{font-size:calc(14px * var(--font-scale,1))}
-    .view-heading .view-back{display:none}
-    .drawer-overlay{z-index:300}
-    .side-drawer{z-index:310}
-    [data-theme="dark"]{--bg:#0b100e;--bg-card:#151d19;--bg-sub:#1b2621;--text-main:#edf2ef;--text-muted:#b0bdb6;--border:#303d36}
 
-    .section-title{font-size:calc(16px * var(--font-scale,1))}
-    .sub-title{font-size:calc(14.5px * var(--font-scale,1))}
-    .month-name{font-size:calc(19px * var(--font-scale,1))}
-    .month-desc{font-size:calc(13px * var(--font-scale,1))}
-    .view-title{font-size:calc(24px * var(--font-scale,1))}
-    .today-title{font-size:calc(18px * var(--font-scale,1))}
-    .today-date{font-size:calc(13px * var(--font-scale,1))}
-    .section-heading{font-size:calc(14px * var(--font-scale,1))}
-    #search,.home-search input{font-size:calc(15px * var(--font-scale,1))}
-    .main-footer{font-size:calc(13px * var(--font-scale,1))}
+    /* ===== تحسينات الواجهة ===== */
+    .view-heading .view-back {
+      display: none;
+    }
 
+    [data-theme="dark"] {
+      --bg: #0b100e;
+      --bg-card: #151d19;
+      --bg-sub: #1b2621;
+      --text-main: #edf2ef;
+      --text-muted: #b0bdb6;
+      --border: #303d36;
+    }
+
+    .sub-title {
+      font-size: calc(14.5px * var(--font-scale, 1));
+    }
+
+    .today-date {
+      font-size: calc(13px * var(--font-scale, 1));
+    }
+
+    .section-heading {
+      font-size: calc(14px * var(--font-scale, 1));
+    }
+
+    #search,
+    .home-search input {
+      font-size: calc(15px * var(--font-scale, 1));
+    }
+
+    .main-footer {
+      font-size: calc(13px * var(--font-scale, 1));
+    }
 
     /* تعديلات الواجهة الجديدة */
-    .home-search { gap:6px; margin:14px 0 8px; }
-    .home-search input { padding:9px 11px; border-radius:10px; font-size:13px; }
-    .home-search button { padding:0 12px; border-radius:10px; font-size:13px; }
-    .home-search #globalSearchBtn { display:flex; align-items:center; justify-content:center; gap:8px; text-align:center; white-space:nowrap; }
-    .header-actions { gap:8px; }
-    .header-actions .icon-btn { width:36px; height:36px; font-size:15px; }
-    .header-actions .badge { width:18px; height:18px; font-size:10px; }
-    .main-header { position:relative; overflow:visible; padding-bottom:28px; }
-    .header-top { position:static; }
-    .menu-wrap { position:absolute; right:16px; bottom:-22px; z-index:30; }
-    .menu-wrap .icon-btn { width:44px; height:44px; }
-    main { padding-top:24px; }
-    .today-card { background:transparent; border:0; border-radius:0; box-shadow:none; padding:0; margin-top:8px; }
-    .today-header { margin:0; padding:10px 12px; border:1px solid var(--border); border-right:3px solid var(--accent); border-radius:12px; background:var(--bg-card); box-shadow:var(--shadow); }
-    .today-trigger { width:100%; color:inherit; text-align:right; cursor:pointer; font:inherit; }
-    .today-heading-text { display:flex; flex:1; flex-direction:column; align-items:flex-start; gap:0; }
-    .today-icon { font-size:19px; }
-    .today-title { font-size:16px; }
-    .today-date { font-size:11px; }
-    .today-chevron { color:var(--text-muted); font-size:12px; transition:transform .2s; }
-    .today-trigger[aria-expanded="true"] .today-chevron { transform:rotate(180deg); color:var(--accent); }
-    .today-content { margin-top:8px; padding:8px 12px; border:1px solid var(--border); border-radius:12px; background:var(--bg-card); }
-    .today-content[hidden] { display:none; }
-    .play-btn { width:27px; height:27px; font-size:12px; }
-    .dl-btn, .copy-link-btn { width:24px; height:24px; font-size:11px; }
-    .sub-item .play-btn { width:24px; height:24px; font-size:10px; }
-    .sub-item .dl-btn, .sub-item .copy-link-btn { width:21px; height:21px; font-size:9px; }
-
-
-    /* تحسينات الترويسة والبحث وتجربة الاستخدام */
-    .main-header { padding:5px 16px 18px; }
-    .main-header > .bismillah { margin:1px 0 3px; padding-top:0; line-height:1.25; }
-    .header-top { min-height:32px; }
-    .header-actions { top:7px; }
-    .menu-wrap .icon-btn { width:38px; height:38px; }
-    .header-content h1 { font-size:19px; margin:0 0 1px; line-height:1.3; }
-    .header-content .subtitle { margin:0 0 1px; line-height:1.25; }
-    .header-content .book-source { margin:0 0 2px; line-height:1.25; }
-    .header-content .note { margin:0; line-height:1.25; }
-    main { margin-top:-14px; padding-top:22px; }
-    .main-header { border-bottom-left-radius:0; border-bottom-right-radius:0; padding:10px 16px 30px; }
-    .main-header > .bismillah { display:block; margin:4px 0 8px; padding-top:3px; }
-    .header-top { display:block; position:static; min-height:42px; margin:0; }
-    .header-actions { position:absolute; left:16px; top:12px; display:flex; align-items:center; gap:7px; }
-    .header-actions .icon-btn { width:34px; height:34px; font-size:14px; }
-    .header-actions .badge { width:17px; height:17px; font-size:9px; }
-    .menu-wrap { position:absolute; right:16px; bottom:-1px; z-index:30; }
-    .menu-wrap .icon-btn { width:42px; height:42px; font-size:17px; }
-    .header-content h1 { margin-top:2px; }
-    .header-content .subtitle { margin:2px 0 3px; }
-    .header-content .book-source { margin:0 0 4px; }
-    main { padding-top:34px; }
-    .home-search { align-items:center; gap:5px; }
-    .home-search input { text-align:right; direction:rtl; padding:9px 10px; }
-    .home-search .search-clear { flex:0 0 30px; width:30px; height:34px; padding:0; display:flex; align-items:center; justify-content:center; background:var(--bg-sub); color:var(--text-muted); border:1px solid var(--border); border-radius:9px; }
-    .home-search .search-clear[hidden] { display:none; }
-    .home-search button:active,.icon-btn:active,.play-btn:active,.dl-btn:active { transform:scale(.94); filter:brightness(.92); }
-    .play-btn,.dl-btn,.icon-btn,.home-search button { transition:transform .16s ease,background .16s ease,color .16s ease,filter .16s ease,box-shadow .16s ease; }
-    .play-btn:hover,.dl-btn:hover { box-shadow:0 2px 8px rgba(0,0,0,.14); }
-    .dl-btn:active { background:var(--primary); color:#fff; }
-    .header-content,.home-search,.section-heading { min-width:0; }
-    @media(max-width:480px) {
-      .main-header { padding-left:12px; padding-right:12px; }
-      .main-header > .bismillah { font-size:16px; margin-top:5px; }
-      .header-actions { left:12px; top:12px; gap:5px; }
-      .header-actions .icon-btn { width:32px; height:32px; font-size:13px; }
-      .menu-wrap { right:12px; }
-      .home-search { gap:4px; }
-      .home-search input { font-size:12px; padding:9px 8px; }
-      .home-search button { padding:0 9px; font-size:12px; white-space:nowrap; }
+    .home-search {
+      gap: 6px;
+      margin: 14px 0 8px;
     }
 
+    .home-search input {
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .home-search button {
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .home-search #globalSearchBtn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      gap: 8px;
+    }
+
+    .header-actions .icon-btn {
+      width: 36px;
+      height: 36px;
+      font-size: 15px;
+    }
+
+    .header-actions .badge {
+      width: 18px;
+      height: 18px;
+      font-size: 10px;
+    }
+
+    .main-header {
+      position: relative;
+      overflow: visible;
+      padding-bottom: 28px;
+    }
+
+    .header-top {
+      position: static;
+    }
+
+    .menu-wrap {
+      position: absolute;
+      right: 16px;
+      bottom: -22px;
+      z-index: 30;
+    }
+
+    .menu-wrap .icon-btn {
+      width: 44px;
+      height: 44px;
+    }
+
+    main {
+      padding-top: 24px;
+    }
+
+    .today-card {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 0;
+      margin-top: 8px;
+    }
+
+    .today-header {
+      margin: 0;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-right: 3px solid var(--accent);
+      border-radius: 12px;
+      background: var(--bg-card);
+      box-shadow: var(--shadow);
+    }
+
+    .today-trigger {
+      width: 100%;
+      color: inherit;
+      text-align: right;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .today-heading-text {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
+
+    .today-icon {
+      font-size: 19px;
+    }
+
+    .today-title {
+      font-size: 16px;
+    }
+
+    .today-date {
+      font-size: 11px;
+    }
+
+    .today-chevron {
+      color: var(--text-muted);
+      font-size: 12px;
+      transition: transform 0.2s;
+    }
+
+    .today-trigger[aria-expanded="true"] .today-chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .today-content {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-card);
+    }
+
+    .today-content[hidden] {
+      display: none;
+    }
+
+    .play-btn {
+      width: 27px;
+      height: 27px;
+      font-size: 12px;
+    }
+
+    .dl-btn,
+    .copy-link-btn {
+      width: 24px;
+      height: 24px;
+      font-size: 11px;
+    }
+
+    .sub-item .play-btn {
+      width: 24px;
+      height: 24px;
+      font-size: 10px;
+    }
+
+    .sub-item .dl-btn,
+    .sub-item .copy-link-btn {
+      width: 21px;
+      height: 21px;
+      font-size: 9px;
+    }
+
+    /* تحسينات الترويسة والبحث */
+    .main-header {
+      padding: 5px 16px 18px;
+    }
+
+    .main-header > .bismillah {
+      margin: 1px 0 3px;
+      padding-top: 0;
+      line-height: 1.25;
+    }
+
+    .header-top {
+      min-height: 32px;
+    }
+
+    .header-actions {
+      top: 7px;
+    }
+
+    .menu-wrap .icon-btn {
+      width: 38px;
+      height: 38px;
+    }
+
+    .header-content h1 {
+      font-size: 19px;
+      margin: 0 0 1px;
+      line-height: 1.3;
+    }
+
+    .header-content .subtitle {
+      margin: 0 0 1px;
+      line-height: 1.25;
+    }
+
+    .header-content .book-source {
+      margin: 0 0 2px;
+      line-height: 1.25;
+    }
+
+    .header-content .note {
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    main {
+      margin-top: -14px;
+      padding-top: 22px;
+    }
+
+    .main-header {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      padding: 10px 16px 30px;
+    }
+
+    .main-header > .bismillah {
+      display: block;
+      margin: 4px 0 8px;
+      padding-top: 3px;
+    }
+
+    .header-top {
+      display: block;
+      position: static;
+      min-height: 42px;
+      margin: 0;
+    }
+
+    .header-actions {
+      position: absolute;
+      left: 16px;
+      top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .header-actions .icon-btn {
+      width: 34px;
+      height: 34px;
+      font-size: 14px;
+    }
+
+    .header-actions .badge {
+      width: 17px;
+      height: 17px;
+      font-size: 9px;
+    }
+
+    .menu-wrap {
+      position: absolute;
+      right: 16px;
+      bottom: -1px;
+      z-index: 30;
+    }
+
+    .menu-wrap .icon-btn {
+      width: 42px;
+      height: 42px;
+      font-size: 17px;
+    }
+
+    .header-content h1 {
+      margin-top: 2px;
+    }
+
+    .header-content .subtitle {
+      margin: 2px 0 3px;
+    }
+
+    .header-content .book-source {
+      margin: 0 0 4px;
+    }
+
+    main {
+      padding-top: 34px;
+    }
+
+    .home-search {
+      align-items: center;
+      gap: 5px;
+    }
+
+    .home-search input {
+      text-align: right;
+      direction: rtl;
+      padding: 9px 10px;
+    }
+
+    .home-search .search-clear {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 34px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-sub);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .home-search .search-clear[hidden] {
+      display: none;
+    }
+
+    .home-search button:active,
+    .icon-btn:active,
+    .play-btn:active,
+    .dl-btn:active {
+      transform: scale(0.94);
+      filter: brightness(0.92);
+    }
+
+    .play-btn,
+    .dl-btn,
+    .icon-btn,
+    .home-search button {
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .play-btn:hover,
+    .dl-btn:hover {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .dl-btn:active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .header-content,
+    .home-search,
+    .section-heading {
+      min-width: 0;
+    }
+
+    @media (max-width: 480px) {
+      .main-header {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+      .main-header > .bismillah {
+        font-size: 16px;
+        margin-top: 5px;
+      }
+      .header-actions {
+        left: 12px;
+        top: 12px;
+        gap: 5px;
+      }
+      .header-actions .icon-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 13px;
+      }
+      .menu-wrap {
+        right: 12px;
+      }
+      .home-search {
+        gap: 4px;
+      }
+      .home-search input {
+        font-size: 12px;
+        padding: 9px 8px;
+      }
+      .home-search button {
+        padding: 0 9px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+    }
 
     /* إبراز عناوين الأقسام في القوائم */
     .section-title {
       font-size: calc(17px * var(--font-scale, 1));
       font-weight: 800;
     }
+
     .section-title small {
       font-size: 12px;
       font-weight: 400;
     }
 
-
-    /* توحيد تصغير أزرار التشغيل والتحميل والنسخ في عناوين جميع الأقسام */
+    /* توحيد تصغير أزرار التشغيل والتحميل والنسخ */
     .section-header .play-btn {
       width: 24px;
       height: 24px;
@@ -740,6 +1827,7 @@
       font-size: 10px;
       flex: 0 0 24px;
     }
+
     .section-header .dl-btn,
     .section-header .copy-link-btn {
       width: 21px;
@@ -748,26 +1836,37 @@
       font-size: 9px;
       flex: 0 0 21px;
     }
+
     .section-header {
       gap: 7px;
     }
 
-  
-    /* قائمة صوتية مضغوطة مع الحفاظ على سهولة لمس الأزرار */
-    .content { gap: 7px; }
-    .section { border-radius: 10px; }
+    /* قائمة صوتية مضغوطة */
+    .content {
+      gap: 7px;
+    }
+
+    .section {
+      border-radius: 10px;
+    }
+
     .section-header {
       padding: 9px 12px;
       gap: 7px;
       min-height: 48px;
     }
+
     .section-title {
       font-size: 14px;
       line-height: 1.35;
       font-weight: 700;
       overflow-wrap: anywhere;
     }
-    .section-title small { font-size: 11px; }
+
+    .section-title small {
+      font-size: 11px;
+    }
+
     .section-header .play-btn {
       width: 34px;
       height: 34px;
@@ -775,6 +1874,7 @@
       flex: 0 0 34px;
       font-size: 12px;
     }
+
     .section-header .dl-btn,
     .section-header .copy-link-btn {
       width: 32px;
@@ -783,17 +1883,40 @@
       flex: 0 0 32px;
       font-size: 11px;
     }
-    .section-header .section-toggle { font-size: 12px; }
-    @media (max-width: 480px) {
-      .content { gap: 6px; }
-      .section-header { padding: 8px 10px; gap: 6px; min-height: 46px; }
-      .section-title { font-size: 13.5px; line-height: 1.3; }
-      .section-header .play-btn { width: 34px; height: 34px; min-width: 34px; flex-basis: 34px; }
-      .section-header .dl-btn,
-      .section-header .copy-link-btn { width: 32px; height: 32px; min-width: 32px; flex-basis: 32px; }
+
+    .section-header .section-toggle {
+      font-size: 12px;
     }
 
-    /* عناوين رئيسية مع نص فرعي دون زيادة ارتفاع البطاقات */
+    @media (max-width: 480px) {
+      .content {
+        gap: 6px;
+      }
+      .section-header {
+        padding: 8px 10px;
+        gap: 6px;
+        min-height: 46px;
+      }
+      .section-title {
+        font-size: 13.5px;
+        line-height: 1.3;
+      }
+      .section-header .play-btn {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        flex-basis: 34px;
+      }
+      .section-header .dl-btn,
+      .section-header .copy-link-btn {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        flex-basis: 32px;
+      }
+    }
+
+    /* عناوين رئيسية مع نص فرعي */
     .section-title.has-subtitle {
       display: flex;
       flex-direction: column;
@@ -801,7 +1924,12 @@
       gap: 0;
       line-height: 1.15;
     }
-    .section-main-title { display: block; line-height: 1.2; }
+
+    .section-main-title {
+      display: block;
+      line-height: 1.2;
+    }
+
     .section-subtitle {
       display: block;
       margin-top: 1px;
@@ -810,181 +1938,361 @@
       font-weight: 500;
       line-height: 1.1;
     }
-    [data-theme="dark"] .section-subtitle { color: #A7B9AE; }
-    @media (max-width: 480px) {
-      .section-title.has-subtitle { line-height: 1.1; }
-      .section-subtitle { font-size: 10px; margin-top: 1px; }
+
+    [data-theme="dark"] .section-subtitle {
+      color: #A7B9AE;
     }
 
-  
-    /* تصغير عبارة الحقوق في التذييل */
-    .main-footer { font-size: 11px; }
-    .main-footer p { font-size: 11px; line-height: 1.5; }
     @media (max-width: 480px) {
-      .main-footer { font-size: 10px; padding: 13px 12px; }
-      .main-footer p { font-size: 10px; }
+      .section-title.has-subtitle {
+        line-height: 1.1;
+      }
+      .section-subtitle {
+        font-size: 10px;
+        margin-top: 1px;
+      }
     }
-  
-    /* إخفاء ميزة أعمال اليوم مؤقتاً بناءً على طلب المستخدم */
-    #todayCard { display: none !important; }
-  
-    /* ضبط الترويسة: خط أهدأ ومسافات أكثر توازناً دون زيادة الارتفاع */
+
+    /* تصغير عبارة الحقوق */
+    .main-footer {
+      font-size: 11px;
+    }
+
+    .main-footer p {
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 480px) {
+      .main-footer {
+        font-size: 10px;
+        padding: 13px 12px;
+      }
+      .main-footer p {
+        font-size: 10px;
+      }
+    }
+
+    /* بطاقة أعمال اليوم والليلة مفعّلة وتظهر تحت الترويسة مباشرةً */
+
+    /* ضبط الترويسة */
     .main-header > .bismillah {
       font-size: 15px;
       margin-bottom: 4px;
       line-height: 1.2;
     }
-    .header-content .book-source { margin-bottom: 5px; }
-    .header-content .note { margin-top: 2px; }
+
+    .header-content .book-source {
+      margin-bottom: 5px;
+    }
+
+    .header-content .note {
+      margin-top: 2px;
+    }
+
     @media (max-width: 480px) {
-      .main-header { padding-top: 6px; }
+      .main-header {
+        padding-top: 6px;
+      }
       .main-header > .bismillah {
         font-size: 14px;
         margin: 1px 0 4px;
         padding-top: 0;
       }
-      .header-top { min-height: 38px; }
-      .header-content .book-source { margin-bottom: 5px; }
-      .header-content .note { margin-top: 2px; }
+      .header-top {
+        min-height: 38px;
+      }
+      .header-content .book-source {
+        margin-bottom: 5px;
+      }
+      .header-content .note {
+        margin-top: 2px;
+      }
     }
-  
+
     /* ضبط الترويسة وأدواتها */
-    .main-header { padding: 2px 12px 8px !important; }
+    .main-header {
+      padding: 2px 12px 8px !important;
+    }
+
     .main-header > .bismillah {
-      font-size: 12px !important; font-weight: 500 !important;
-      line-height: 1.15 !important; margin: 0 0 1px !important; padding: 0 !important;
+      font-size: 12px !important;
+      font-weight: 500 !important;
+      line-height: 1.15 !important;
+      margin: 0 0 1px !important;
+      padding: 0 !important;
     }
+
     .header-top {
-      position: relative !important; display: block !important;
-      min-height: 36px !important; height: 36px !important; margin: 0 !important;
+      position: relative !important;
+      display: block !important;
+      min-height: 36px !important;
+      height: 36px !important;
+      margin: 0 !important;
     }
-    /* إعادة القائمة إلى موضعها السابق في أسفل يمين الترويسة */
+
     .menu-wrap {
-      position: absolute !important; right: 16px !important; left: auto !important;
-      top: auto !important; bottom: -1px !important; z-index: 31 !important;
+      position: absolute !important;
+      right: 16px !important;
+      left: auto !important;
+      top: auto !important;
+      bottom: -1px !important;
+      z-index: 31 !important;
     }
-    .menu-wrap .icon-btn { width: 34px !important; height: 34px !important; }
-    /* إعادة الوضع الليلي والمفضلة إلى موضعهما السابق أعلى اليسار مع تصغيرهما */
+
+    .menu-wrap .icon-btn {
+      width: 34px !important;
+      height: 34px !important;
+    }
+
     .header-actions {
-      position: absolute !important; left: 4px !important; right: auto !important;
-      top: 4px !important; display: flex !important; align-items: center !important; gap: 5px !important;
+      position: absolute !important;
+      left: 4px !important;
+      right: auto !important;
+      top: 4px !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 5px !important;
     }
+
     .header-actions .icon-btn {
-      width: 28px !important; height: 28px !important; font-size: 12px !important;
+      width: 28px !important;
+      height: 28px !important;
+      font-size: 12px !important;
     }
-    .header-actions .badge { width: 15px !important; height: 15px !important; font-size: 8px !important; }
+
+    .header-actions .badge {
+      width: 15px !important;
+      height: 15px !important;
+      font-size: 8px !important;
+    }
+
     .header-content {
-      box-sizing: border-box !important; padding-left: 44px !important;
-      padding-right: 44px !important; min-width: 0 !important;
+      box-sizing: border-box !important;
+      padding-left: 44px !important;
+      padding-right: 44px !important;
+      min-width: 0 !important;
     }
+
     .header-content h1 {
-      font-size: 25px !important; font-weight: 800 !important;
-      line-height: 1.15 !important; margin: 0 0 2px !important;
+      font-size: 25px !important;
+      font-weight: 800 !important;
+      line-height: 1.15 !important;
+      margin: 0 0 2px !important;
     }
-    .header-content .subtitle { font-size: 12px !important; line-height: 1.15 !important; margin: 0 0 2px !important; }
-    .header-content .book-source { margin: 0 0 7px !important; line-height: 1.2 !important; }
-    .header-content .note { font-size: 10px !important; line-height: 1.25 !important; margin: 0 !important; overflow-wrap: anywhere; }
 
-    /* تقليل ارتفاع البحث وتقريب البحث من الترويسة */
-    .home-search { gap: 5px !important; margin: 5px 0 5px !important; align-items: center !important; }
+    .header-content .subtitle {
+      font-size: 12px !important;
+      line-height: 1.15 !important;
+      margin: 0 0 2px !important;
+    }
+
+    .header-content .book-source {
+      margin: 0 0 7px !important;
+      line-height: 1.2 !important;
+    }
+
+    .header-content .note {
+      font-size: 10px !important;
+      line-height: 1.25 !important;
+      margin: 0 !important;
+      overflow-wrap: anywhere;
+    }
+
+    /* تقليل ارتفاع البحث */
+    .home-search {
+      gap: 5px !important;
+      margin: 5px 0 5px !important;
+      align-items: center !important;
+    }
+
     .home-search input {
-      min-height: 32px !important; height: 32px !important;
-      box-sizing: border-box !important; padding: 5px 9px !important;
-      font-size: 12px !important; border-radius: 9px !important;
+      min-height: 32px !important;
+      height: 32px !important;
+      box-sizing: border-box !important;
+      padding: 5px 9px !important;
+      font-size: 12px !important;
+      border-radius: 9px !important;
     }
+
     .home-search button#globalSearchBtn {
-      min-height: 32px !important; height: 32px !important;
-      box-sizing: border-box !important; padding: 0 10px !important;
-      font-size: 12px !important; border-radius: 9px !important;
-    }
-    .home-search .search-clear { width: 28px !important; height: 28px !important; flex-basis: 28px !important; }
-    .section-heading { font-size: 12px !important; margin: 13px 0 12px !important; }
-
-    @media (max-width: 480px) {
-      .main-header { padding: 2px 8px 7px !important; }
-      .main-header > .bismillah { font-size: 12px !important; }
-      .header-top { min-height: 34px !important; height: 34px !important; }
-      .menu-wrap { right: 8px !important; bottom: -1px !important; }
-      .header-actions { left: 4px !important; right: auto !important; top: 4px !important; gap: 4px !important; }
-      .header-actions .icon-btn { width: 26px !important; height: 26px !important; font-size: 11px !important; }
-      .header-actions .badge { width: 14px !important; height: 14px !important; font-size: 8px !important; }
-      .menu-wrap .icon-btn { width: 32px !important; height: 32px !important; }
-      .header-content { padding-left: 42px !important; padding-right: 42px !important; }
-      .header-content h1 { font-size: 24px !important; }
-      .header-content .book-source { margin-bottom: 7px !important; }
-      /* إبعاد عنوان الشهر عن الترويسة */
-      #monthTitle { margin-top: 12px !important; }
-      main { padding-top: 14px !important; }
-      .home-search { margin-top: 4px !important; margin-bottom: 4px !important; gap: 4px !important; }
-      .home-search input, .home-search button#globalSearchBtn { height: 25px !important; min-height: 25px !important; }
-      .home-search input { padding: 4px 8px !important; font-size: 11px !important; }
-      .home-search button#globalSearchBtn { padding: 0 8px !important; font-size: 11px !important; }
-      .section-heading { font-size: 11px !important; margin: 11px 0 10px !important; }
+      min-height: 32px !important;
+      height: 32px !important;
+      box-sizing: border-box !important;
+      padding: 0 10px !important;
+      font-size: 12px !important;
+      border-radius: 9px !important;
     }
 
-    /* تثبيت مواضع عناصر الترويسة بعد جميع قواعد التنسيق السابقة */
+    .home-search .search-clear {
+      width: 28px !important;
+      height: 28px !important;
+      flex-basis: 28px !important;
+    }
+
+    .section-heading {
+      font-size: 12px !important;
+      margin: 13px 0 12px !important;
+    }
+
     @media (max-width: 480px) {
-      .main-header { position: relative !important; }
-      .header-top { position: static !important; }
+      .main-header {
+        padding: 2px 8px 7px !important;
+      }
+      .main-header > .bismillah {
+        font-size: 12px !important;
+      }
+      .header-top {
+        min-height: 34px !important;
+        height: 34px !important;
+      }
+      .menu-wrap {
+        right: 8px !important;
+        bottom: -1px !important;
+      }
+      .header-actions {
+        left: 4px !important;
+        right: auto !important;
+        top: 4px !important;
+        gap: 4px !important;
+      }
+      .header-actions .icon-btn {
+        width: 26px !important;
+        height: 26px !important;
+        font-size: 11px !important;
+      }
+      .header-actions .badge {
+        width: 14px !important;
+        height: 14px !important;
+        font-size: 8px !important;
+      }
+      .menu-wrap .icon-btn {
+        width: 32px !important;
+        height: 32px !important;
+      }
+      .header-content {
+        padding-left: 42px !important;
+        padding-right: 42px !important;
+      }
+      .header-content h1 {
+        font-size: 24px !important;
+      }
+      .header-content .book-source {
+        margin-bottom: 7px !important;
+      }
+      #monthTitle {
+        margin-top: 12px !important;
+      }
+      main {
+        padding-top: 14px !important;
+      }
+      .home-search {
+        margin-top: 4px !important;
+        margin-bottom: 4px !important;
+        gap: 4px !important;
+      }
+      .home-search input,
+      .home-search button#globalSearchBtn {
+        height: 25px !important;
+        min-height: 25px !important;
+      }
+      .home-search input {
+        padding: 4px 8px !important;
+        font-size: 11px !important;
+      }
+      .home-search button#globalSearchBtn {
+        padding: 0 8px !important;
+        font-size: 11px !important;
+      }
+      .section-heading {
+        font-size: 11px !important;
+        margin: 11px 0 10px !important;
+      }
+    }
+
+    /* تثبيت مواضع عناصر الترويسة */
+    @media (max-width: 480px) {
+      .main-header {
+        position: relative !important;
+      }
+      .header-top {
+        position: static !important;
+      }
       .menu-wrap {
         position: absolute !important;
-        right: 8px !important; left: auto !important;
-        top: auto !important; bottom: 6px !important;
+        right: 8px !important;
+        left: auto !important;
+        top: auto !important;
+        bottom: 6px !important;
         z-index: 50 !important;
       }
       .menu-wrap .icon-btn {
-        width: 32px !important; height: 32px !important;
+        width: 32px !important;
+        height: 32px !important;
       }
       .header-actions {
         position: absolute !important;
-        left: 4px !important; right: auto !important;
+        left: 4px !important;
+        right: auto !important;
         top: 4px !important;
         z-index: 50 !important;
       }
       .home-search input,
       .home-search button#globalSearchBtn {
         box-sizing: border-box !important;
-        height: 25px !important; min-height: 25px !important;
+        height: 25px !important;
+        min-height: 25px !important;
       }
     }
 
-  
-    /* التعديلات المطلوبة على الترويسة والبحث */
+    /* التعديلات النهائية على الترويسة والبحث */
     .main-header > .bismillah {
       margin-top: 3px !important;
       padding-top: 3px !important;
     }
+
     .home-search input,
     .home-search button#globalSearchBtn {
       box-sizing: border-box !important;
       height: 30px !important;
       min-height: 30px !important;
     }
-    /* رفع اسم الموقع والسطر الذي تحته 9 بكسل، والسطر الثالث 5 بكسل */
+
+    /* رفع اسم الموقع والسطر الذي تحته 9 بكسل */
     .header-content h1,
     .header-content .subtitle {
       transform: translateY(-9px) !important;
     }
+
     .header-content .book-source {
       transform: translateY(-5px) !important;
     }
+
     .header-content .note {
       transform: translateY(-3px) !important;
     }
-</style>
+  </style>
 </head>
+
 <body>
+
   <!-- ==================== الهيدر ==================== -->
   <header class="main-header">
     <p class="bismillah">بسم الله الرحمن الرحيم</p>
     <div class="header-top">
-      <div class="menu-wrap"><button id="menuToggle" class="icon-btn" aria-label="القائمة" aria-expanded="false"><i class="fa-solid fa-bars"></i></button></div>
+      <div class="menu-wrap">
+        <button id="menuToggle" class="icon-btn" aria-label="القائمة" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
       <div class="header-actions">
-      <button id="themeToggle" class="icon-btn" aria-label="تغيير المظهر"><i class="fa-solid fa-moon"></i></button>
-      <button id="favHeaderBtn" class="icon-btn fav-btn-header" aria-label="المفضلة">
-        <i class="fa-solid fa-heart"></i>
-        <span id="favCount" class="badge">0</span>
-      </button>
+        <button id="themeToggle" class="icon-btn" aria-label="تغيير المظهر">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="favHeaderBtn" class="icon-btn fav-btn-header" aria-label="المفضلة">
+          <i class="fa-solid fa-heart"></i>
+          <span id="favCount" class="badge">0</span>
+        </button>
       </div>
     </div>
     <div class="header-content">
@@ -996,19 +2304,47 @@
   </header>
 
   <div id="drawerOverlay" class="drawer-overlay" hidden></div>
+
   <aside id="sideDrawer" class="side-drawer" aria-hidden="true">
-    <div class="drawer-head"><strong>أعمال الأشهر الثلاثة</strong><button id="drawerClose" class="drawer-close" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button></div>
-    <button class="drawer-item" id="drawerHome"><i class="fa-solid fa-house"></i> الرئيسية</button>
-    <button class="drawer-item" id="drawerAllContent"><i class="fa-solid fa-list"></i> جميع المحتوى</button>
-    <button class="drawer-item" id="drawerFavorites"><i class="fa-regular fa-heart"></i> المفضلة</button>
+    <div class="drawer-head">
+      <strong>أعمال الأشهر الثلاثة</strong>
+      <button id="drawerClose" class="drawer-close" aria-label="إغلاق">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <button class="drawer-item" id="drawerHome">
+      <i class="fa-solid fa-house"></i> الرئيسية
+    </button>
+    <button class="drawer-item" id="drawerAllContent">
+      <i class="fa-solid fa-list"></i> جميع المحتوى
+    </button>
+    <button class="drawer-item" id="drawerFavorites">
+      <i class="fa-regular fa-heart"></i> المفضلة
+    </button>
+
     <div class="drawer-divider"></div>
-    <button class="drawer-item" id="drawerSettings"><i class="fa-solid fa-sliders"></i> الإعدادات</button>
+
+    <button class="drawer-item" id="drawerSettings">
+      <i class="fa-solid fa-sliders"></i> الإعدادات
+    </button>
+
     <div id="settingsPanel" class="settings-panel" hidden>
       <div class="settings-label">حجم الخط</div>
-      <div class="font-controls"><button id="fontDecrease" aria-label="تصغير الخط">−</button><span id="fontScaleLabel">100%</span><button id="fontIncrease" aria-label="تكبير الخط">+</button></div>
-      <button class="drawer-item" id="drawerTheme"><i class="fa-solid fa-moon"></i> الوضع الليلي / النهاري</button>
+      <div class="font-controls">
+        <button id="fontDecrease" aria-label="تصغير الخط">−</button>
+        <span id="fontScaleLabel">100%</span>
+        <button id="fontIncrease" aria-label="تكبير الخط">+</button>
+      </div>
+      <button class="drawer-item" id="drawerTheme">
+        <i class="fa-solid fa-moon"></i> الوضع الليلي / النهاري
+      </button>
     </div>
-    <button class="drawer-item" id="drawerAbout"><i class="fa-solid fa-circle-info"></i> عن الموقع</button>
+
+    <button class="drawer-item" id="drawerAbout">
+      <i class="fa-solid fa-circle-info"></i> عن الموقع
+    </button>
+
     <div id="aboutPanel" class="settings-panel about-panel" hidden>
       <p>موقع يجمع أعمال وأدعية وزيارات أشهر رجب وشعبان وشهر رمضان من كتاب "الدعاء والزيارة" لآية الله العظمى السيد محمد الحسيني الشيرازي (رحمه الله تعالى)، مع إمكانية الاستماع إلى الملفات الصوتية وتنزيلها وحفظ الأعمال المفضلة.</p>
       <p>إعداد: مؤسسة العقيلة الثقافية الخيرية.</p>
@@ -1018,8 +2354,14 @@
         <div class="about-dedication-prayer">الفاتحة والإخلاص مع الصلاة على محمد وآل محمد</div>
       </div>
     </div>
-    <button class="drawer-item" id="drawerContact"><i class="fa-solid fa-envelope"></i> تواصل معنا</button>
-    <button class="drawer-item" id="drawerShare"><i class="fa-solid fa-share-nodes"></i> مشاركة التطبيق</button>
+
+    <button class="drawer-item" id="drawerContact">
+      <i class="fa-solid fa-envelope"></i> تواصل معنا
+    </button>
+    <button class="drawer-item" id="drawerShare">
+      <i class="fa-solid fa-share-nodes"></i> مشاركة التطبيق
+    </button>
+
     <div class="drawer-foot">مؤسسة العقيلة الثقافية الخيرية</div>
   </aside>
 
@@ -1030,7 +2372,7 @@
         <button type="button" id="todayToggle" class="today-header today-trigger" aria-expanded="false">
           <i class="fa-regular fa-calendar-check today-icon"></i>
           <span class="today-heading-text">
-            <span class="today-title">أعمال اليوم</span>
+            <span class="today-title">أعمال اليوم والليلة</span>
             <span class="today-date" id="todayDate"></span>
           </span>
           <i class="fa-solid fa-chevron-down today-chevron"></i>
@@ -1038,8 +2380,18 @@
         <div id="todayContent" class="today-content" hidden></div>
       </div>
 
-      <div class="home-search"><input type="search" id="globalSearch" placeholder="ابحث في جميع أعمال الأشهر الثلاثة..." aria-label="بحث شامل"><button type="button" id="globalSearchClear" class="search-clear" aria-label="مسح البحث" hidden><i class="fa-solid fa-xmark"></i></button><button type="button" id="globalSearchBtn"><i class="fa-solid fa-magnifying-glass"></i> بحث</button></div>
+      <div class="home-search">
+        <input type="search" id="globalSearch" placeholder="ابحث في جميع أعمال الأشهر الثلاثة..." aria-label="بحث شامل">
+        <button type="button" id="globalSearchClear" class="search-clear" aria-label="مسح البحث" hidden>
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <button type="button" id="globalSearchBtn">
+          <i class="fa-solid fa-magnifying-glass"></i> بحث
+        </button>
+      </div>
+
       <div id="globalResults" class="global-results" aria-live="polite"></div>
+
       <div class="section-heading">
         <span>اختر الشهر</span>
         <div class="line"></div>
@@ -1051,33 +2403,35 @@
     <!-- ==================== صفحة الشهر ==================== -->
     <div id="monthView" class="view fade-in" hidden>
       <h2 id="monthTitle" class="view-title"></h2>
-      
       <div class="search-wrapper">
         <i class="fa-solid fa-magnifying-glass search-icon"></i>
         <input type="search" id="search" placeholder="ابحث داخل هذا الشهر...">
       </div>
-      
       <div id="content" class="content"></div>
     </div>
 
     <!-- ==================== صفحة المفضلة ==================== -->
     <div id="favoritesView" class="view fade-in" hidden>
-      <h2 class="view-title"><i class="fa-solid fa-heart" style="color:var(--heart)"></i> المفضلة</h2>
+      <h2 class="view-title">
+        <i class="fa-solid fa-heart" style="color:var(--heart)"></i> المفضلة
+      </h2>
       <div id="favoritesContent" class="content"></div>
     </div>
-
   </main>
 
   <footer class="main-footer">
     <p>© <span id="footerYear"></span> جميع الحقوق محفوظة لدى مؤسسة العقيلة الثقافية الخيرية</p>
   </footer>
+
   <script>
     document.getElementById("footerYear").textContent = new Date().getFullYear();
   </script>
 
   <!-- المشغل الصوتي -->
   <div class="player" id="player" hidden>
-    <button type="button" id="playerClose" class="p-btn player-close" aria-label="إغلاق المشغل"><i class="fa-solid fa-xmark"></i></button>
+    <button type="button" id="playerClose" class="p-btn player-close" aria-label="إغلاق المشغل">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
     <div class="player-info">
       <span class="player-title" id="playerTitle"></span>
       <span class="player-sub" id="playerSub"></span>
@@ -1085,9 +2439,15 @@
     </div>
     <audio id="audio" controls preload="metadata"></audio>
     <div class="player-controls">
-      <button type="button" id="playerFavBtn" class="p-btn" aria-label="إضافة إلى المفضلة" title="إضافة إلى المفضلة"><i class="fa-regular fa-heart"></i></button>
-      <button id="prevBtn" class="p-btn"><i class="fa-solid fa-backward-step"></i></button>
-      <button id="nextBtn" class="p-btn"><i class="fa-solid fa-forward-step"></i></button>
+      <button type="button" id="playerFavBtn" class="p-btn" aria-label="إضافة إلى المفضلة" title="إضافة إلى المفضلة">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <button id="prevBtn" class="p-btn">
+        <i class="fa-solid fa-backward-step"></i>
+      </button>
+      <button id="nextBtn" class="p-btn">
+        <i class="fa-solid fa-forward-step"></i>
+      </button>
       <div class="speed-control">
         <i class="fa-solid fa-gauge-high"></i>
         <select id="speedSelect">
@@ -1099,13 +2459,26 @@
           <option value="2">2×</option>
         </select>
       </div>
-      <button id="downloadBtn" class="p-btn"><i class="fa-solid fa-download"></i></button>
-      <button type="button" id="readingBtn" class="p-btn reading-player-btn" hidden><i class="fa-solid fa-book-open"></i><span>القراءة</span></button>
+      <button id="downloadBtn" class="p-btn">
+        <i class="fa-solid fa-download"></i>
+      </button>
+      <button type="button" id="readingBtn" class="p-btn reading-player-btn" hidden>
+        <i class="fa-solid fa-book-open"></i><span>القراءة</span>
+      </button>
     </div>
   </div>
+
   <div id="readingModal" class="reading-modal" hidden>
     <div class="reading-modal-card" role="dialog" aria-modal="true" aria-labelledby="readingModalTitle">
-      <div class="reading-modal-head"><button type="button" id="readingBack" aria-label="الرجوع للخلف" title="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2 id="readingModalTitle">القراءة</h2><button type="button" id="readingThemeToggle" aria-label="تفعيل الوضع الليلي" title="الوضع الليلي"><i class="fa-solid fa-moon"></i></button></div>
+      <div class="reading-modal-head">
+        <button type="button" id="readingBack" aria-label="الرجوع للخلف" title="رجوع">
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <h2 id="readingModalTitle">القراءة</h2>
+        <button type="button" id="readingThemeToggle" aria-label="تفعيل الوضع الليلي" title="الوضع الليلي">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
       <article id="readingContent" class="reading-content" dir="rtl"></article>
     </div>
   </div>
@@ -1115,12 +2488,12 @@
   <script src="readings-rajab.js?v=20261219-002"></script>
   <script src="readings-shaban.js?v=20261219-002"></script>
   <script src="readings-ramadan.js?v=20261219-002"></script>
+
   <script>
     // بيانات الموقع محملة من data.js قبل هذا السكربت.
 
     // ---------------- البرمجة (JS) ----------------
     const $ = (sel) => document.querySelector(sel);
-
     const homeView = $("#homeView");
     const monthView = $("#monthView");
     const favoritesView = $("#favoritesView");
@@ -1173,109 +2546,158 @@
           const parsed = JSON.parse(saved);
           if (parsed && typeof parsed === "object") {
             Object.keys(parsed).forEach((k) => {
-            const savedMonth = parsed[k];
-            if (!savedMonth || typeof savedMonth !== "object") return;
-            if (k === "ramadan" && Array.isArray(savedMonth.sections) && Array.isArray(DATA.ramadan?.sections)) {
-              // احتفظ بتعديلات لوحة الإدارة، لكن لا تسمح لبيانات قديمة محفوظة على الهاتف بإعادة ترتيب رمضان.
-              const savedByNumber = new Map(savedMonth.sections.map(item => [Number(item.audioNumber), item]));
-              const canonical = DATA.ramadan.sections;
-              const reordered = canonical.map(item => {
-                const savedItem = savedByNumber.get(Number(item.audioNumber));
-                return savedItem ? { ...item, ...savedItem } : item;
-              });
-              DATA[k] = { ...savedMonth, ...DATA[k], sections: reordered };
-            } else {
-              DATA[k] = savedMonth;
-            }
-          });
+              const savedMonth = parsed[k];
+              if (!savedMonth || typeof savedMonth !== "object") return;
+              if (k === "ramadan" && Array.isArray(savedMonth.sections) && Array.isArray(DATA.ramadan?.sections)) {
+                // احتفظ بتعديلات لوحة الإدارة، لكن لا تسمح لبيانات قديمة محفوظة على الهاتف بإعادة ترتيب رمضان.
+                const savedByNumber = new Map(savedMonth.sections.map(item => [Number(item.audioNumber), item]));
+                const canonical = DATA.ramadan.sections;
+                const reordered = canonical.map(item => {
+                  const savedItem = savedByNumber.get(Number(item.audioNumber));
+                  return savedItem ? { ...item, ...savedItem } : item;
+                });
+                DATA[k] = { ...savedMonth, ...DATA[k], sections: reordered };
+              } else {
+                DATA[k] = savedMonth;
+              }
+            });
           }
         }
-      } catch (e) { console.warn("خطأ في تحميل البيانات المحفوظة:", e); }
+      } catch (e) {
+        console.warn("خطأ في تحميل البيانات المحفوظة:", e);
+      }
     }
+
     function renderMonthCards() {
       const grid = $("#monthsGrid");
       if (!grid) return;
       grid.innerHTML = "";
-      const icons = {rajab:"fa-moon",shaban:"fa-cloud-moon",ramadan:"fa-star-and-crescent"};
+
+      const icons = {
+        rajab: "fa-moon",
+        shaban: "fa-cloud-moon",
+        ramadan: "fa-star-and-crescent"
+      };
+
       Object.keys(DATA).forEach((key) => {
         const month = DATA[key];
         const card = document.createElement("button");
         card.className = "month-card";
         card.dataset.month = key;
+
         const iconWrap = document.createElement("div");
-        iconWrap.className = "month-icon-wrapper bg-" + (["rajab","shaban","ramadan"].includes(key) ? key : "custom");
+        iconWrap.className = "month-icon-wrapper bg-" + (["rajab", "shaban", "ramadan"].includes(key) ? key : "custom");
+
         const locked = month.locked === true;
         const icon = document.createElement("i");
         icon.className = "fa-solid " + (locked ? "fa-lock" : (icons[key] || "fa-calendar-days"));
         iconWrap.appendChild(icon);
+
         const info = document.createElement("div");
         info.className = "month-info";
+
         const name = document.createElement("span");
         name.className = "month-name";
         name.textContent = month.title || key;
         info.append(name);
+
         const arrow = document.createElement("i");
         arrow.className = "fa-solid " + (locked ? "fa-lock month-lock-indicator" : "fa-chevron-left month-arrow");
+
         if (locked) card.classList.add("month-card-locked");
-        card.append(iconWrap,info,arrow);
-        card.addEventListener("click",() => showMonth(key));
+
+        card.append(iconWrap, info, arrow);
+        card.addEventListener("click", () => showMonth(key));
         grid.appendChild(card);
       });
     }
 
-
     // التخزين المحلي للمواضع
     function loadPositions() {
-      try { return JSON.parse(localStorage.getItem(LS.positions) || "{}"); }
-      catch { return {}; }
+      try {
+        return JSON.parse(localStorage.getItem(LS.positions) || "{}");
+      } catch {
+        return {};
+      }
     }
+
     function savePosition(key, time) {
       if (!key || !time || time < 5) return;
       const all = loadPositions();
       all[key] = { time: Math.floor(time), date: Date.now() };
       const cutoff = Date.now() - 90 * 24 * 3600 * 1000;
-      Object.keys(all).forEach((k) => { if (all[k].date < cutoff) delete all[k]; });
-      try { localStorage.setItem(LS.positions, JSON.stringify(all)); } catch {}
+      Object.keys(all).forEach((k) => {
+        if (all[k].date < cutoff) delete all[k];
+      });
+      try {
+        localStorage.setItem(LS.positions, JSON.stringify(all));
+      } catch {}
     }
+
     function getPosition(key) {
       const all = loadPositions();
       return all[key] ? all[key].time : 0;
     }
+
     function clearPosition(key) {
       const all = loadPositions();
       delete all[key];
-      try { localStorage.setItem(LS.positions, JSON.stringify(all)); } catch {}
+      try {
+        localStorage.setItem(LS.positions, JSON.stringify(all));
+      } catch {}
     }
 
     // المفضلة
     function loadFavorites() {
-      try { return JSON.parse(localStorage.getItem(LS.favorites) || "[]"); }
-      catch { return []; }
+      try {
+        return JSON.parse(localStorage.getItem(LS.favorites) || "[]");
+      } catch {
+        return [];
+      }
     }
+
     function saveFavorites(favs) {
-      try { localStorage.setItem(LS.favorites, JSON.stringify(favs)); } catch {}
+      try {
+        localStorage.setItem(LS.favorites, JSON.stringify(favs));
+      } catch {}
     }
-    function isFavorite(key) { return loadFavorites().some((f) => f.key === key); }
+
+    function isFavorite(key) {
+      return loadFavorites().some((f) => f.key === key);
+    }
+
     function toggleFavorite(item) {
       let favs = loadFavorites();
       const idx = favs.findIndex((f) => f.key === item.key);
-      if (idx >= 0) { favs.splice(idx, 1); } 
-      else {
-        favs.unshift({ key: item.key, title: item.title, file: item.file, month: item.month || currentMonth, parent: item.parent || null, savedAt: Date.now() });
+      if (idx >= 0) {
+        favs.splice(idx, 1);
+      } else {
+        favs.unshift({
+          key: item.key,
+          title: item.title,
+          file: item.file,
+          month: item.month || currentMonth,
+          parent: item.parent || null,
+          savedAt: Date.now()
+        });
       }
       saveFavorites(favs);
       updateFavCount();
       markFavorites();
       if (!favoritesView.hidden) renderFavorites();
     }
+
     function updateFavCount() {
       const n = loadFavorites().length;
       favCount.textContent = n;
     }
+
     function markFavorites() {
       const active = !!currentPlayingItem && isFavorite(currentPlayingItem.key);
       playerFavBtn.classList.toggle("active", active);
-      playerFavBtn.innerHTML = active ? '<i class="fa-solid fa-heart"></i>' : '<i class="fa-regular fa-heart"></i>';
+      playerFavBtn.innerHTML = active
+        ? '<i class="fa-solid fa-heart"></i>'
+        : '<i class="fa-regular fa-heart"></i>';
       playerFavBtn.title = active ? "إزالة من المفضلة" : "إضافة إلى المفضلة";
       playerFavBtn.setAttribute("aria-label", playerFavBtn.title);
     }
@@ -1283,17 +2705,25 @@
     // الوضع الليلي
     function applyTheme(theme) {
       document.documentElement.dataset.theme = theme;
-      themeToggle.innerHTML = theme === "dark" ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
-      try { localStorage.setItem("aamal_theme_preference", theme); } catch {}
+      themeToggle.innerHTML = theme === "dark"
+        ? '<i class="fa-solid fa-sun"></i>'
+        : '<i class="fa-solid fa-moon"></i>';
+      try {
+        localStorage.setItem("aamal_theme_preference", theme);
+      } catch {}
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.content = theme === "dark" ? "#0F1714" : "#1A4331";
     }
+
     function initTheme() {
       let saved = null;
-      try { saved = localStorage.getItem("aamal_theme_preference"); } catch {}
+      try {
+        saved = localStorage.getItem("aamal_theme_preference");
+      } catch {}
       if (!saved) saved = "light";
       applyTheme(saved);
     }
+
     themeToggle.addEventListener("click", () => {
       applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
     });
@@ -1301,13 +2731,18 @@
     // السرعة
     function initSpeed() {
       let saved = "1";
-      try { saved = localStorage.getItem(LS.speed) || "1"; } catch {}
+      try {
+        saved = localStorage.getItem(LS.speed) || "1";
+      } catch {}
       speedSelect.value = saved;
       audioEl.playbackRate = parseFloat(saved);
     }
+
     speedSelect.addEventListener("change", () => {
       audioEl.playbackRate = parseFloat(speedSelect.value);
-      try { localStorage.setItem(LS.speed, speedSelect.value); } catch {}
+      try {
+        localStorage.setItem(LS.speed, speedSelect.value);
+      } catch {}
     });
 
     // التنقل
@@ -1318,23 +2753,27 @@
       readingModal.hidden = true;
       document.body.classList.remove("reading-page-active");
     }
+
     function renderRoute(route) {
-      const state=route||{view:"home"}; hideAll();
-      if(state.view==="reading"){
-        readingModal.hidden=false;
+      const state = route || { view: "home" };
+      hideAll();
+
+      if (state.view === "reading") {
+        readingModal.hidden = false;
         document.body.classList.add("reading-page-active");
         closeDrawer();
         return;
       }
-      const internal=state.view!=="home";
-      $("#menuToggle").innerHTML='<i class="fa-solid fa-bars"></i>';
-      $("#menuToggle").setAttribute("aria-label","القائمة");
-      if(state.view==="month"&&DATA[state.month]){
-        monthView.hidden=false;
-        currentMonth=state.month;
-        monthTitle.textContent=DATA[state.month].title;
-        searchEl.value="";
-        searchEl.placeholder="ابحث داخل هذا الشهر...";
+
+      $("#menuToggle").innerHTML = '<i class="fa-solid fa-bars"></i>';
+      $("#menuToggle").setAttribute("aria-label", "القائمة");
+
+      if (state.view === "month" && DATA[state.month]) {
+        monthView.hidden = false;
+        currentMonth = state.month;
+        monthTitle.textContent = DATA[state.month].title;
+        searchEl.value = "";
+        searchEl.placeholder = "ابحث داخل هذا الشهر...";
         const searchWrapper = $("#monthView .search-wrapper");
         if (DATA[state.month].locked === true) {
           searchWrapper.hidden = true;
@@ -1343,89 +2782,241 @@
           searchWrapper.hidden = false;
           renderMonth(state.month);
         }
+      } else if (state.view === "all-content") {
+        monthView.hidden = false;
+        currentMonth = null;
+        monthTitle.textContent = "جميع المحتوى";
+        searchEl.value = "";
+        searchEl.placeholder = "ابحث داخل جميع المحتوى...";
+        $("#monthView .search-wrapper").hidden = false;
+        renderAllContent("");
+      } else if (state.view === "favorites") {
+        favoritesView.hidden = false;
+        renderFavorites();
+      } else {
+        homeView.hidden = false;
+        currentMonth = null;
+        searchEl.value = "";
+        renderToday();
       }
-      else if(state.view==="all-content"){monthView.hidden=false;currentMonth=null;monthTitle.textContent="جميع المحتوى";searchEl.value="";searchEl.placeholder="ابحث داخل جميع المحتوى...";$("#monthView .search-wrapper").hidden=false;renderAllContent("");}
-      else if(state.view==="favorites"){favoritesView.hidden=false;renderFavorites();}
-      else{homeView.hidden=false;currentMonth=null;searchEl.value="";renderToday();}
       closeDrawer();
     }
-    function navigate(route){
+
+    function navigate(route) {
       saveNavigationState();
-      history.pushState(route,"",route.view==="month"?"#month-"+route.month:"#"+route.view);
+      history.pushState(route, "", route.view === "month" ? "#month-" + route.month : "#" + route.view);
       renderRoute(route);
       saveNavigationState();
     }
-    function showHome(){navigate({view:"home"});}
-    function showMonth(monthKey){navigate({view:"month",month:monthKey});}
-    function showFavorites(){navigate({view:"favorites"});}
-    function showAllContent(){navigate({view:"all-content"});}
-    document.querySelectorAll(".month-card").forEach(card=>card.addEventListener("click",()=>showMonth(card.dataset.month)));
-    favHeaderBtn.addEventListener("click",showFavorites);
-    window.addEventListener("popstate",event=>{
-      const route=event.state||routeFromCurrentHash();
+
+    function showHome() { navigate({ view: "home" }); }
+    function showMonth(monthKey) { navigate({ view: "month", month: monthKey }); }
+    function showFavorites() { navigate({ view: "favorites" }); }
+    function showAllContent() { navigate({ view: "all-content" }); }
+
+    document.querySelectorAll(".month-card").forEach(card => card.addEventListener("click", () => showMonth(card.dataset.month)));
+    favHeaderBtn.addEventListener("click", showFavorites);
+
+    window.addEventListener("popstate", event => {
+      const route = event.state || routeFromCurrentHash();
       renderRoute(route);
-      if(route.view==="month" && Number.isInteger(route.expanded)) {
-        const section=contentEl.children[route.expanded];
-        if(section) section.classList.add("open");
+      if (route.view === "month" && Number.isInteger(route.expanded)) {
+        const section = contentEl.children[route.expanded];
+        if (section) section.classList.add("open");
       }
     });
-    function openDrawer(){ $("#drawerOverlay").hidden=false; requestAnimationFrame(()=>$("#sideDrawer").classList.add("open")); $("#sideDrawer").setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }
-    function closeDrawer(){ $("#sideDrawer").classList.remove("open"); $("#sideDrawer").setAttribute("aria-hidden","true"); $("#drawerOverlay").hidden=true; document.body.style.overflow=""; }
-    $("#menuToggle").addEventListener("click",openDrawer);
-    $("#drawerClose").addEventListener("click",closeDrawer);
-    $("#drawerOverlay").addEventListener("click",closeDrawer);
-    $("#drawerHome").addEventListener("click",()=>{closeDrawer();showHome();});
-    $("#drawerAllContent").addEventListener("click",()=>{closeDrawer();showAllContent();});
-    $("#drawerFavorites").addEventListener("click",()=>{closeDrawer();showFavorites();});
-    $("#drawerSettings").addEventListener("click",()=>{$("#settingsPanel").hidden=!$("#settingsPanel").hidden;});
-    $("#drawerTheme").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
-    $("#drawerAbout").addEventListener("click",()=>{$("#aboutPanel").hidden=!$("#aboutPanel").hidden;});
-    $("#drawerContact").addEventListener("click",()=>{location.href="mailto:alaqeelafoundation@gmail.com";});
-    $("#drawerShare").addEventListener("click",async()=>{const shareData={title:"أعمال الأشهر الثلاثة",text:"أعمال رجب وشعبان ورمضان",url:location.href};try{if(navigator.share)await navigator.share(shareData);else if(navigator.clipboard)await navigator.clipboard.writeText(location.href);else alert(location.href);}catch(e){}});
-    const FONT_KEY="aamal_font_scale";
-    function setFontScale(value){const scale=Math.max(.85,Math.min(1.4,value));document.documentElement.style.setProperty("--font-scale",scale);$("#fontScaleLabel").textContent=Math.round(scale*100)+"%";try{localStorage.setItem(FONT_KEY,String(scale));}catch{}}
-    let savedFont=1;try{savedFont=parseFloat(localStorage.getItem(FONT_KEY)||"1");}catch{}setFontScale(Number.isFinite(savedFont)?savedFont:1);
-    $("#fontIncrease").addEventListener("click",()=>setFontScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-scale")||"1")+.1));
-    $("#fontDecrease").addEventListener("click",()=>setFontScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-scale")||"1")-.1));
 
-    function renderGlobalSearch(query){
-      const root=$("#globalResults");root.innerHTML="";const q=query.trim();if(!q)return;
-      const matches=[];
-      Object.keys(DATA).forEach(monthKey=>{
+    function openDrawer() {
+      $("#drawerOverlay").hidden = false;
+      requestAnimationFrame(() => $("#sideDrawer").classList.add("open"));
+      $("#sideDrawer").setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDrawer() {
+      $("#sideDrawer").classList.remove("open");
+      $("#sideDrawer").setAttribute("aria-hidden", "true");
+      $("#drawerOverlay").hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    $("#menuToggle").addEventListener("click", openDrawer);
+    $("#drawerClose").addEventListener("click", closeDrawer);
+    $("#drawerOverlay").addEventListener("click", closeDrawer);
+    $("#drawerHome").addEventListener("click", () => { closeDrawer(); showHome(); });
+    $("#drawerAllContent").addEventListener("click", () => { closeDrawer(); showAllContent(); });
+    $("#drawerFavorites").addEventListener("click", () => { closeDrawer(); showFavorites(); });
+    $("#drawerSettings").addEventListener("click", () => {
+      $("#settingsPanel").hidden = !$("#settingsPanel").hidden;
+    });
+    $("#drawerTheme").addEventListener("click", () => {
+      applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+    $("#drawerAbout").addEventListener("click", () => {
+      $("#aboutPanel").hidden = !$("#aboutPanel").hidden;
+    });
+    $("#drawerContact").addEventListener("click", () => {
+      location.href = "mailto:alaqeelafoundation@gmail.com";
+    });
+    $("#drawerShare").addEventListener("click", async () => {
+      const shareData = {
+        title: "أعمال الأشهر الثلاثة",
+        text: "أعمال رجب وشعبان ورمضان",
+        url: location.href
+      };
+      try {
+        if (navigator.share) await navigator.share(shareData);
+        else if (navigator.clipboard) await navigator.clipboard.writeText(location.href);
+        else alert(location.href);
+      } catch (e) {}
+    });
+
+    const FONT_KEY = "aamal_font_scale";
+
+    function setFontScale(value) {
+      const scale = Math.max(0.85, Math.min(1.4, value));
+      document.documentElement.style.setProperty("--font-scale", scale);
+      $("#fontScaleLabel").textContent = Math.round(scale * 100) + "%";
+      try {
+        localStorage.setItem(FONT_KEY, String(scale));
+      } catch {}
+    }
+
+    let savedFont = 1;
+    try {
+      savedFont = parseFloat(localStorage.getItem(FONT_KEY) || "1");
+    } catch {}
+    setFontScale(Number.isFinite(savedFont) ? savedFont : 1);
+
+    $("#fontIncrease").addEventListener("click", () => {
+      setFontScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-scale") || "1") + 0.1);
+    });
+    $("#fontDecrease").addEventListener("click", () => {
+      setFontScale(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-scale") || "1") - 0.1);
+    });
+
+    function renderGlobalSearch(query) {
+      const root = $("#globalResults");
+      root.innerHTML = "";
+      const q = query.trim();
+      if (!q) return;
+
+      const matches = [];
+      Object.keys(DATA).forEach(monthKey => {
         if (DATA[monthKey].locked === true) return;
-        const monthMatches=(DATA[monthKey].title||"").includes(q);
-        DATA[monthKey].sections.forEach((sec,si)=>{
-          if(sec.items&&sec.items.length)sec.items.forEach((it,ii)=>{if(monthMatches||(it.title||"").includes(q)||(sec.title||"").includes(q))matches.push({...it,month:monthKey,parent:sec.title,key:`${monthKey}-${si}-${ii}`});});
-          else if(monthMatches||(sec.title||"").includes(q))matches.push({...sec,month:monthKey,key:`${monthKey}-${si}`});
+        const monthMatches = (DATA[monthKey].title || "").includes(q);
+        DATA[monthKey].sections.forEach((sec, si) => {
+          if (sec.items && sec.items.length) {
+            sec.items.forEach((it, ii) => {
+              if (monthMatches || (it.title || "").includes(q) || (sec.title || "").includes(q)) {
+                matches.push({
+                  ...it,
+                  month: monthKey,
+                  parent: sec.title,
+                  key: `${monthKey}-${si}-${ii}`
+                });
+              }
+            });
+          } else if (monthMatches || (sec.title || "").includes(q)) {
+            matches.push({
+              ...sec,
+              month: monthKey,
+              key: `${monthKey}-${si}`
+            });
+          }
         });
       });
-      currentPlaylist=matches;
-      if(!matches.length){root.innerHTML='<div class="section"><div class="section-header no-items"><span class="section-title">لا توجد نتائج في محتويات الموقع</span></div></div>';return;}
-      matches.forEach(item=>{const row=document.createElement("div");row.className="section";const h=document.createElement("div");h.className="section-header no-items";const t=document.createElement("span");t.className="section-title";t.textContent=getShortTitle(item);const m=document.createElement("small");m.className="global-result-month";m.textContent=DATA[item.month].title+(item.parent?" — "+getShortTitle({...item,title:item.parent}):"");t.appendChild(m);h.appendChild(t);if(item.file){h.appendChild(buildDownloadBtn(item));h.appendChild(buildCopyLinkBtn(item));h.appendChild(makePlayBtn(item));}row.appendChild(h);root.appendChild(row);});markPlaying();markFavorites();
+
+      currentPlaylist = matches;
+
+      if (!matches.length) {
+        root.innerHTML = '<div class="section"><div class="section-header no-items"><span class="section-title">لا توجد نتائج في محتويات الموقع</span></div></div>';
+        return;
+      }
+
+      matches.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "section";
+
+        const h = document.createElement("div");
+        h.className = "section-header no-items";
+
+        const t = document.createElement("span");
+        t.className = "section-title";
+        t.textContent = getShortTitle(item);
+
+        const m = document.createElement("small");
+        m.className = "global-result-month";
+        m.textContent = DATA[item.month].title + (item.parent ? " — " + getShortTitle({ ...item, title: item.parent }) : "");
+        t.appendChild(m);
+        h.appendChild(t);
+
+        if (item.file) {
+          h.appendChild(buildDownloadBtn(item));
+          h.appendChild(buildCopyLinkBtn(item));
+          h.appendChild(makePlayBtn(item));
+        }
+
+        row.appendChild(h);
+        root.appendChild(row);
+      });
+
+      markPlaying();
+      markFavorites();
     }
-    $("#globalSearchBtn").addEventListener("click",()=>renderGlobalSearch($("#globalSearch").value));
-    $("#globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter")renderGlobalSearch(e.target.value);});
-    $("#globalSearch").addEventListener("input",e=>{
-      const value=e.target.value;
-      $("#globalSearchClear").hidden=!value.length;
-      if(value.trim()) renderGlobalSearch(value);
-      else $("#globalResults").innerHTML="";
+
+    $("#globalSearchBtn").addEventListener("click", () => renderGlobalSearch($("#globalSearch").value));
+    $("#globalSearch").addEventListener("keydown", e => {
+      if (e.key === "Enter") renderGlobalSearch(e.target.value);
     });
-    $("#globalSearchClear").addEventListener("click",()=>{
-      $("#globalSearch").value="";
-      $("#globalSearchClear").hidden=true;
-      $("#globalResults").innerHTML="";
+    $("#globalSearch").addEventListener("input", e => {
+      const value = e.target.value;
+      $("#globalSearchClear").hidden = !value.length;
+      if (value.trim()) renderGlobalSearch(value);
+      else $("#globalResults").innerHTML = "";
+    });
+    $("#globalSearchClear").addEventListener("click", () => {
+      $("#globalSearch").value = "";
+      $("#globalSearchClear").hidden = true;
+      $("#globalResults").innerHTML = "";
       $("#globalSearch").focus();
     });
 
     // التاريخ الهجري المعتمد من موقع السيد الشيرازي
     let officialHijriDate = null;
+    let computedHijriDate = null;
+
+    function getComputedHijriDate() {
+      try {
+        const fmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
+          day: "numeric",
+          month: "numeric",
+          year: "numeric"
+        });
+        const parts = fmt.formatToParts(new Date());
+        const val = (t) => Number((parts.find((p) => p.type === t) || {}).value);
+        const day = val("day");
+        const month = val("month");
+        const year = val("year");
+        if (day >= 1 && day <= 30 && month >= 1 && month <= 12 && year > 1000) {
+          return { day, month, year };
+        }
+      } catch (e) {}
+      return null;
+    }
+
     function getHijriToday() {
-      const d = officialHijriDate;
+      const d = officialHijriDate || computedHijriDate;
       if (!d || !d.day || !d.month || !d.year) return null;
       const map = { 7: "rajab", 8: "shaban", 9: "ramadan" };
-      return { day:Number(d.day), month:Number(d.month), year:Number(d.year), monthKey:map[Number(d.month)] || null };
+      return {
+        day: Number(d.day),
+        month: Number(d.month),
+        year: Number(d.year),
+        monthKey: map[Number(d.month)] || null
+      };
     }
+
     const hijriMonthNames = { 7: "رجب", 8: "شعبان", 9: "رمضان" };
 
     async function refreshOfficialHijriDate() {
@@ -1435,39 +3026,54 @@
         const data = await response.json();
         const day = Number(data.day), month = Number(data.month), year = Number(data.year);
         if (!Number.isInteger(day) || day < 1 || day > 30 ||
-            ![1,2,3,4,5,6,7,8,9,10,11,12].includes(month) ||
-            !Number.isInteger(year) || year < 1 ||
-            data.source !== "https://alshirazi.org/?langs=AR") {
+          ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].includes(month) ||
+          !Number.isInteger(year) || year < 1 ||
+          data.source !== "https://alshirazi.org/?langs=AR") {
           throw new Error("بيانات التاريخ غير مكتملة أو غير موثوقة");
         }
         officialHijriDate = { day, month, year };
         if (!homeView.hidden) renderToday();
       } catch (error) {
-        console.warn("تعذر تحديث التاريخ الهجري الرسمي، سيبقى آخر تاريخ معروض إن وجد:", error);
+        console.warn("تعذر تحديث التاريخ الهجري الرسمي، سيُستخدم التاريخ المحلي:", error);
+        computedHijriDate = getComputedHijriDate();
+        if (!homeView.hidden) renderToday();
       }
     }
+
     function getTodayActs() {
-      const today=getHijriToday();if(!today||!today.monthKey)return {today,acts:[]};
-      const acts=[];
-      Object.keys(DATA).forEach(monthKey=>{
+      const today = getHijriToday();
+      if (!today || !today.monthKey) return { today, acts: [] };
+      const acts = [];
+      Object.keys(DATA).forEach(monthKey => {
         if (DATA[monthKey].locked === true) return;
-        function walk(nodes,parent,path){
-          (nodes||[]).forEach((item,i)=>{
-            const key=path+"-"+i,full=parent?parent+" — "+item.title:item.title;
-            const m=item.hijriMonth,d=item.hijriDays;
-            if(item.file&&m&&d&&(m==="all"||m===today.monthKey)&&(d==="all"||(Array.isArray(d)&&d.includes(today.day))))acts.push({...item,parent:parent||null,fullParent:full,month:monthKey,key});
-            if(item.items)walk(item.items,full,key);
+        function walk(nodes, parent, path) {
+          (nodes || []).forEach((item, i) => {
+            const key = path + "-" + i;
+            const full = parent ? parent + " — " + item.title : item.title;
+            const m = item.hijriMonth, d = item.hijriDays;
+            if (item.file && m && d &&
+              (m === "all" || m === today.monthKey) &&
+              (d === "all" || (Array.isArray(d) && d.includes(today.day)))) {
+              acts.push({
+                ...item,
+                parent: parent || null,
+                fullParent: full,
+                month: monthKey,
+                key
+              });
+            }
+            if (item.items) walk(item.items, full, key);
           });
         }
-        walk(DATA[monthKey].sections,"",monthKey);
+        walk(DATA[monthKey].sections, "", monthKey);
       });
-      return {today,acts};
+      return { today, acts };
     }
 
-    $("#todayToggle").addEventListener("click",()=>{
-      const expanded=$("#todayToggle").getAttribute("aria-expanded")==="true";
-      $("#todayToggle").setAttribute("aria-expanded",String(!expanded));
-      todayContent.hidden=expanded;
+    $("#todayToggle").addEventListener("click", () => {
+      const expanded = $("#todayToggle").getAttribute("aria-expanded") === "true";
+      $("#todayToggle").setAttribute("aria-expanded", String(!expanded));
+      todayContent.hidden = expanded;
     });
 
     function renderToday() {
@@ -1478,27 +3084,33 @@
         todayCard.hidden = true;
         return;
       }
+
       todayCard.hidden = false;
       todayDate.textContent = `${today.day} ${hijriMonthNames[today.month]} ${today.year}هـ`;
-      document.querySelector(".today-title").textContent = (typeof SITE_SETTINGS !== "undefined" && SITE_SETTINGS.todayTitle) || "أعمال اليوم";
+      document.querySelector(".today-title").textContent =
+        (typeof SITE_SETTINGS !== "undefined" && SITE_SETTINGS.todayTitle) || "أعمال اليوم والليلة";
 
       todayContent.innerHTML = "";
       todayContent.hidden = true;
-      $("#todayToggle").setAttribute("aria-expanded","false");
+      $("#todayToggle").setAttribute("aria-expanded", "false");
       currentPlaylist = [];
+
       acts.forEach((item, idx) => {
         const itemEl = { ...item, key: `today-${idx}` };
         currentPlaylist.push(itemEl);
+
         const row = document.createElement("div");
         row.className = "today-act";
+
         const title = document.createElement("span");
         title.className = "today-act-title";
         title.innerHTML = item.title + (item.parent ? ` <small>— ${item.parent}</small>` : "");
         row.appendChild(title);
+
         if (item.file) {
-          
           row.appendChild(makePlayBtn(itemEl));
         }
+
         todayContent.appendChild(row);
       });
     }
@@ -1522,47 +3134,65 @@
       favs.forEach((fav, idx) => {
         const itemEl = { ...fav, key: fav.key };
         currentPlaylist.push(itemEl);
+
         const row = document.createElement("div");
         row.className = "section";
+
         const header = document.createElement("div");
         header.className = "section-header no-items";
+
         const title = document.createElement("span");
         title.className = "section-title";
+
         const monthName = DATA[fav.month]?.title || "";
         title.innerHTML = getShortTitle(fav) + ` <small>— ${monthName}${fav.parent ? " • " + fav.parent : ""}</small>`;
         header.appendChild(title);
-        
+
         if (itemEl.file) header.appendChild(buildDownloadBtn(itemEl));
         header.appendChild(makePlayBtn(itemEl));
+
         row.appendChild(header);
         favoritesContent.appendChild(row);
       });
+
       markPlaying();
       markFavorites();
     }
 
     // أدوات مساعدة
     function flatPlayables(sections, monthKey) {
-      const list=[];
-      function walk(nodes,path,parent){
-        (nodes||[]).forEach((node,i)=>{
-          const key=path+"-"+i,displayTitle=getShortTitle({...node,month:monthKey}),label=parent?parent+" — "+displayTitle:displayTitle;
-          if(node.file)list.push({...node,parent:parent||null,fullParent:label,key,month:monthKey});
-          if(node.items&&node.items.length)walk(node.items,key,label);
+      const list = [];
+      function walk(nodes, path, parent) {
+        (nodes || []).forEach((node, i) => {
+          const key = path + "-" + i;
+          const displayTitle = getShortTitle({ ...node, month: monthKey });
+          const label = parent ? parent + " — " + displayTitle : displayTitle;
+          if (node.file) {
+            list.push({
+              ...node,
+              parent: parent || null,
+              fullParent: label,
+              key,
+              month: monthKey
+            });
+          }
+          if (node.items && node.items.length) walk(node.items, key, label);
         });
       }
-      walk(sections,monthKey,null);return list;
+      walk(sections, monthKey, null);
+      return list;
     }
 
     function markPlaying() {
       document.querySelectorAll(".play-btn").forEach((btn) => {
         const isCur = btn.dataset.key === currentKey;
         btn.classList.toggle("playing", isCur);
-        btn.innerHTML = isCur && !audioEl.paused ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
+        btn.innerHTML = isCur && !audioEl.paused
+          ? '<i class="fa-solid fa-pause"></i>'
+          : '<i class="fa-solid fa-play"></i>';
       });
     }
 
-    // إظهار اسم الشهر بعد العنوان بشرطة، مع إبقائه محذوفاً من عناوين القائمة المختصرة.
     function getMonthPhrase(monthKey) {
       const monthTitle = DATA[monthKey]?.title || "";
       return monthTitle
@@ -1571,8 +3201,8 @@
         .replace(/\s+المبارك$/, "")
         .trim();
     }
+
     function getShortTitle(item) {
-      // اعرض العنوان كما هو محفوظ في لوحة التحكم دون حذف اسم الشهر أو اختصار النص.
       return String(item?.title || "").trim();
     }
 
@@ -1584,9 +3214,11 @@
       if (!title) return monthLabel;
       return monthLabel && !title.includes(monthName) ? title + " - " + monthLabel : title;
     }
+
     function getPlaybackTitle(item) {
       return getFullTitleWithMonth(item);
     }
+
     function getDownloadFilename(item) {
       const original = String(item?.file || "").split(/[?#]/)[0].split("/").pop() || "audio.mp3";
       const extension = /\.[a-z0-9]{2,5}$/i.test(original) ? original.slice(original.lastIndexOf(".")) : ".mp3";
@@ -1604,7 +3236,7 @@
         const audioUrl = resolveAudioUrl(item.file);
         if ("caches" in window) {
           fetch(audioUrl).then(response => {
-            if(response.ok) return caches.open("aamal-audio-v1").then(cache => cache.put(audioUrl, response.clone()));
+            if (response.ok) return caches.open("aamal-audio-v1").then(cache => cache.put(audioUrl, response.clone()));
           }).catch(() => {});
         }
         const a = document.createElement("a");
@@ -1659,7 +3291,6 @@
       return btn;
     }
 
-    // تكوين رابط الصوت: الروابط الكاملة تبقى كما هي، والمسارات المحلية تُربط بمجلد audio.
     function resolveAudioUrl(file) {
       const value = String(file || "").trim();
       if (/^https?:\/\//i.test(value)) return value;
@@ -1674,22 +3305,33 @@
       currentFile = item.file;
       currentPlayingItem = item;
       markFavorites();
+
       audioEl.pause();
       audioEl.removeAttribute("src");
       audioEl.load();
       audioEl.src = resolveAudioUrl(item.file);
       audioEl.preload = "auto";
       audioEl.load();
+
       playerEl.hidden = false;
       document.body.classList.add("player-active");
       playerTitle.textContent = getPlaybackTitle(item);
       playerSub.textContent = item.parent || "";
+
       const reading = item.reading && typeof item.reading.html === "string" ? item.reading : null;
       readingBtn.hidden = !reading || !reading.html.trim();
       readingBtn.dataset.available = readingBtn.hidden ? "false" : "true";
+
       if (reading) {
         $("#readingModalTitle").textContent = getPlaybackTitle(item);
-        const style = {fontSize:"14px",color:"#211d1b",background:"#ffffff",fontFamily:"Tajawal, sans-serif",lineHeight:"1.8",textAlign:"justify"};
+        const style = {
+          fontSize: "14px",
+          color: "#211d1b",
+          background: "#ffffff",
+          fontFamily: "Tajawal, sans-serif",
+          lineHeight: "1.8",
+          textAlign: "justify"
+        };
         readingContent.innerHTML = sanitizePublishedReadingHtml(reading.html);
         readingContent.style.fontSize = style.fontSize;
         readingContent.style.color = style.color;
@@ -1723,15 +3365,19 @@
 
       audioEl.playbackRate = parseFloat(speedSelect.value);
       const requestedSrc = audioEl.src;
+
       const startPlayback = () => {
         if (audioEl.src !== requestedSrc) return;
         audioEl.play().catch((err) => {
           console.warn("تعذّر التشغيل:", err, "رابط الملف:", audioEl.currentSrc || audioEl.src);
-          const reason = err && err.name === "NotAllowedError" ? "اضغط زر التشغيل مرة أخرى." : "تعذّر تحميل الصوت. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.";
+          const reason = err && err.name === "NotAllowedError"
+            ? "اضغط زر التشغيل مرة أخرى."
+            : "تعذّر تحميل الصوت. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.";
           playerTitle.textContent = "⚠ تعذّر تشغيل الملف";
           playerSub.textContent = reason;
         });
       };
+
       if (audioEl.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
         startPlayback();
       } else {
@@ -1739,7 +3385,10 @@
           audioEl.removeEventListener("canplay", onCanPlay);
           audioEl.removeEventListener("error", onError);
         };
-        const onCanPlay = () => { cleanup(); startPlayback(); };
+        const onCanPlay = () => {
+          cleanup();
+          startPlayback();
+        };
         const onError = () => {
           cleanup();
           console.error("فشل تحميل الملف الصوتي:", audioEl.error?.code, audioEl.currentSrc || audioEl.src);
@@ -1750,15 +3399,21 @@
         audioEl.addEventListener("error", onError, { once: true });
       }
 
-      try { localStorage.setItem(LS.lastPlayed, JSON.stringify({ key: item.key, month: item.month || currentMonth })); } catch {}
+      try {
+        localStorage.setItem(LS.lastPlayed, JSON.stringify({
+          key: item.key,
+          month: item.month || currentMonth
+        }));
+      } catch {}
+
       markPlaying();
     }
 
-
     function sanitizePublishedReadingHtml(html) {
       const doc = new DOMParser().parseFromString("<div>" + html + "</div>", "text/html");
-      const allowed = new Set(["DIV","P","BR","STRONG","B","EM","I","U","SPAN","BLOCKQUOTE","H2","H3","UL","OL","LI"]);
-      const styleAllowed = new Set(["color","font-size","font-weight","font-style","text-decoration","text-align","background-color","font-family"]);
+      const allowed = new Set(["DIV", "P", "BR", "STRONG", "B", "EM", "I", "U", "SPAN", "BLOCKQUOTE", "H2", "H3", "UL", "OL", "LI"]);
+      const styleAllowed = new Set(["color", "font-size", "font-weight", "font-style", "text-decoration", "text-align", "background-color", "font-family"]);
+
       function clean(node) {
         Array.from(node.childNodes).forEach(child => {
           if (child.nodeType === 1) {
@@ -1769,40 +3424,60 @@
               child.replaceWith(fragment);
               return;
             }
-            Array.from(child.attributes).forEach(attr => { if (attr.name !== "style") child.removeAttribute(attr.name); });
+            Array.from(child.attributes).forEach(attr => {
+              if (attr.name !== "style") child.removeAttribute(attr.name);
+            });
             if (child.hasAttribute("style")) {
-              const safe=[];
-              Array.from(child.style).forEach(prop=>{if(styleAllowed.has(prop))safe.push(prop+":"+child.style.getPropertyValue(prop));});
-              if(safe.length)child.setAttribute("style",safe.join(";"));else child.removeAttribute("style");
+              const safe = [];
+              Array.from(child.style).forEach(prop => {
+                if (styleAllowed.has(prop)) safe.push(prop + ":" + child.style.getPropertyValue(prop));
+              });
+              if (safe.length) child.setAttribute("style", safe.join(";"));
+              else child.removeAttribute("style");
             }
             clean(child);
-          } else if(child.nodeType!==3) child.remove();
+          } else if (child.nodeType !== 3) {
+            child.remove();
+          }
         });
       }
+
       clean(doc.body);
       return doc.body.firstElementChild ? doc.body.firstElementChild.innerHTML : "";
     }
+
     const readingThemeToggle = $("#readingThemeToggle");
+
     function applyReadingTheme(theme) {
       const dark = theme === "dark";
       readingModal.classList.toggle("reading-dark", dark);
-      readingThemeToggle.innerHTML = dark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+      readingThemeToggle.innerHTML = dark
+        ? '<i class="fa-solid fa-sun"></i>'
+        : '<i class="fa-solid fa-moon"></i>';
       readingThemeToggle.setAttribute("aria-label", dark ? "تفعيل الوضع النهاري" : "تفعيل الوضع الليلي");
       readingThemeToggle.title = dark ? "الوضع النهاري" : "الوضع الليلي";
-      try { localStorage.setItem("aamal_reading_theme", dark ? "dark" : "light"); } catch {}
+      try {
+        localStorage.setItem("aamal_reading_theme", dark ? "dark" : "light");
+      } catch {}
     }
+
     let savedReadingTheme = "light";
-    try { savedReadingTheme = localStorage.getItem("aamal_reading_theme") || "light"; } catch {}
+    try {
+      savedReadingTheme = localStorage.getItem("aamal_reading_theme") || "light";
+    } catch {}
     applyReadingTheme(savedReadingTheme);
+
     readingThemeToggle.addEventListener("click", () => {
       applyReadingTheme(readingModal.classList.contains("reading-dark") ? "light" : "dark");
     });
+
     readingBtn.addEventListener("click", () => {
       if (readingBtn.hidden || !currentPlayingItem || !currentPlayingItem.reading) return;
       saveNavigationState();
-      history.pushState({view:"reading"},"","#reading");
-      renderRoute({view:"reading"});
+      history.pushState({ view: "reading" }, "", "#reading");
+      renderRoute({ view: "reading" });
     });
+
     function closeReadingModal() {
       if (readingModal.hidden) return;
       if (history.state && history.state.view === "reading") history.back();
@@ -1811,10 +3486,16 @@
         document.body.classList.remove("reading-page-active");
       }
     }
+
     $("#readingBack").addEventListener("click", closeReadingModal);
 
-    function playNext() { if (currentIndex < currentPlaylist.length - 1) playItem(currentPlaylist[currentIndex + 1]); }
-    function playPrev() { if (currentIndex > 0) playItem(currentPlaylist[currentIndex - 1]); }
+    function playNext() {
+      if (currentIndex < currentPlaylist.length - 1) playItem(currentPlaylist[currentIndex + 1]);
+    }
+
+    function playPrev() {
+      if (currentIndex > 0) playItem(currentPlaylist[currentIndex - 1]);
+    }
 
     function makePlayBtn(item) {
       const btn = document.createElement("button");
@@ -1835,56 +3516,90 @@
 
     // رسم الأقسام والمستويات الفرعية
     function renderMonth(monthKey) {
-      contentEl.innerHTML="";
-      currentPlaylist=flatPlayables(DATA[monthKey].sections,monthKey);
-      currentIndex=currentPlaylist.findIndex(p=>p.key===currentKey);
-      function draw(nodes,container,path,depth){
-        (nodes||[]).forEach((node,i)=>{
-          const hasChildren=node.items&&node.items.length>0;
-          // لا نعرض عناوين فارغة؛ تظهر الملفات الصوتية المرفوعة فقط،
-          // مع الإبقاء على عنوان المجلد عند احتوائه على ملفات فرعية.
-          if(!node.file&&!hasChildren&&!node.placeholder)return;
-          const key=path+"-"+i,el=document.createElement("div");
-          el.className="section"+(depth?" nested-section":"");
-          if(depth)el.style.marginRight=Math.min(depth*12,36)+"px";
-          const header=document.createElement("div");header.className="section-header"+(hasChildren?"":" no-items");
-          const title=document.createElement("span");title.className="section-title"+(node.subtitle?" has-subtitle":"");
-          const mainTitle=document.createElement("span");mainTitle.className="section-main-title";mainTitle.textContent=getShortTitle({...node,month:monthKey})||"قسم جديد";title.appendChild(mainTitle);
-          if(node.subtitle){const subtitle=document.createElement("span");subtitle.className="section-subtitle";subtitle.textContent=node.subtitle;title.appendChild(subtitle);}
+      contentEl.innerHTML = "";
+      currentPlaylist = flatPlayables(DATA[monthKey].sections, monthKey);
+      currentIndex = currentPlaylist.findIndex(p => p.key === currentKey);
+
+      function draw(nodes, container, path, depth) {
+        (nodes || []).forEach((node, i) => {
+          const hasChildren = node.items && node.items.length > 0;
+          if (!node.file && !hasChildren && !node.placeholder) return;
+
+          const key = path + "-" + i;
+          const el = document.createElement("div");
+          el.className = "section" + (depth ? " nested-section" : "");
+          if (depth) el.style.marginRight = Math.min(depth * 12, 36) + "px";
+
+          const header = document.createElement("div");
+          header.className = "section-header" + (hasChildren ? "" : " no-items");
+
+          const title = document.createElement("span");
+          title.className = "section-title" + (node.subtitle ? " has-subtitle" : "");
+
+          const mainTitle = document.createElement("span");
+          mainTitle.className = "section-main-title";
+          mainTitle.textContent = getShortTitle({ ...node, month: monthKey }) || "قسم جديد";
+          title.appendChild(mainTitle);
+
+          if (node.subtitle) {
+            const subtitle = document.createElement("span");
+            subtitle.className = "section-subtitle";
+            subtitle.textContent = node.subtitle;
+            title.appendChild(subtitle);
+          }
+
           header.appendChild(title);
-          if(hasChildren){
-            const toggle=document.createElement("span");toggle.className="section-toggle";toggle.innerHTML='<i class="fa-solid fa-chevron-down"></i>';header.appendChild(toggle);
-            header.addEventListener("click",()=>{
+
+          if (hasChildren) {
+            const toggle = document.createElement("span");
+            toggle.className = "section-toggle";
+            toggle.innerHTML = '<i class="fa-solid fa-chevron-down"></i>';
+            header.appendChild(toggle);
+            header.addEventListener("click", () => {
               el.classList.toggle("open");
               scheduleNavigationStateSave();
             });
-          }else{
-            const item=currentPlaylist.find(p=>p.key===key);
-            if(item)header.append(buildDownloadBtn(item),buildCopyLinkBtn(item),makePlayBtn(item));
+          } else {
+            const item = currentPlaylist.find(p => p.key === key);
+            if (item) header.append(buildDownloadBtn(item), buildCopyLinkBtn(item), makePlayBtn(item));
           }
+
           el.appendChild(header);
-          if(hasChildren){const body=document.createElement("div");body.className="section-body";draw(node.items,body,key,depth+1);el.appendChild(body);}
+
+          if (hasChildren) {
+            const body = document.createElement("div");
+            body.className = "section-body";
+            draw(node.items, body, key, depth + 1);
+            el.appendChild(body);
+          }
+
           container.appendChild(el);
         });
       }
-      draw(DATA[monthKey].sections,contentEl,monthKey,0);
-      markPlaying();markFavorites();
+
+      draw(DATA[monthKey].sections, contentEl, monthKey, 0);
+      markPlaying();
+      markFavorites();
     }
 
-    // عرض جميع محتويات الأشهر بالترتيب نفسه الظاهر في الصفحة الرئيسية.
+    // عرض جميع محتويات الأشهر
     function renderAllContent(query = "") {
       const q = (query || "").trim().toLocaleLowerCase();
       contentEl.innerHTML = "";
       currentPlaylist = [];
+
       Object.keys(DATA).forEach(monthKey => {
         if (DATA[monthKey].locked === true) return;
         currentPlaylist.push(...flatPlayables(DATA[monthKey].sections || [], monthKey));
       });
+
       currentIndex = currentPlaylist.findIndex(item => item.key === currentKey);
       const itemByKey = new Map(currentPlaylist.map(item => [item.key, item]));
+
       Object.keys(DATA).forEach(monthKey => {
         const month = DATA[monthKey];
         if (month.locked === true) return;
+
         function annotateTree(nodes) {
           return (nodes || []).map((node, index) => ({
             ...node,
@@ -1892,6 +3607,7 @@
             items: annotateTree(node.items || [])
           }));
         }
+
         function filterTree(nodes) {
           return (nodes || []).map(node => {
             const ownMatch = !q || ((node.title || "") + " " + (node.subtitle || "")).toLocaleLowerCase().includes(q);
@@ -1901,35 +3617,45 @@
             return { ...node, items: matchingItems };
           }).filter(Boolean);
         }
+
         const visibleSections = filterTree(annotateTree(month.sections || []));
         if (!visibleSections.length) return;
+
         const heading = document.createElement("h3");
         heading.className = "section-heading all-content-month-title";
         heading.textContent = month.title || monthKey;
         contentEl.appendChild(heading);
+
         function draw(nodes, container, path, depth) {
           (nodes || []).forEach((node, i) => {
             const key = path + "-" + (node.__sourceIndex ?? i);
             const hasChildren = node.items && node.items.length > 0;
             if (!node.file && !hasChildren && !node.placeholder) return;
+
             const el = document.createElement("div");
             el.className = "section" + (depth ? " nested-section" : "");
             if (depth) el.style.marginRight = Math.min(depth * 12, 36) + "px";
+
             const header = document.createElement("div");
             header.className = "section-header" + (hasChildren ? "" : " no-items");
+
             const title = document.createElement("span");
             title.className = "section-title" + (node.subtitle ? " has-subtitle" : "");
+
             const mainTitle = document.createElement("span");
             mainTitle.className = "section-main-title";
-            mainTitle.textContent = getShortTitle({...node, month: monthKey}) || "قسم جديد";
+            mainTitle.textContent = getShortTitle({ ...node, month: monthKey }) || "قسم جديد";
             title.appendChild(mainTitle);
+
             if (node.subtitle) {
               const subtitle = document.createElement("span");
               subtitle.className = "section-subtitle";
               subtitle.textContent = node.subtitle;
               title.appendChild(subtitle);
             }
+
             header.appendChild(title);
+
             if (hasChildren) {
               const toggle = document.createElement("span");
               toggle.className = "section-toggle";
@@ -1940,51 +3666,100 @@
               const item = itemByKey.get(key);
               if (item) header.append(buildDownloadBtn(item), buildCopyLinkBtn(item), makePlayBtn(item));
             }
+
             el.appendChild(header);
+
             if (hasChildren) {
               const body = document.createElement("div");
               body.className = "section-body";
               draw(node.items, body, key, depth + 1);
               el.appendChild(body);
             }
+
             container.appendChild(el);
           });
         }
+
         draw(visibleSections, contentEl, monthKey, 0);
       });
+
       if (q && !contentEl.children.length) {
         contentEl.innerHTML = '<div class="section"><div class="section-header no-items"><span class="section-title">لا توجد نتائج مطابقة</span></div></div>';
       }
+
       markPlaying();
       markFavorites();
     }
 
     // البحث
     function renderSearch(query) {
-      if(!currentMonth)return;
-      const q=query.trim();if(!q){renderMonth(currentMonth);return;}
-      contentEl.innerHTML="";currentPlaylist=[];let found=0;
-      function walk(nodes,parent,path){
-        (nodes||[]).forEach((node,i)=>{
-          const key=path+"-"+i,displayTitle=getShortTitle({...node,month:currentMonth}),full=parent?parent+" — "+displayTitle:displayTitle;
-          if(node.title&&node.title.includes(q)){
-            if(node.file){
-              const item={...node,parent:parent||null,fullParent:full,key,month:currentMonth};currentPlaylist.push(item);
-              const row=document.createElement("div"),h=document.createElement("div"),t=document.createElement("span");
-              row.className="section";h.className="section-header no-items";t.className="section-title";t.textContent=full;
-              h.append(t,buildDownloadBtn(item),buildCopyLinkBtn(item),makePlayBtn(item));row.appendChild(h);contentEl.appendChild(row);found++;
-            }else{
-              const row=document.createElement("div"),h=document.createElement("div"),t=document.createElement("span");
-              row.className="section";h.className="section-header no-items";t.className="section-title";t.textContent=full;h.appendChild(t);row.appendChild(h);contentEl.appendChild(row);found++;
+      if (!currentMonth) return;
+      const q = query.trim();
+      if (!q) {
+        renderMonth(currentMonth);
+        return;
+      }
+
+      contentEl.innerHTML = "";
+      currentPlaylist = [];
+      let found = 0;
+
+      function walk(nodes, parent, path) {
+        (nodes || []).forEach((node, i) => {
+          const key = path + "-" + i;
+          const displayTitle = getShortTitle({ ...node, month: currentMonth });
+          const full = parent ? parent + " — " + displayTitle : displayTitle;
+
+          if (node.title && node.title.includes(q)) {
+            if (node.file) {
+              const item = {
+                ...node,
+                parent: parent || null,
+                fullParent: full,
+                key,
+                month: currentMonth
+              };
+              currentPlaylist.push(item);
+
+              const row = document.createElement("div");
+              const h = document.createElement("div");
+              const t = document.createElement("span");
+              row.className = "section";
+              h.className = "section-header no-items";
+              t.className = "section-title";
+              t.textContent = full;
+              h.append(t, buildDownloadBtn(item), buildCopyLinkBtn(item), makePlayBtn(item));
+              row.appendChild(h);
+              contentEl.appendChild(row);
+              found++;
+            } else {
+              const row = document.createElement("div");
+              const h = document.createElement("div");
+              const t = document.createElement("span");
+              row.className = "section";
+              h.className = "section-header no-items";
+              t.className = "section-title";
+              t.textContent = full;
+              h.appendChild(t);
+              row.appendChild(h);
+              contentEl.appendChild(row);
+              found++;
             }
           }
-          if(node.items)walk(node.items,full,key);
+          if (node.items) walk(node.items, full, key);
         });
       }
-      walk(DATA[currentMonth].sections,"",currentMonth);
-      if(!found)contentEl.innerHTML='<div class="section"><div class="section-header no-items"><span class="section-title">لا توجد نتائج</span></div></div>';
-      markPlaying();markFavorites();
+
+      walk(DATA[currentMonth].sections, "", currentMonth);
+
+      if (!found) {
+        contentEl.innerHTML = '<div class="section"><div class="section-header no-items"><span class="section-title">لا توجد نتائج</span></div></div>';
+      }
+
+      markPlaying();
+      markFavorites();
     }
+
     searchEl.addEventListener("input", (e) => {
       if (currentMonth) renderSearch(e.target.value);
       else if (location.hash === "#all-content") renderAllContent(e.target.value);
@@ -2005,26 +3780,23 @@
       markFavorites();
       markPlaying();
     });
-    playerClose.addEventListener("click", () => {
-      audioEl.pause();
-      audioEl.removeAttribute("src");
-      audioEl.load();
-      playerEl.hidden = true;
-      document.body.classList.remove("player-active");
-      currentKey = null;
-      currentFile = null;
-      markPlaying();
-    });
+
     playerFavBtn.addEventListener("click", () => {
       if (currentPlayingItem) toggleFavorite(currentPlayingItem);
     });
+
     prevBtn.addEventListener("click", playPrev);
     nextBtn.addEventListener("click", playNext);
+
     downloadBtn.addEventListener("click", () => {
       if (!currentFile) return;
       const a = document.createElement("a");
       a.href = resolveAudioUrl(currentFile);
-      a.download = getDownloadFilename(currentPlayingItem || {file:currentFile,month:currentMonth,title:playerTitle.textContent});
+      a.download = getDownloadFilename(currentPlayingItem || {
+        file: currentFile,
+        month: currentMonth,
+        title: playerTitle.textContent
+      });
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -2032,7 +3804,7 @@
 
     audioEl.addEventListener("play", markPlaying);
     audioEl.addEventListener("pause", markPlaying);
-    // عند انتهاء المقطع يتوقف المشغل عند نهايته ولا ينتقل تلقائياً إلى المقطع التالي.
+
     audioEl.addEventListener("ended", () => {
       audioEl.pause();
       if (currentKey) clearPosition(currentKey);
@@ -2040,6 +3812,7 @@
     });
 
     let lastSaved = 0;
+
     audioEl.addEventListener("timeupdate", () => {
       if (!currentKey) return;
       const now = Date.now();
@@ -2048,20 +3821,23 @@
         savePosition(currentKey, audioEl.currentTime);
       }
     });
+
     audioEl.addEventListener("pause", () => {
       if (currentKey && audioEl.currentTime > 5 && !audioEl.ended) {
         savePosition(currentKey, audioEl.currentTime);
       }
     });
+
     window.addEventListener("beforeunload", () => {
       if (currentKey && audioEl.currentTime > 5 && !audioEl.ended) {
         savePosition(currentKey, audioEl.currentTime);
       }
     });
 
-    // حفظ واستعادة موضع التصفح وحالة الأقسام والبحث داخل جميع صفحات الموقع.
+    // حفظ واستعادة موضع التصفح
     const NAV_STATE_KEY = "aamal_navigation_state_v2";
     let navigationSaveTimer = null;
+
     function collectOpenSections(container, prefix) {
       const opened = [];
       Array.from(container.children).forEach((section, index) => {
@@ -2073,15 +3849,19 @@
       });
       return opened;
     }
+
     function restoreOpenSections(container, paths, prefix) {
       Array.from(container.children).forEach((section, index) => {
         if (!section.classList.contains("section")) return;
         const path = prefix.concat(index);
-        if (paths.some(saved => saved.length === path.length && saved.every((n,i) => n === path[i]))) section.classList.add("open");
+        if (paths.some(saved => saved.length === path.length && saved.every((n, i) => n === path[i]))) {
+          section.classList.add("open");
+        }
         const body = section.querySelector(":scope > .section-body");
         if (body) restoreOpenSections(body, paths, path);
       });
     }
+
     function saveNavigationState() {
       try {
         const state = {
@@ -2096,14 +3876,19 @@
         sessionStorage.setItem(NAV_STATE_KEY, JSON.stringify(state));
       } catch (e) {}
     }
+
     function scheduleNavigationStateSave() {
       if (navigationSaveTimer) clearTimeout(navigationSaveTimer);
       navigationSaveTimer = setTimeout(saveNavigationState, 120);
     }
+
     function restoreNavigationState() {
       let state;
-      try { state = JSON.parse(sessionStorage.getItem(NAV_STATE_KEY) || "null"); } catch {}
+      try {
+        state = JSON.parse(sessionStorage.getItem(NAV_STATE_KEY) || "null");
+      } catch {}
       if (!state || state.hash !== location.hash) return;
+
       if (!monthView.hidden) {
         restoreOpenSections(contentEl, Array.isArray(state.openSections) ? state.openSections : [], []);
         if (state.monthSearch) {
@@ -2111,32 +3896,39 @@
           renderSearch(state.monthSearch);
         }
       }
+
       if (!favoritesView.hidden) renderFavorites();
+
       if (!homeView.hidden) {
         $("#globalSearch").value = state.globalSearch || "";
         $("#globalSearchClear").hidden = !state.globalSearch;
-        if (state.globalResultsVisible && state.globalSearch) renderGlobalSearch(state.globalSearch);
+        if (state.globalResultsVisible && state.globalSearch) {
+          renderGlobalSearch(state.globalSearch);
+        }
         if (state.todayExpanded && !todayCard.hidden) {
-          $("#todayToggle").setAttribute("aria-expanded","true");
+          $("#todayToggle").setAttribute("aria-expanded", "true");
           todayContent.hidden = false;
         }
       }
+
       requestAnimationFrame(() => window.scrollTo(0, Math.max(0, Number(state.scrollY) || 0)));
     }
+
     contentEl.addEventListener("click", scheduleNavigationStateSave);
     searchEl.addEventListener("input", scheduleNavigationStateSave);
     $("#globalSearch").addEventListener("input", scheduleNavigationStateSave);
     $("#todayToggle").addEventListener("click", scheduleNavigationStateSave);
-    window.addEventListener("scroll", scheduleNavigationStateSave, {passive:true});
+    window.addEventListener("scroll", scheduleNavigationStateSave, { passive: true });
     window.addEventListener("pagehide", saveNavigationState);
 
     // التشغيل الأولي
     loadSavedData();
+    computedHijriDate = getComputedHijriDate();
     renderMonthCards();
     initTheme();
     initSpeed();
     updateFavCount();
-    // Restore the current page after refresh from the URL hash.
+
     function routeFromCurrentHash() {
       const hash = location.hash.replace(/^#/, "");
       if (hash.startsWith("month-")) {
@@ -2147,12 +3939,23 @@
       if (hash === "all-content") return { view: "all-content" };
       return { view: "home" };
     }
+
     renderRoute(routeFromCurrentHash());
     restoreNavigationState();
     refreshOfficialHijriDate();
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshOfficialHijriDate(); });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshOfficialHijriDate();
+    });
     window.addEventListener("focus", refreshOfficialHijriDate);
-    if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("SW:",err)));
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(err => console.warn("SW:", err));
+      });
+    }
   </script>
+
 </body>
+
 </html>
