@@ -48,8 +48,20 @@
         <section id="tab-today" class="admin-panel">
           <div class="page-intro"><span>إعدادات الصفحة الرئيسية</span><h2>التاريخ وأعمال اليوم</h2><p>تُدار هذه البيانات تلقائياً دون إدخال يدوي.</p></div>
           <div class="settings-card">
-            <div class="card-heading"><h3>التاريخ الهجري الرسمي</h3><p>يُستخرج التاريخ من الصفحة الرئيسية لموقع السيد صادق الحسيني الشيرازي: alshirazi.org، ويُحدَّث آلياً كل ست ساعات. لا يعتمد الموقع على تقويم أم القرى أو تقويم الهاتف.</p></div>
+            <div class="card-heading"><h3>التاريخ الهجري الرسمي</h3><p>يُستخرج التاريخ من الصفحة الرئيسية لموقع السيد الشيرازي، ويُعاد التحقق منه تلقائياً عند منتصف الليل وعند العودة إلى الموقع.</p></div>
             <p class="hint">إذا تعذر الاتصال بالمصدر، يحتفظ الموقع بآخر تاريخ صحيح تم جلبه.</p>
+          </div>
+          <div class="settings-card">
+            <div class="card-heading"><h3>تقديم أو تأخير التاريخ</h3><p>يمكنك ضبط التاريخ المعروض إذا كان هناك اختلاف في ثبوت بداية الشهر.</p></div>
+            <label for="hijriOffsetSetting">عدد الأيام</label>
+            <input id="hijriOffsetSetting" type="number" min="-30" max="30" step="1" value="0" inputmode="numeric" placeholder="0">
+            <p class="hint">اكتب رقماً موجباً للتقديم (مثلاً 2 لتقديم يومين)، ورقماً سالباً للتأخير (مثلاً -1 لتأخير يوم).</p>
+            <p id="hijriOffsetDescription" class="hint">التاريخ مضبوط على المصدر الرسمي دون تقديم أو تأخير.</p>
+            <div class="publish-row">
+              <button type="button" id="saveHijriOffset" class="admin-btn primary"><i class="fa-solid fa-floppy-disk"></i> حفظ تعديل التاريخ</button>
+              <button type="button" id="resetHijriOffset" class="admin-btn">إلغاء التعديل</button>
+            </div>
+            <p class="security-note">يُحفظ التعديل محلياً أولاً. ليظهر للزوار، اضغط أيضاً «نشر التعديلات على الموقع» في إعدادات النشر.</p>
           </div>
           <div class="settings-card">
             <div class="card-heading"><h3>أعمال اليوم الصوتية</h3><p>تُستخرج تلقائياً من المقاطع الصوتية المسجلة في أقسام رجب وشعبان ورمضان، وفق اليوم والشهر الهجريين المعتمدين. لا حاجة لكتابة الأعمال يدوياً.</p></div>
@@ -83,6 +95,6 @@
   <script src="readings-rajab.js?v=20261219-002"></script>
   <script src="readings-shaban.js?v=20261219-002"></script>
   <script src="readings-ramadan.js?v=20261219-002"></script>
-  <script src="admin.js?v=20261222-reminder-time-001"></script>
+  <script src="admin.js?v=20261223-hijri-offset-001"></script>
 </body>
 </html>
