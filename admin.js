@@ -462,8 +462,8 @@ function renderVisual() {
 
 // ==================== محرر القسم ====================
 function openSectionEditor(monthKey, sectionIdx, requestedKind) {
-  const isNew = sectionIdx === -1;
-  const sec = isNew ? (requestedKind === "file" ? { title: "", file: "" } : { title: "", items: [] }) : JSON.parse(JSON.stringify(workingData[monthKey].sections[sectionIdx]));
+  let isNew = sectionIdx === -1;
+  let sec = isNew ? (requestedKind === "file" ? { title: "", file: "" } : { title: "", items: [] }) : JSON.parse(JSON.stringify(workingData[monthKey].sections[sectionIdx]));
   const entryKind = requestedKind || (Array.isArray(sec.items) || !sec.file ? "folder" : "file");
   
   $("#modalTitle").textContent = (isNew ? "إضافة " : "تعديل ") + (entryKind === "file" ? "ملف صوتي" : "قسم فرعي");
@@ -706,12 +706,19 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
       newSec.items = cleanTree(subItems);
     }
 
-    if (isNew) workingData[monthKey].sections.push(newSec);
-    else workingData[monthKey].sections[sectionIdx] = newSec;
+    if (isNew) {
+      workingData[monthKey].sections.push(newSec);
+      sectionIdx = workingData[monthKey].sections.length - 1;
+      isNew = false;
+    } else {
+      workingData[monthKey].sections[sectionIdx] = newSec;
+    }
 
-    $("#editModal").hidden = true;
+    // إبقاء نافذة التحرير مفتوحة بعد الحفظ، مع تحديث القائمة خلفها.
+    sec = JSON.parse(JSON.stringify(newSec));
     renderVisual();
     renderDashboard();
+    setStatus("تم حفظ القسم. يمكنك متابعة التعديل من المكان نفسه.", "ok");
     return true;
   }
 
