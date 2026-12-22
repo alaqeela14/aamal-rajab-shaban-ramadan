@@ -2484,7 +2484,7 @@
   </div>
 
   <!-- ==================== البيانات والبرمجة (JS) ==================== -->
-  <script src="data.js?v=20261222-today-card-001"></script>
+  <script src="data.js?v=20261223-hijri-offset-001"></script>
   <script src="readings-rajab.js?v=20261219-002"></script>
   <script src="readings-shaban.js?v=20261219-002"></script>
   <script src="readings-ramadan.js?v=20261219-002"></script>
@@ -3008,13 +3008,16 @@
     function getHijriToday() {
       const d = officialHijriDate || computedHijriDate;
       if (!d || !d.day || !d.month || !d.year) return null;
+      // تطبيق فرق الأيام الذي ضبطته الإدارة على التاريخ الرسمي.
+      const offsetRaw = (typeof SITE_SETTINGS !== "undefined" && SITE_SETTINGS)
+        ? Number(SITE_SETTINGS.hijriDayOffset || 0) : 0;
+      const offset = Number.isInteger(offsetRaw) ? Math.max(-30, Math.min(30, offsetRaw)) : 0;
+      const shifted = new Date(Date.UTC(Number(d.year), Number(d.month) - 1, Number(d.day) + offset));
+      const day = shifted.getUTCDate();
+      const month = shifted.getUTCMonth() + 1;
+      const year = shifted.getUTCFullYear();
       const map = { 7: "rajab", 8: "shaban", 9: "ramadan" };
-      return {
-        day: Number(d.day),
-        month: Number(d.month),
-        year: Number(d.year),
-        monthKey: map[Number(d.month)] || null
-      };
+      return { day, month, year, monthKey: map[month] || null };
     }
 
     const hijriMonthNames = { 7: "رجب", 8: "شعبان", 9: "رمضان" };
