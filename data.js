@@ -213,10 +213,9 @@ const DATA = {
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/241.mp3",
         "hijriMonth": "rajab",
         "hijriDays": [
-          13,
-          14,
-          15
-        ]
+          14
+        ],
+        "hijriStart": "after_midday"
       },
       {
         "title": "عمل الليلتين السادسة عشرة والسابعة عشرة من رجب",
