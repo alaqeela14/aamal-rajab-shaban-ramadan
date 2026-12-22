@@ -13,14 +13,17 @@ const DATA = {
         "title": "فضـل شهر رجب وصومه",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/217.mp3",
         "hijriMonth": "rajab",
-        "hijriDays": "all"
+        "hijriDays": [
+          1
+        ]
       },
       {
         "title": "الأعمال المشتركة",
-        "subtitle": "أدعية تُقرأ كل يوم",
         "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/rajab-audio/218.mp3",
         "hijriMonth": "all",
-        "hijriDays": "all"
+        "hijriDays": [
+          1
+        ]
       },
       {
         "title": "أعمال ليلة الرغائب",
