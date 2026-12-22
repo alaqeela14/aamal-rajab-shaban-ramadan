@@ -489,10 +489,61 @@ function openSectionEditor(monthKey, sectionIdx, requestedKind) {
       </select>
     </div>
     <div class="form-group">
-      <label>أيام التذكير</label>
-      <input type="text" id="f_hijriDays" value="${Array.isArray(sec.hijriDays) ? sec.hijriDays.join(',') : (sec.hijriDays || '')}" placeholder="مثال: 1,2,3 أو all">
+      <label for="f_hijriTitle">اختيار اليوم أو الليلة من عناوين الشهر</label>
+      <select id="f_hijriTitle">
+        <option value="">— اختر عنوان العمل —</option>
+      </select>
+      <p class="hint">اختر عنوان العمل من الشهر المحدد، وسيُضبط يوم التذكير تلقائياً بحسب اليوم أو الليلة المرتبطين به.</p>
+    </div>
+    <div class="form-group">
+      <label for="f_hijriDays">أيام التذكير (تُضبط تلقائياً ويمكن تعديلها)</label>
+      <input type="text" id="f_hijriDays" value="${Array.isArray(sec.hijriDays) ? sec.hijriDays.join(',') : (sec.hijriDays || '')}" placeholder="يُملأ عند اختيار عنوان العمل، أو أدخل 1,2,3">
     </div>
   `;
+
+  const hijriTitleSelect = $("#f_hijriTitle");
+  const hijriDaysInput = $("#f_hijriDays");
+  function populateHijriTitles() {
+    const selectedMonth = $("#f_hijriMonth").value;
+    hijriTitleSelect.innerHTML = '<option value="">— اختر عنوان العمل —</option>';
+    if (!selectedMonth || selectedMonth === "all") return;
+    const monthData = workingData && workingData[selectedMonth];
+    const sections = monthData && Array.isArray(monthData.sections) ? monthData.sections : [];
+    sections.forEach((item, index) => {
+      const option = document.createElement("option");
+      option.value = String(index);
+      option.textContent = item.title || ("قسم " + (index + 1));
+      hijriTitleSelect.appendChild(option);
+    });
+    if (Array.isArray(sec.hijriDays) || sec.hijriDays === "all") {
+      const matchIndex = sections.findIndex(item =>
+        item.hijriDays === sec.hijriDays ||
+        (Array.isArray(item.hijriDays) && Array.isArray(sec.hijriDays) &&
+         item.hijriDays.length === sec.hijriDays.length &&
+         item.hijriDays.every((day, i) => day === sec.hijriDays[i]))
+      );
+      if (matchIndex >= 0) hijriTitleSelect.value = String(matchIndex);
+    }
+  }
+  hijriTitleSelect.addEventListener("change", () => {
+    const selectedMonth = $("#f_hijriMonth").value;
+    const index = hijriTitleSelect.value;
+    if (!selectedMonth || !index) return;
+    const item = workingData[selectedMonth]?.sections?.[Number(index)];
+    if (!item || item.hijriDays === undefined) {
+      hijriDaysInput.value = "";
+      return;
+    }
+    hijriDaysInput.value = item.hijriDays === "all"
+      ? "all"
+      : (Array.isArray(item.hijriDays) ? item.hijriDays.join(",") : String(item.hijriDays));
+  });
+  $("#f_hijriMonth").addEventListener("change", () => {
+    hijriTitleSelect.value = "";
+    hijriDaysInput.value = "";
+    populateHijriTitles();
+  });
+  populateHijriTitles();
 
   let fileReadingEditor = null;
   if(entryKind==="file"){
