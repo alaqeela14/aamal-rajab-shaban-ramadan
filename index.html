@@ -3099,12 +3099,20 @@
       const result = getTodayActs();
       const today = result.today;
       let acts = result.acts;
+      // إبقاء بطاقة أعمال اليوم والليلة ظاهرة دائماً، حتى في الأيام التي لا توجد لها أعمال.
+      todayCard.hidden = false;
       if (!today || !today.monthKey || acts.length === 0) {
-        todayCard.hidden = true;
+        todayDate.textContent = today && today.monthKey
+          ? `${today.day} ${hijriMonthNames[today.month]} ${today.year}هـ`
+          : "";
+        document.querySelector(".today-title").textContent =
+          (typeof SITE_SETTINGS !== "undefined" && SITE_SETTINGS.todayTitle) || "أعمال اليوم والليلة";
+        todayContent.innerHTML = "";
+        todayContent.hidden = true;
+        $("#todayToggle").setAttribute("aria-expanded", "false");
+        currentPlaylist = [];
         return;
       }
-
-      todayCard.hidden = false;
       todayDate.textContent = `${today.day} ${hijriMonthNames[today.month]} ${today.year}هـ`;
       document.querySelector(".today-title").textContent =
         (typeof SITE_SETTINGS !== "undefined" && SITE_SETTINGS.todayTitle) || "أعمال اليوم والليلة";
