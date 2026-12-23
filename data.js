@@ -358,13 +358,12 @@ const DATA = {
         "hijriDays": "all"
       },
       {
-        "audioNumber": 260,
         "title": "عمل الليلة الأولى",
+        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/260.mp3",
         "hijriMonth": "shaban",
         "hijriDays": [
           1
-        ],
-        "file": "https://github.com/alaqeela14/aamal-rajab-shaban-ramadan/releases/download/shaban-audio/260.mp3"
+        ]
       },
       {
         "title": "عمل اليوم الأول",
